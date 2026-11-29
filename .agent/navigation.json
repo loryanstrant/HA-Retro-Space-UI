@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "repository": "HA-Retro-Space-UI",
+  "identity": {
+    "description": "Ten picture-free retro-space design directions for Home Assistant, planned as one integration with bundled fonts, optional matching cards and opt-in starter dashboards.",
+    "default_branch": "main",
+    "languages": {},
+    "topics": [],
+    "licence": "",
+    "file_count": 29
+  },
+  "start_here": {
+    "readme": "README.md",
+    "agents_md": "AGENTS.md",
+    "entry_points": [],
+    "decision_records": [
+      "docs/adr/0001-integration-themes-and-cards.md"
+    ],
+    "build_config": [],
+    "source_roots": []
+  },
+  "documentation": [
+    {
+      "path": ".github/copilot-instructions.md",
+      "title": "Retro Space UI - Project Instructions",
+      "lines": 39,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Goal and contract",
+          "anchor": "goal-and-contract"
+        },
+        {
+          "level": 2,
+          "text": "Boundaries",
+          "anchor": "boundaries"
+        },
+        {
+          "level": 2,
+          "text": "Implementation",
+          "anchor": "implementation"
+        },
+        {
+          "level": 2,
+          "text": "Verification and operations",
+          "anchor": "verification-and-operations"
+        },
+        {
+          "level": 2,
+          "text": "Documentation",
+          "anchor": "documentation"
+        }
+      ]
+    },
+    {
+      "path": "CHANGELOG.md",
+      "title": "Changelog",
+      "lines": 7,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Unreleased",
+          "anchor": "unreleased"
+        }
+      ]
+    },
+    {
+      "path": "README.md",
+      "title": "Retro Space UI",
+      "lines": 12,
+      "headings": []
+    },
+    {
+      "path": "docs/adr/0001-integration-themes-and-cards.md",
+      "title": "ADR 0001: Package themes, fonts and optional matching cards together",
+      "lines": 19,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Context",
+          "anchor": "context"
+        },
+        {
+          "level": 2,
+          "text": "Decision",
+          "anchor": "decision"
+        },
+        {
+          "level": 2,
+          "text": "Alternatives",
+          "anchor": "alternatives"
+        },
+        {
+          "level": 2,
+          "text": "Consequences",
+          "anchor": "consequences"
+        }
+      ]
+    },
+    {
+      "path": "docs/design-reference/README.md",
+      "title": "Approved design references",
+      "lines": 7,
+      "headings": []
+    },
+    {
+      "path": "docs/specs/retro-space-ui.md",
+      "title": "Retro Space UI",
+      "lines": 180,
+      "headings": [
+        {
+          "level": 2,
+          "text": "What you will get",
+          "anchor": "what-you-will-get"
+        },
+        {
+          "level": 2,
+          "text": "Problem",
+          "anchor": "problem"
+        },
+        {
+          "level": 2,
+          "text": "Confirmed decisions",
+          "anchor": "confirmed-decisions"
+        },
+        {
+          "level": 2,
+          "text": "Users",
+          "anchor": "users"
+        },
+        {
+          "level": 2,
+          "text": "Primary flow",
+          "anchor": "primary-flow"
+        },
+        {
+          "level": 2,
+          "text": "Visual contract",
+          "anchor": "visual-contract"
+        },
+        {
+          "level": 2,
+          "text": "Design previews and evidence",
+          "anchor": "design-previews-and-evidence"
+        },
+        {
+          "level": 2,
+          "text": "Assets and licences",
+          "anchor": "assets-and-licences"
+        },
+        {
+          "level": 2,
+          "text": "Package architecture",
+          "anchor": "package-architecture"
+        },
+        {
+          "level": 2,
+          "text": "Matching card coverage",
+          "anchor": "matching-card-coverage"
+        },
+        {
+          "level": 2,
+          "text": "Setup and state behaviour",
+          "anchor": "setup-and-state-behaviour"
+        },
+        {
+          "level": 2,
+          "text": "Accessibility and responsive behaviour",
+          "anchor": "accessibility-and-responsive-behaviour"
+        },
+        {
+          "level": 2,
+          "text": "Acceptance criteria",
+          "anchor": "acceptance-criteria"
+        },
+        {
+          "level": 2,
+          "text": "Integration checklist",
+          "anchor": "integration-checklist"
+        },
+        {
+          "level": 2,
+          "text": "Verification plan",
+          "anchor": "verification-plan"
+        },
+        {
+          "level": 2,
+          "text": "Non-goals",
+          "anchor": "non-goals"
+        },
+        {
+          "level": 2,
+          "text": "Implementation status and review limits",
+          "anchor": "implementation-status-and-review-limits"
+        }
+      ]
+    },
+    {
+      "path": "docs/test-plan.md",
+      "title": "Retro Space UI test plan",
+      "lines": 67,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Package and assets",
+          "anchor": "package-and-assets"
+        },
+        {
+          "level": 2,
+          "text": "Python integration lifecycle",
+          "anchor": "python-integration-lifecycle"
+        },
+        {
+          "level": 2,
+          "text": "Starter dashboards",
+          "anchor": "starter-dashboards"
+        },
+        {
+          "level": 2,
+          "text": "Frontend behaviour",
+          "anchor": "frontend-behaviour"
+        },
+        {
+          "level": 2,
+          "text": "Visual and live DEV checks",
+          "anchor": "visual-and-live-dev-checks"
+        },
+        {
+          "level": 2,
+          "text": "Release-path test and review",
+          "anchor": "release-path-test-and-review"
+        },
+        {
+          "level": 2,
+          "text": "Current evidence",
+          "anchor": "current-evidence"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "source_roots": [],
+    "symbol_source": "direct source scan (no repomix available)",
+    "routes": [],
+    "files": []
+  },
+  "tests": [],
+  "operations": [],
+  "limitations": {
+    "unparsed_languages": [],
+    "excluded_dirs": [],
+    "code_map_truncated": false,
+    "code_map_symbols_capped": false,
+    "tracked_files_only": true
+  },
+  "generated": {
+    "source_commit": "a82781ab6cbea920a098f9e0815ba85fb5baf48e",
+    "content_hash": "6e8c0feb9447f40a",
+    "generator": "navgen"
+  }
+}
