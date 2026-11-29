@@ -8,8 +8,9 @@ test('native schemas cover kinds, styles, text and domain-sensitive selectors',(
   const schema=editorSchema({kind:'weather'});
   const field=name=>schema.find(row=>row.name===name);
   assert.equal(field('kind').selector.select.options.length,9);
-  assert.equal(field('style').selector.select.options[0].label,'Follow dashboard theme');
-  assert.equal(field('style').selector.select.options.length,11);
+  assert.equal(field('style').selector.select.options[0].label,'Use layout style (or dashboard theme)');
+  assert.equal(field('style').selector.select.options[1].label,'Follow dashboard theme');
+  assert.equal(field('style').selector.select.options.length,12);
   for(const name of ['title','serial'])assert.ok(field(name).selector.text);
   assert.equal(field('subtitle'),undefined);assert.equal(field('eyebrow'),undefined);
   for(const name of ['subtitle','eyebrow'])assert.ok(editorSchema({kind:'heading'}).find(row=>row.name===name));
@@ -45,9 +46,9 @@ test('action choices use model allowlist and registered services, never infer a 
 });
 test('unrelated edits preserve omitted style inheritance and old kind bindings cannot return',()=>{
   const config={kind:'status',entities:['switch.one'],version:4};
-  const next=applyEditorValues(config,{kind:'weather',entities:['switch.one'],style:'auto',title:'Forecast'},editorSchema(config));
+  const next=applyEditorValues(config,{kind:'weather',entities:['switch.one'],style:'inherit',title:'Forecast'},editorSchema(config));
   assert.equal(next.entity,undefined);assert.equal(next.entities,undefined);assert.equal(next.style,undefined);assert.equal(next.version,4);
-  const inherited=applyEditorValues({kind:'heading'},{style:'auto',title:'New'},editorSchema({kind:'heading'}));
+  const inherited=applyEditorValues({kind:'heading'},{style:'inherit',title:'New'},editorSchema({kind:'heading'}));
   assert.equal(inherited.style,undefined);
 });
 test('map edits preserve other entries and explicit action metadata',()=>{
@@ -81,4 +82,17 @@ test('public event is bubbling and composed, with exact config',()=>{
   class FakeEvent {constructor(type,options){this.type=type;Object.assign(this,options);}}
   const config={kind:'heading',version:3};const event=editorConfigEvent(config,FakeEvent);
   assert.equal(event.type,'config-changed');assert.equal(event.bubbles,true);assert.equal(event.composed,true);assert.equal(event.detail.config,config);
+});
+
+test('nested cards distinguish inherited layout style from explicit dashboard auto',()=>{
+  const child={kind:'heading',title:'Heading'};
+  const inherited=applyEditorValues(child,{style:'inherit',title:'Renamed'});
+  assert.equal(Object.hasOwn(inherited,'style'),false);
+  const automatic=applyEditorValues(child,{style:'auto'});
+  assert.equal(automatic.style,'auto');
+  const layout={style:'tour',cards:[automatic]};
+  assert.equal(layout.cards[0].style || layout.style || 'auto','auto');
+  const reset=applyEditorValues(automatic,{style:'inherit'});
+  assert.equal(Object.hasOwn(reset,'style'),false);
+  assert.equal(reset.style || layout.style || 'auto','tour');
 });

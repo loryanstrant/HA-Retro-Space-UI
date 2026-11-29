@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Distinguished nested-card layout inheritance from explicitly following the dashboard theme in the native style selector.
+
 - Recorded the confirmed scope for ten picture-free retro-space styles, bundled fonts, optional matching cards and optional starter dashboards.
 - Preserved sanitised static design sources and a pre-implementation verification plan.
 - Added a private development integration package, single-instance setup and an explicitly confirmed, collision-safe starter wizard. Installed verification remains outstanding.

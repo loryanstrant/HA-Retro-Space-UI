@@ -3,10 +3,10 @@ import {STYLES,KINDS,safePath,finite,explicitAction} from './model.js';
 const EDITOR_DOMAINS={weather:['weather'],climate:['climate'],presence:['person','device_tracker','binary_sensor'],goal:['sensor','number','input_number','counter'],energy:['sensor']};
 const EDITOR_LABELS={kind:'Card type',style:'Style',title:'Title',subtitle:'Subtitle',eyebrow:'Eyebrow',serial:'Serial',entity:'Entity',entities:'Entities',goal:'Goal target',label:'Label',path:'Local destination path',icon:'Icon',initials:'Initials',service:'Explicit action',actionLabel:'Action button label'};
 const editorText=name=>({name,selector:{text:{}}});
-const editorStyleField=()=>({name:'style',selector:{select:{mode:'dropdown',options:[{value:'auto',label:'Follow dashboard theme'},...Object.entries(STYLES).map(([value,label])=>({value,label}))]}}});
+const editorStyleField=(inherit=false)=>({name:'style',selector:{select:{mode:'dropdown',options:[...(inherit?[{value:'inherit',label:'Use layout style (or dashboard theme)'}]:[]),{value:'auto',label:'Follow dashboard theme'},...Object.entries(STYLES).map(([value,label])=>({value,label}))]}}});
 export function editorSchema(config={}) {
   const kind=config.kind || 'status';
-  const schema=[{name:'kind',selector:{select:{mode:'dropdown',options:KINDS.map(value=>({value,label:value[0].toUpperCase()+value.slice(1)}))}}},editorStyleField(),...['title',...(kind==='heading'?['subtitle','eyebrow']:['serial'])].map(editorText)];
+  const schema=[{name:'kind',selector:{select:{mode:'dropdown',options:KINDS.map(value=>({value,label:value[0].toUpperCase()+value.slice(1)}))}}},editorStyleField(true),...['title',...(kind==='heading'?['subtitle','eyebrow']:['serial'])].map(editorText)];
   if(['weather','climate','goal','presence','status','energy'].includes(kind)){
     const multiple=['presence','status','energy'].includes(kind);
     const entity={...(EDITOR_DOMAINS[kind]?{domain:EDITOR_DOMAINS[kind]}:{}),...(multiple?{multiple:true}:{})};
@@ -43,8 +43,8 @@ export function applyEditorValues(config,values,schema=editorSchema(config)) {
     if(!Object.prototype.hasOwnProperty.call(values,name))continue;
     // A kind change must not reapply bindings from the previous kind's form.
     if(changedKind && ['entity','entities','goal'].includes(name))continue;
-    // Keep omitted defaults omitted: layout children may inherit the layout's Style.
-    if(name==='style' && config.style===undefined && values.style==='auto')continue;
+    // Inherit is an editor-only choice; auto explicitly follows the dashboard theme.
+    if(name==='style' && values.style==='inherit'){delete next.style;continue;}
     if(values[name]===undefined)delete next[name];
     else next[name]=Array.isArray(values[name])?[...values[name]]:values[name];
   }
@@ -211,7 +211,7 @@ export class RetroSpaceCardEditor extends RetroSpaceEditorBase {
   _render(){
     if(!this._start())return;
     const config=this._config,kind=config.kind || 'status',schema=editorSchema(config);
-    this._form(this._content,{...config,kind,style:config.style || 'auto',...(['presence','status','energy'].includes(kind)?{entities:editorIds(config)}:{})},schema,values=>{
+    this._form(this._content,{...config,kind,style:config.style ?? 'inherit',...(['presence','status','energy'].includes(kind)?{entities:editorIds(config)}:{})},schema,values=>{
       const before=this._config;
       const next=applyEditorValues(before,values,schema);
       const redraw=before.kind!==next.kind || before.entity!==next.entity || JSON.stringify(before.entities)!==JSON.stringify(next.entities);

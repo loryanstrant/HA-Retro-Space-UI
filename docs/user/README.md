@@ -18,7 +18,7 @@ HACS packaging is prepared, but HACS release installation remains unverified unt
 
 Add a Retro Space UI card in the dashboard card picker. The native editor offers labelled fields, entity selectors and style selection. Installed editor verification remains recorded separately in the verification log.
 
-Card kinds cover headings, navigation, shortcuts, weather, people at home, climate controls, status readings, goals and energy. The default Style follows the selected dashboard theme. A per-card style override is available in configuration. Under a non-retro theme the card uses readable neutral Home Assistant colours.
+Card kinds cover headings, navigation, shortcuts, weather, people at home, climate controls, status readings, goals and energy. The default Style follows the selected dashboard theme. A per-card style override is available in configuration. Inside a layout, Use layout style (or dashboard theme) preserves inheritance; Follow dashboard theme explicitly ignores the layout override. Under a non-retro theme the card uses readable neutral Home Assistant colours.
 
 Unavailable, unknown, missing and zero are different states. A status sensor is read-only. Only explicitly configured, supported actions are offered. Climate controls use the selected entity's capabilities, temperature bounds, step and units; unsupported single-temperature controls are explained rather than inferred. A request accepted by Home Assistant without a confirming device state is labelled as unconfirmed, not as a completed state change.
 
