@@ -1,5 +1,7 @@
 """Real Home Assistant fixtures for Retro Space UI's storage contracts."""
 
+from unittest.mock import AsyncMock, patch
+
 import pytest
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -42,3 +44,10 @@ async def lovelace_storage(hass, hass_storage):
         "dashboards_collection": data.dashboards_collection,
         "dashboards": data.dashboards,
     }
+
+
+@pytest.fixture(autouse=True)
+def prevent_live_http_socket():
+    """Exercise real HA setup/stores without binding any live network listener."""
+    with patch("homeassistant.components.http.HomeAssistantHTTP.start", new_callable=AsyncMock):
+        yield

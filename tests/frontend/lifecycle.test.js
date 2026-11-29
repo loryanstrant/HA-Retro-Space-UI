@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFile} from 'node:fs/promises';
+import * as model from '../../frontend/model.js';
+const source=(await readFile(new URL('../../frontend/card.js',import.meta.url),'utf8')).replace(/^import .*?;\n/gm,'').replace('export class RetroSpaceCard','class RetroSpaceCard');
+const registry=new Map();
+const context={...model,HTMLElement:class {},CARD_CSS:'',window:{customCards:[],removeEventListener(){}},customElements:{get:name=>registry.get(name),define:(name,value)=>registry.set(name,value)},console:{info(){}},setTimeout,cancelAnimationFrame(){}};
+vm.runInNewContext(source+'\nglobalThis.Card=RetroSpaceCard;',context);
+const Card=context.Card;
+function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};}
+function card(){const result=Object.create(Card.prototype);Object.assign(result,{_config:{kind:'energy',entity:'sensor.test'},_historyKey:'',_historyGeneration:0,_history:null,_actionGeneration:0,_message:'',_pending:false,_schedule(){},isConnected:true});return result;}
+test('reconnecting invalidates history key and replaces discarded in-flight fetch',async()=>{
+ const a=deferred(),b=deferred(),c=card();let calls=0;c._hass={callWS:()=>++calls===1?a.promise:b.promise};
+ const first=c._loadHistory();assert.equal(calls,1);c.disconnectedCallback();const second=c._loadHistory();assert.equal(calls,2);
+ a.resolve({'sensor.test':[{s:'1',lu:1}]});await first;assert.equal(c._history,null);
+ b.resolve({'sensor.test':[{s:'2',lu:2}]});await second;assert.equal(c._history[0].value,2);
+});
+test('old action result is not attributed to newly configured card',async()=>{
+ const a=deferred(),c=card();c._hass={callService:()=>a.promise};const pending=c._send('switch','turn_on',{entity_id:'switch.a'});
+ c.setConfig({kind:'status',entities:['switch.b']});a.resolve();await pending;assert.equal(c._message,'');assert.equal(c._pending,false);
+});
+test('reconfigure during device-state verification suppresses stale feedback',async()=>{
+ const c=card();c._hass={callService:async()=>{}};await c._send('climate','set_temperature',{},()=>{c.setConfig({kind:'climate',entity:'climate.b'});return false;});assert.equal(c._message,'');
+});
+test('reconfigure clears completed feedback and duplicate submits are prevented',async()=>{
+ const c=card(),a=deferred();let calls=0;c._hass={callService:()=>{calls++;return a.promise;}};
+ const first=c._send('switch','turn_on',{});await c._send('switch','turn_on',{});assert.equal(calls,1);a.resolve();await first;assert.match(c._message,/acknowledged/);c.setConfig({kind:'status',entities:['switch.b']});assert.equal(c._message,'');
+});
+test('only first card kind receives a fixed slot; duplicates auto-place',()=>{
+ assert.deepEqual(model.layoutSlotKinds([{kind:'weather'},{kind:'weather'},{kind:'status'},{kind:'status'},{kind:'climate'},{kind:'climate'}]),['weather','extra','status','extra','climate','extra']);
+});

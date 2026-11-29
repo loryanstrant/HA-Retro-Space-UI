@@ -9,12 +9,12 @@ function listIds(config){return config.entities || (config.entity ? [config.enti
 export class RetroSpaceCard extends HTMLElement {
   constructor(){
     super();this.attachShadow({mode:'open'});const style=document.createElement('style');style.textContent=CARD_CSS;this.shadowRoot.append(style);
-    this._body=document.createElement('div');this.shadowRoot.append(this._body);this._pending=false;this._message='';this._history=null;this._historyKey='';this._historyGeneration=0;
+    this._body=document.createElement('div');this.shadowRoot.append(this._body);this._pending=false;this._message='';this._history=null;this._historyKey='';this._historyGeneration=0;this._actionGeneration=0;
     this._schedule=()=>{if(this._frame || !this.isConnected)return;this._frame=requestAnimationFrame(()=>{this._frame=0;this._render();});};
   }
   static getConfigElement(){return document.createElement('retro-space-card-editor');}
   static getStubConfig(){return {kind:'heading',title:'Retro Space UI',subtitle:'Choose a style and add your home controls.',style:'auto'};}
-  setConfig(config){this._config=validateConfig(config);this._historyKey='';this._history=null;this._historyGeneration++;this._schedule();}
+  setConfig(config){this._config=validateConfig(config);this._actionGeneration++;this._message='';this._historyKey='';this._history=null;this._historyGeneration++;this._schedule();}
   set hass(hass){this._hass=hass;this._schedule();}
   get hass(){return this._hass;}
   getCardSize(){return this._config?.kind==='climate'?6:3;}
@@ -24,7 +24,7 @@ export class RetroSpaceCard extends HTMLElement {
     let node=this.parentNode;while(node){if(node.nodeType===1)this._observer.observe(node,{attributes:true,attributeFilter:['style','class']});node=node.parentNode || node.host;}
     window.addEventListener('location-changed',this._schedule);window.addEventListener('popstate',this._schedule);this._schedule();
   }
-  disconnectedCallback(){this._observer?.disconnect();cancelAnimationFrame(this._frame);this._frame=0;this._historyGeneration++;window.removeEventListener('location-changed',this._schedule);window.removeEventListener('popstate',this._schedule);}
+  disconnectedCallback(){this._observer?.disconnect();cancelAnimationFrame(this._frame);this._frame=0;this._historyGeneration++;this._historyKey='';window.removeEventListener('location-changed',this._schedule);window.removeEventListener('popstate',this._schedule);}
   _style(){const selected=this._config.style;if(selected!=='auto')return selected;const inherited=getComputedStyle(this).getPropertyValue('--retro-space-style').trim().replace(/["']/g,'');return STYLES[inherited]?inherited:'neutral';}
   _empty(label='Not configured'){return `<p class="empty" role="status">○ ${esc(label)}</p><p class="sub">Edit this card to choose what to show.</p>`;}
   _render(){
@@ -100,12 +100,13 @@ export class RetroSpaceCard extends HTMLElement {
     this._schedule();
   }
   async _send(domain,service,data,verify){
-    if(this._pending)return;this._pending=true;this._message='';this._schedule();
+    if(this._pending)return;const generation=this._actionGeneration;this._pending=true;this._message='';this._schedule();
     try {
       await this._hass.callService(domain,service,data);
-      if(verify){let acknowledged=false;for(let i=0;i<20;i++){if(verify(this._hass)){acknowledged=true;break;}await new Promise(resolve=>setTimeout(resolve,250));}this._message=acknowledged?'● State updated.':'◐ Request accepted; device state has not confirmed the change.';}
+      if(generation!==this._actionGeneration)return;
+      if(verify){let acknowledged=false;for(let i=0;i<20;i++){if(generation!==this._actionGeneration)return;if(verify(this._hass)){acknowledged=true;break;}await new Promise(resolve=>setTimeout(resolve,250));}if(generation!==this._actionGeneration)return;this._message=acknowledged?'● State updated.':'◐ Request accepted; device state has not confirmed the change.';}
       else this._message='● Home Assistant acknowledged the action.';
-    }catch{this._message='○ Action failed. Check your permission and device state before retrying.';}
+    }catch{if(generation===this._actionGeneration)this._message='○ Action failed. Check your permission and device state before retrying.';}
     finally{this._pending=false;this._schedule();}
   }
   _temperature(direction){const id=this._config.entity,s=climateControl(this._hass,id),value=nextTemperature(s,direction);if(value===null)return;return this._send('climate','set_temperature',{entity_id:id,temperature:value},h=>Math.abs((finite(h.states[id]?.attributes.temperature)??Infinity)-value)<0.0001);}

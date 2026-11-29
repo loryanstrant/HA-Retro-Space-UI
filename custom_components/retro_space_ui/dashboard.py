@@ -7,6 +7,7 @@ from copy import deepcopy
 from typing import Any
 from uuid import uuid4
 
+from homeassistant.components.lovelace.const import ConfigNotFound
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import slugify
 
@@ -135,6 +136,19 @@ async def async_create_dashboard(hass, entry, selection: dict[str, Any]) -> str:
             record["id"] = created["id"]
             await runtime.async_save_ledger()
             dashboard = dashboards[path]
+            # Registration is visible to native editors while ledger I/O is in flight.
+            # A new but already edited configuration is no longer ours to initialise.
+            try:
+                await dashboard.async_load(False)
+            except ConfigNotFound:
+                pass
+            else:
+                raise HomeAssistantError("New dashboard was edited; its contents were preserved")
+            current = next(
+                (item for item in collection.async_items() if item["id"] == created["id"]), None
+            )
+            if current != created or dashboards.get(path) is not dashboard:
+                raise HomeAssistantError("New dashboard was modified; its contents were preserved")
             save_started = True
             await dashboard.async_save(expected)
             record["state"] = "created"
@@ -145,10 +159,18 @@ async def async_create_dashboard(hass, entry, selection: dict[str, Any]) -> str:
                 current = next(
                     (item for item in collection.async_items() if item["id"] == created["id"]), None
                 )
-                config_owned = not save_started
-                if save_started and dashboard is not None:
+                config_owned = False
+                owned_dashboard = dashboard or dashboards.get(path)
+                if owned_dashboard is not None:
                     try:
-                        config_owned = await dashboard.async_load(False) == expected
+                        config_owned = (
+                            save_started and await owned_dashboard.async_load(False) == expected
+                        )
+                        if not save_started:
+                            # Even before our first save, a native editor may have written.
+                            await owned_dashboard.async_load(False)
+                    except ConfigNotFound:
+                        config_owned = not save_started
                     except Exception:
                         # An uncertain or unreadable config is not permission to delete it.
                         config_owned = False

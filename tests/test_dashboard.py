@@ -4,6 +4,7 @@ from copy import deepcopy
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from homeassistant.components.lovelace.const import ConfigNotFound
 
 from custom_components.retro_space_ui.const import STYLES
 from custom_components.retro_space_ui.dashboard import (
@@ -206,7 +207,7 @@ async def test_unreadable_config_after_save_failure_is_not_permission_to_delete(
         patch.object(type(dashboard), "async_load", new_callable=AsyncMock) as load,
     ):
         save.side_effect = OSError("injected save failure")
-        load.side_effect = OSError("injected unreadable config")
+        load.side_effect = [ConfigNotFound(), OSError("injected unreadable config")]
         with pytest.raises(OSError, match="injected save failure"):
             await async_create_dashboard(
                 hass, config_entry, {"name": "Test Flight", "style": "tour"}
@@ -215,4 +216,33 @@ async def test_unreadable_config_after_save_failure_is_not_permission_to_delete(
     assert await dashboard.async_load(False) == unrelated_config
     assert len(list(collection.async_items())) == 2
     assert "retro-space-test-flight" in lovelace_storage["dashboards"]
+    assert runtime.ledger["dashboards"][0]["state"] == "rollback_skipped_modified"
+
+
+@pytest.mark.parametrize("ledger_failure", [False, True])
+async def test_native_edit_before_initial_save_is_never_overwritten_or_deleted(
+    hass, config_entry, runtime, lovelace_storage, ledger_failure
+):
+    from homeassistant.exceptions import HomeAssistantError
+
+    original_save = runtime.async_save_ledger
+    edited = {"title": "Native edit before initialization", "views": []}
+    path = "retro-space-test-flight"
+    calls = 0
+
+    async def ledger_with_concurrent_edit():
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            await lovelace_storage["dashboards"][path].async_save(edited)
+            if ledger_failure:
+                raise OSError("ledger failed after native edit")
+        await original_save()
+
+    with patch.object(runtime, "async_save_ledger", new=ledger_with_concurrent_edit):
+        with pytest.raises((HomeAssistantError, OSError)):
+            await async_create_dashboard(
+                hass, config_entry, {"name": "Test Flight", "style": "tour"}
+            )
+    assert await lovelace_storage["dashboards"][path].async_load(False) == edited
     assert runtime.ledger["dashboards"][0]["state"] == "rollback_skipped_modified"

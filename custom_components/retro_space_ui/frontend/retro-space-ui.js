@@ -63,6 +63,11 @@ function historySamples(result, id) {
     .filter(row=>row.value!==null && row.time!==null);
 }
 
+function layoutSlotKinds(cards) {
+  const seen=new Set();
+  return cards.map(card=>{const kind=card.kind || 'status';const slot=seen.has(kind)?'extra':kind;seen.add(kind);return slot;});
+}
+
 const esc=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=name=>`<ha-icon icon="${esc(name)}" aria-hidden="true"></ha-icon>`;
 const art=`<svg class="art" viewBox="0 0 240 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="120" cy="75" rx="108" ry="37" transform="rotate(-28 120 75)"/><circle cx="120" cy="75" r="54"/><circle cx="120" cy="75" r="37"/><path d="M5 75h230M120 5v140M16 14l9 9m-9 0 9-9M210 117v18m-9-9h18"/></g></svg>`;
@@ -72,12 +77,12 @@ function listIds(config){return config.entities || (config.entity ? [config.enti
 class RetroSpaceCard extends HTMLElement {
   constructor(){
     super();this.attachShadow({mode:'open'});const style=document.createElement('style');style.textContent=CARD_CSS;this.shadowRoot.append(style);
-    this._body=document.createElement('div');this.shadowRoot.append(this._body);this._pending=false;this._message='';this._history=null;this._historyKey='';this._historyGeneration=0;
+    this._body=document.createElement('div');this.shadowRoot.append(this._body);this._pending=false;this._message='';this._history=null;this._historyKey='';this._historyGeneration=0;this._actionGeneration=0;
     this._schedule=()=>{if(this._frame || !this.isConnected)return;this._frame=requestAnimationFrame(()=>{this._frame=0;this._render();});};
   }
   static getConfigElement(){return document.createElement('retro-space-card-editor');}
   static getStubConfig(){return {kind:'heading',title:'Retro Space UI',subtitle:'Choose a style and add your home controls.',style:'auto'};}
-  setConfig(config){this._config=validateConfig(config);this._historyKey='';this._history=null;this._historyGeneration++;this._schedule();}
+  setConfig(config){this._config=validateConfig(config);this._actionGeneration++;this._message='';this._historyKey='';this._history=null;this._historyGeneration++;this._schedule();}
   set hass(hass){this._hass=hass;this._schedule();}
   get hass(){return this._hass;}
   getCardSize(){return this._config?.kind==='climate'?6:3;}
@@ -87,7 +92,7 @@ class RetroSpaceCard extends HTMLElement {
     let node=this.parentNode;while(node){if(node.nodeType===1)this._observer.observe(node,{attributes:true,attributeFilter:['style','class']});node=node.parentNode || node.host;}
     window.addEventListener('location-changed',this._schedule);window.addEventListener('popstate',this._schedule);this._schedule();
   }
-  disconnectedCallback(){this._observer?.disconnect();cancelAnimationFrame(this._frame);this._frame=0;this._historyGeneration++;window.removeEventListener('location-changed',this._schedule);window.removeEventListener('popstate',this._schedule);}
+  disconnectedCallback(){this._observer?.disconnect();cancelAnimationFrame(this._frame);this._frame=0;this._historyGeneration++;this._historyKey='';window.removeEventListener('location-changed',this._schedule);window.removeEventListener('popstate',this._schedule);}
   _style(){const selected=this._config.style;if(selected!=='auto')return selected;const inherited=getComputedStyle(this).getPropertyValue('--retro-space-style').trim().replace(/["']/g,'');return STYLES[inherited]?inherited:'neutral';}
   _empty(label='Not configured'){return `<p class="empty" role="status">○ ${esc(label)}</p><p class="sub">Edit this card to choose what to show.</p>`;}
   _render(){
@@ -163,12 +168,13 @@ class RetroSpaceCard extends HTMLElement {
     this._schedule();
   }
   async _send(domain,service,data,verify){
-    if(this._pending)return;this._pending=true;this._message='';this._schedule();
+    if(this._pending)return;const generation=this._actionGeneration;this._pending=true;this._message='';this._schedule();
     try {
       await this._hass.callService(domain,service,data);
-      if(verify){let acknowledged=false;for(let i=0;i<20;i++){if(verify(this._hass)){acknowledged=true;break;}await new Promise(resolve=>setTimeout(resolve,250));}this._message=acknowledged?'● State updated.':'◐ Request accepted; device state has not confirmed the change.';}
+      if(generation!==this._actionGeneration)return;
+      if(verify){let acknowledged=false;for(let i=0;i<20;i++){if(generation!==this._actionGeneration)return;if(verify(this._hass)){acknowledged=true;break;}await new Promise(resolve=>setTimeout(resolve,250));}if(generation!==this._actionGeneration)return;this._message=acknowledged?'● State updated.':'◐ Request accepted; device state has not confirmed the change.';}
       else this._message='● Home Assistant acknowledged the action.';
-    }catch{this._message='○ Action failed. Check your permission and device state before retrying.';}
+    }catch{if(generation===this._actionGeneration)this._message='○ Action failed. Check your permission and device state before retrying.';}
     finally{this._pending=false;this._schedule();}
   }
   _temperature(direction){const id=this._config.entity,s=climateControl(this._hass,id),value=nextTemperature(s,direction);if(value===null)return;return this._send('climate','set_temperature',{entity_id:id,temperature:value},h=>Math.abs((finite(h.states[id]?.attributes.temperature)??Infinity)-value)<0.0001);}
@@ -182,7 +188,7 @@ console.info(`Retro Space UI ${CARD_VERSION}`);
 
 class RetroSpaceLayout extends HTMLElement {
   constructor(){super();this.attachShadow({mode:'open'});this._style=document.createElement('style');this._style.textContent=`
-:host{display:block;min-width:0}.layout{max-width:1440px;margin:auto;padding:24px 36px;box-sizing:border-box}.board{display:grid;grid-template-columns:1.08fr 1.12fr .9fr;gap:18px;align-items:start}.slot{min-width:0}.slot[data-kind=heading],.slot[data-kind=navigation],.slot[data-kind=shortcuts]{grid-column:1/-1}.slot[data-kind=weather]{grid-column:1;grid-row:3}.slot[data-kind=presence]{grid-column:2;grid-row:3}.slot[data-kind=climate]{grid-column:3;grid-row:3/span 2}.slot[data-kind=status]{grid-column:1/span 2;grid-row:4}.slot[data-kind=energy]{grid-column:1/-1;grid-row:5}.slot[data-kind=goal]{grid-column:auto}
+:host{display:block;min-width:0}.layout{max-width:1440px;margin:auto;padding:24px 36px;box-sizing:border-box}.board{display:grid;grid-template-columns:1.08fr 1.12fr .9fr;gap:18px;align-items:start}.slot{min-width:0}.slot[data-kind=heading],.slot[data-kind=navigation],.slot[data-kind=shortcuts]{grid-column:1/-1}.slot[data-kind=weather]{grid-column:1;grid-row:3}.slot[data-kind=presence]{grid-column:2;grid-row:3}.slot[data-kind=climate]{grid-column:3;grid-row:3/span 2}.slot[data-kind=status]{grid-column:1/span 2;grid-row:4}.slot[data-kind=energy]{grid-column:1/-1;grid-row:5}.slot[data-kind=goal],.slot[data-kind=extra]{grid-column:auto;grid-row:auto}
 .layout[data-style=atomic] .slot[data-kind=climate],.layout[data-style=deep] .slot[data-kind=climate],.layout[data-style=streamline] .slot[data-kind=climate]{grid-column:2}.layout[data-style=atomic] .slot[data-kind=presence],.layout[data-style=deep] .slot[data-kind=presence],.layout[data-style=streamline] .slot[data-kind=presence]{grid-column:3}.layout[data-style=atomic] .slot[data-kind=status],.layout[data-style=deep] .slot[data-kind=status],.layout[data-style=streamline] .slot[data-kind=status]{grid-column:1;grid-row:4}
 .layout[data-style=transit] .board{grid-template-columns:160px 1fr 1fr}.layout[data-style=transit] .slot[data-kind=heading]{grid-column:2/-1;grid-row:1}.layout[data-style=transit] .slot[data-kind=navigation]{grid-column:1;grid-row:1/span 5}.layout[data-style=transit] .slot[data-kind=weather]{grid-column:2;grid-row:2}.layout[data-style=transit] .slot[data-kind=presence]{grid-column:3;grid-row:2}.layout[data-style=transit] .slot[data-kind=climate]{grid-column:2;grid-row:3}.layout[data-style=transit] .slot[data-kind=status]{grid-column:3;grid-row:3}.layout[data-style=transit] .slot[data-kind=energy]{grid-column:2/-1;grid-row:4}
 .layout[data-style=disco] .slot[data-kind=presence]{grid-column:1;grid-row:4}.layout[data-style=disco] .slot[data-kind=status]{grid-column:2;grid-row:3}.layout[data-style=blueprint] .slot[data-kind=climate]{grid-column:1;grid-row:4}.layout[data-style=blueprint] .slot[data-kind=status]{grid-column:3;grid-row:3}.layout[data-style=blueprint] .slot[data-kind=energy]{grid-column:2/span 2;grid-row:4}.layout[data-style=terminal] .slot[data-kind=presence]{grid-column:1;grid-row:4}.layout[data-style=terminal] .slot[data-kind=status]{grid-column:2;grid-row:3/span 2}
@@ -191,7 +197,7 @@ class RetroSpaceLayout extends HTMLElement {
 @media(max-width:700px){.layout,.layout[data-style=console],.layout[data-style=streamline],.layout[data-style=terminal]{padding:16px 12px;margin:0;border-radius:16px}.layout .board{display:flex;flex-direction:column;gap:16px}.slot{width:100%}.layout[data-style=terminal]{border-width:6px}}`;
     this.shadowRoot.append(this._style);this._root=document.createElement('div');this._root.className='layout';this._board=document.createElement('div');this._board.className='board';this._root.append(this._board);this.shadowRoot.append(this._root);
   }
-  setConfig(config){if(!Array.isArray(config.cards))throw Error('Add cards to the Retro Space layout.');this._config=config;this._board.replaceChildren();for(const cardConfig of config.cards){const slot=document.createElement('div');slot.className='slot';slot.dataset.kind=cardConfig.kind;const card=document.createElement('retro-space-card');card.setConfig({...cardConfig,style:cardConfig.style || config.style || 'auto'});if(this._hass)card.hass=this._hass;slot.append(card);this._board.append(slot);}this._applyStyle();}
+  setConfig(config){if(!Array.isArray(config.cards))throw Error('Add cards to the Retro Space layout.');this._config=config;this._board.replaceChildren();const slots=layoutSlotKinds(config.cards);for(const [index,cardConfig] of config.cards.entries()){const slot=document.createElement('div');slot.className='slot';slot.dataset.kind=slots[index];const card=document.createElement('retro-space-card');card.setConfig({...cardConfig,style:cardConfig.style || config.style || 'auto'});if(this._hass)card.hass=this._hass;slot.append(card);this._board.append(slot);}this._applyStyle();}
   set hass(hass){this._hass=hass;for(const card of this._board.querySelectorAll('retro-space-card'))card.hass=hass;this._applyStyle();}
   _applyStyle(){const override=this._config?.style;const inherited=getComputedStyle(this).getPropertyValue('--retro-space-style').trim().replace(/["']/g,'');this._root.dataset.style=STYLES[override]?override:STYLES[inherited]?inherited:'neutral';}
   connectedCallback(){this._applyStyle();}

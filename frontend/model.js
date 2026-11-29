@@ -60,3 +60,8 @@ export function historySamples(result, id) {
   return values.map(row=>({value:finite(row.s ?? row.state),time:finite(row.lu ?? row.last_updated)}))
     .filter(row=>row.value!==null && row.time!==null);
 }
+
+export function layoutSlotKinds(cards) {
+  const seen=new Set();
+  return cards.map(card=>{const kind=card.kind || 'status';const slot=seen.has(kind)?'extra':kind;seen.add(kind);return slot;});
+}
