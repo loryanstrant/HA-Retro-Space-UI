@@ -4,4 +4,7 @@
 
 - Recorded the confirmed scope for ten picture-free retro-space styles, bundled fonts, optional matching cards and optional starter dashboards.
 - Preserved sanitised static design sources and a pre-implementation verification plan.
-- No installable integration is available yet.
+- Added a private development integration package, single-instance setup and an explicitly confirmed, collision-safe starter wizard. Installed verification remains outstanding.
+- Added all ten theme definitions, distinct responsive card treatment and functional state/capability handling. Native editor completion and full visual QA remain pending.
+- Bundled byte-verified Bebas Neue and Barlow fonts with original OFL licences and source hashes.
+- Added isolated HA fixture tests, frontend safety tests, deterministic packaging and private CI. No public or stable release has been published.

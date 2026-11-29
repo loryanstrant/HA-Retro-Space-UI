@@ -1,6 +1,6 @@
 # Retro Space UI
 
-Status: requirements confirmed; implementation not started.
+Status: requirements confirmed; private implementation in progress. See `../verification.md` for actual evidence and remaining gaps.
 
 ## What you will get
 

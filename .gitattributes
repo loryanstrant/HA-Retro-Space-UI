@@ -1,0 +1,2 @@
+# Preserve original upstream licence bytes, including their trailing spaces.
+custom_components/retro_space_ui/frontend/fonts/*-OFL.txt whitespace=-blank-at-eol

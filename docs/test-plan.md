@@ -1,6 +1,6 @@
 # Retro Space UI test plan
 
-Status: planned, not executed. This plan precedes product code and tests the specification, not merely the existence of files. Implementation records must name actual commands, artifacts, target versions, results and gaps.
+Status: offline baseline partly executed; installed verification pending. This plan precedes product code and tests the specification, not merely the existence of files. Implementation records must name actual commands, artifacts, target versions, results and gaps.
 
 ## Package and assets
 
@@ -64,4 +64,4 @@ Use pytest-homeassistant-custom-component, with real HA fixtures where possible.
 
 ## Current evidence
 
-No integration tests, package build, DEV/TEST installation or installed-package visual checks have run. Static source snapshots are input to the build, not a passing result. A consultant returned a quota notice, not a completed review.
+Offline HA baseline tests, frontend state/capability tests, package build/archive checks and official hassfest have run; see [the verification record](verification.md) for exact commands and results. DEV/TEST installation and installed-package visual checks have not run. Static sources and setup/editor previews are not installed QA. A consultant returned a quota notice, not a completed review.

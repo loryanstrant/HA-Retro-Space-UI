@@ -1,17 +1,37 @@
 [
   {
     "file": "BebasNeue.ttf",
-    "original_sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
-    "redistribution_verified": false
+    "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+    "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/bebasneue/BebasNeue-Regular.ttf",
+    "redistribution_verified": true,
+    "licence": "SIL Open Font License 1.1"
   },
   {
     "file": "Barlow.ttf",
-    "original_sha256": "95aa02c7c43096e0dd44d787ba6216864a67157e402adab59b35572e0c1577ea",
-    "redistribution_verified": false
+    "sha256": "95aa02c7c43096e0dd44d787ba6216864a67157e402adab59b35572e0c1577ea",
+    "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/barlow/Barlow-Regular.ttf",
+    "redistribution_verified": true,
+    "licence": "SIL Open Font License 1.1"
   },
   {
     "file": "Barlow-SemiBold.ttf",
-    "original_sha256": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5",
-    "redistribution_verified": false
+    "sha256": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5",
+    "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/barlow/Barlow-SemiBold.ttf",
+    "redistribution_verified": true,
+    "licence": "SIL Open Font License 1.1"
+  },
+  {
+    "file": "BebasNeue-OFL.txt",
+    "sha256": "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341",
+    "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/bebasneue/OFL.txt",
+    "redistribution_verified": true,
+    "licence": "SIL Open Font License 1.1"
+  },
+  {
+    "file": "Barlow-OFL.txt",
+    "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+    "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/barlow/OFL.txt",
+    "redistribution_verified": true,
+    "licence": "SIL Open Font License 1.1"
   }
 ]

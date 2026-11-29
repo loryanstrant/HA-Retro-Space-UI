@@ -1,12 +1,19 @@
 # Retro Space UI
 
-Ten picture-free retro-space design directions for Home Assistant, planned as one integration with bundled fonts, optional matching cards and opt-in starter dashboards.
+Ten picture-free retro-space themes with locally bundled fonts, matching home-control cards and optional starter dashboards.
 
-**Not installable yet.** This repository currently contains the confirmed specification, sanitised design references and a test plan. No integration has been built or tested. Production Home Assistant is outside the development scope.
+**Private development build, not ready for installation.** The package, safe backend and card build exist; full editor implementation, installed visual checks and release-path testing remain outstanding. No production installation or public mirror has been authorised.
 
+- [User instructions and limitations](docs/user/README.md)
 - [Build specification](docs/specs/retro-space-ui.md)
-- [Design references](docs/design-reference/README.md)
-- [Test plan](docs/test-plan.md)
-- [Architecture decision](docs/adr/0001-integration-themes-and-cards.md)
+- [Approved design references](docs/design-reference/README.md)
+- [Test plan](docs/test-plan.md) and [actual evidence](docs/verification.md)
+- [Verified font provenance](docs/font-provenance.md)
 
-All ten directions are included: Grand Tour, Mars Modern, Mission Control, Atomic Home, Lunar Transit, Deep Space, Solar Disco, Orbital Blueprint, Cosmic Streamline and Space Terminal.
+Styles: Grand Tour, Mars Modern, Mission Control, Atomic Home, Lunar Transit, Deep Space, Solar Disco, Orbital Blueprint, Cosmic Streamline and Space Terminal. Each has different panel/instrument geometry, not just a colour palette.
+
+## Development
+
+Run `devenv --link`, `.venv/bin/python -m pytest -q`, `npm run build`, `npm test`, `.venv/bin/ruff check custom_components tests scripts/package.py` and `python scripts/package.py`. The archive is `dist/retro_space_ui.zip`. Editable frontend lives in `frontend/`; never hand-edit the built bundle.
+
+The local Python baseline is HA2025.1.4 because the current toolbox uses Python3.12. Exact-target installed verification is a separate required check, not implied by local tests. No runtime frontend dependencies or CDN requests are required.

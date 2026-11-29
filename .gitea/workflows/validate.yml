@@ -1,0 +1,20 @@
+name: Validate private integration
+on:
+  push:
+  pull_request:
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements-dev.txt
+      - run: npm run build && npm test
+      - run: python -m pytest -q
+      - run: ruff check custom_components tests scripts/package.py
+      - run: python scripts/package.py
