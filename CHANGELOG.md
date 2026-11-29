@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed history retry feedback to show Loading immediately and prevent duplicate pending or post-response requests; offline regressions pass and installed acceptance is still pending.
+
 - Distinguished nested-card layout inheritance from explicitly following the dashboard theme in the native style selector.
 - Shortened the inherited-style label to Use layout style and recorded partial installed DEV evidence, remaining verification blockers and exact QA cleanup ownership.
 

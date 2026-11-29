@@ -37,3 +37,25 @@ test('layout observes ancestor theme changes and disconnects cleanly',async()=>{
  vm.runInNewContext(source+'\nglobalThis.Layout=RetroSpaceLayout;',env);
  const layout=Object.create(env.Layout.prototype);layout._config={style:'auto'};layout._root={dataset:{}};layout.parentNode={nodeType:1};layout.connectedCallback();assert.equal(layout._root.dataset.style,'tour');styles.value='transit';callback();assert.equal(layout._root.dataset.style,'transit');layout.disconnectedCallback();assert.equal(disconnected,true);
 });
+
+test('history retry immediately shows loading and blocks repeated retry requests',async()=>{
+ const waiting=deferred(),c=card();let calls=0,schedules=0;
+ c._schedule=()=>schedules++;
+ c._hass={states:{'sensor.test':{state:'2',attributes:{}}},callWS:()=>{calls++;if(calls===1)return Promise.reject(Error('History denied'));return waiting.promise;}};
+ await c._loadHistory();assert.equal(c._historyError,true);assert.equal(c._history.length,0);
+ const before=schedules;const retry=c._retryHistory();
+ assert.equal(c._history,null);assert.equal(c._historyError,false);assert.equal(schedules,before+1);
+ const pending=c._status(c._config,c._hass);assert.match(pending,/Loading history/);assert.doesNotMatch(pending,/Retry history|No history available/);
+ const key=c._historyKey;await c._retryHistory();assert.equal(c._historyKey,key);assert.equal(calls,2);
+ waiting.resolve({'sensor.test':[{s:'2',lu:2}]});await retry;
+ assert.equal(c._historyPending,false);assert.equal(c._historyError,false);assert.equal(c._history[0].value,2);
+ await c._loadHistory();assert.equal(calls,2);
+});
+test('config change allows replacement history without old completion clearing its pending guard',async()=>{
+ const first=deferred(),second=deferred(),c=card();let calls=0;
+ c._hass={callWS:()=>++calls===1?first.promise:second.promise};
+ const old=c._loadHistory();c.setConfig({kind:'energy',entity:'sensor.other'});const replacement=c._loadHistory();assert.equal(calls,2);
+ first.resolve({'sensor.test':[{s:'1',lu:1}]});await old;assert.equal(c._history,null);assert.equal(c._historyPending,true);
+ c._historyKey='';await c._loadHistory();assert.equal(calls,2);
+ second.resolve({'sensor.other':[{s:'4',lu:4}]});await replacement;assert.equal(c._history[0].value,4);assert.equal(c._historyPending,false);
+});

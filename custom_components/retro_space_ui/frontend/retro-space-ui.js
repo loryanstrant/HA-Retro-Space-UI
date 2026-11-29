@@ -79,12 +79,12 @@ function listIds(config){return config.entities || (config.entity ? [config.enti
 class RetroSpaceCard extends HTMLElement {
   constructor(){
     super();this.attachShadow({mode:'open'});const style=document.createElement('style');style.textContent=CARD_CSS;this.shadowRoot.append(style);
-    this._body=document.createElement('div');this.shadowRoot.append(this._body);this._pending=false;this._message='';this._history=null;this._historyKey='';this._historyGeneration=0;this._actionGeneration=0;
+    this._body=document.createElement('div');this.shadowRoot.append(this._body);this._pending=false;this._message='';this._history=null;this._historyKey='';this._historyPending=false;this._historyGeneration=0;this._actionGeneration=0;
     this._schedule=()=>{if(this._frame || !this.isConnected)return;this._frame=requestAnimationFrame(()=>{this._frame=0;this._render();});};
   }
   static getConfigElement(){return document.createElement('retro-space-card-editor');}
   static getStubConfig(){return {kind:'heading',title:'Retro Space UI',subtitle:'Choose a style and add your home controls.',style:'auto'};}
-  setConfig(config){this._config=validateConfig(config);this._actionGeneration++;this._message='';this._historyKey='';this._history=null;this._historyGeneration++;this._schedule();}
+  setConfig(config){this._config=validateConfig(config);this._actionGeneration++;this._message='';this._historyKey='';this._history=null;this._historyPending=false;this._historyGeneration++;this._schedule();}
   set hass(hass){this._hass=hass;this._schedule();}
   get hass(){return this._hass;}
   getCardSize(){return this._config?.kind==='climate'?6:3;}
@@ -94,7 +94,7 @@ class RetroSpaceCard extends HTMLElement {
     let node=this.parentNode;while(node){if(node.nodeType===1)this._observer.observe(node,{attributes:true,attributeFilter:['style','class']});node=node.parentNode || node.host;}
     window.addEventListener('location-changed',this._schedule);window.addEventListener('popstate',this._schedule);this._schedule();
   }
-  disconnectedCallback(){this._observer?.disconnect();cancelAnimationFrame(this._frame);this._frame=0;this._historyGeneration++;this._historyKey='';window.removeEventListener('location-changed',this._schedule);window.removeEventListener('popstate',this._schedule);}
+  disconnectedCallback(){this._observer?.disconnect();cancelAnimationFrame(this._frame);this._frame=0;this._historyGeneration++;this._historyKey='';this._historyPending=false;window.removeEventListener('location-changed',this._schedule);window.removeEventListener('popstate',this._schedule);}
   _style(){const selected=this._config.style;if(selected!=='auto')return selected;const inherited=getComputedStyle(this).getPropertyValue('--retro-space-style').trim().replace(/["']/g,'');return STYLES[inherited]?inherited:'neutral';}
   _empty(label='Not configured'){return `<p class="empty" role="status">○ ${esc(label)}</p><p class="sub">Edit this card to choose what to show.</p>`;}
   _render(){
@@ -118,7 +118,7 @@ class RetroSpaceCard extends HTMLElement {
     this._body.querySelectorAll('[data-temp]').forEach(b=>b.addEventListener('click',()=>this._temperature(Number(b.dataset.temp))));
     this._body.querySelector('[data-mode]')?.addEventListener('change',event=>this._mode(event.target.value));
     this._body.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>this._action(b.dataset.action)));
-    this._body.querySelector('[data-retry]')?.addEventListener('click',()=>{this._historyKey='';this._loadHistory();});
+    this._body.querySelector('[data-retry]')?.addEventListener('click',()=>this._retryHistory());
     if(focused){const target=[...this._body.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===focused);target?.focus({preventScroll:true});}
     if(kind==='energy')this._loadHistory();
   }
@@ -162,12 +162,13 @@ class RetroSpaceCard extends HTMLElement {
     }
     return content;
   }
+  _retryHistory(){if(this._historyPending)return;this._historyKey='';return this._loadHistory();}
   async _loadHistory(){
-    if(!this.isConnected || !this._hass)return;const id=listIds(this._config)[0];if(!id){this._history=[];return;}
-    const key=id+':'+Math.floor(Date.now()/300000);if(this._historyKey===key)return;this._historyKey=key;const generation=++this._historyGeneration;this._historyError=false;
+    if(!this.isConnected || !this._hass || this._historyPending)return;const id=listIds(this._config)[0];if(!id){this._history=[];return;}
+    const key=id+':'+Math.floor(Date.now()/300000);if(this._historyKey===key)return;this._historyKey=key;const generation=++this._historyGeneration;this._historyPending=true;this._history=null;this._historyError=false;this._schedule();
     try {const result=await this._hass.callWS({type:'history/history_during_period',start_time:new Date(Date.now()-86400000).toISOString(),end_time:new Date().toISOString(),entity_ids:[id],minimal_response:true,no_attributes:true,significant_changes_only:false});if(generation!==this._historyGeneration)return;this._history=historySamples(result,id).slice(-48);}
     catch{if(generation!==this._historyGeneration)return;this._history=[];this._historyError=true;}
-    this._schedule();
+    this._historyPending=false;this._schedule();
   }
   async _send(domain,service,data,verify){
     if(this._pending)return;const generation=this._actionGeneration;this._pending=true;this._message='';this._schedule();

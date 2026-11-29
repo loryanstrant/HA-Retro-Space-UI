@@ -22,7 +22,7 @@ Card kinds cover headings, navigation, shortcuts, weather, people at home, clima
 
 Unavailable, unknown, missing and zero are different states. A status sensor is read-only. Only explicitly configured, supported actions are offered. Climate controls use the selected entity's capabilities, temperature bounds, step and units; unsupported single-temperature controls are explained rather than inferred. A request accepted by Home Assistant without a confirming device state is labelled as unconfirmed, not as a completed state change.
 
-Energy cards show selected readings and actual recorded history for the first selected entity over the last 24 hours. Bars are recorded values, not hourly energy consumption or fabricated samples. Units come from the selected entity. When Home Assistant has no accessible numeric history, the card says No history available. History permission failures offer a retry.
+Energy cards show selected readings and actual recorded history for the first selected entity over the last 24 hours. Bars are recorded values, not hourly energy consumption or fabricated samples. Units come from the selected entity. When Home Assistant has no accessible numeric history, the card says No history available. History permission failures offer a retry. While a history request is pending, the card shows Loading history and does not offer another retry. This behaviour has offline regression coverage; installed verification remains pending.
 
 ## Starter dashboards
 
