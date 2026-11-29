@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a separate ten-view TEST1 showcase and actual desktop/phone screenshot gallery, using isolated test helpers. Rejected sidebar-exposed/cropped captures were removed from the publishing branch before public sync; replacement captures verify sidebar exclusion and complete card bounds.
+
 - Prepared the public 0.1.1 test candidate: HACS/hassfest and offline GitHub checks, published-release zip/checksum packaging with downloaded-byte verification, public documentation/issues metadata, approved MIT licensing and original local brand assets. Stable/latest promotion remains separate.
 
 - Verified manual installation of the downloaded private test.2 archive on TEST1, including setup, starter creation, served assets, reload preservation and exact test-dashboard cleanup. TEST1 is stopped; public HACS and actual-device testing remain separate.
