@@ -1,0 +1,196 @@
+{
+  "source": "Installed TEST1 dashboard, corrected browser-protocol captures",
+  "home_assistant": "2026.11.0",
+  "integration_version": "0.1.0",
+  "browser_widths": {
+    "desktop": 1440,
+    "phone": 380
+  },
+  "desktop_crop": "1184px content; 256px sidebar excluded",
+  "capture": "Browser-protocol PNG with stable full-height viewport; all cards inside crop; sidebar intersection rejected",
+  "readings": "Dedicated test helpers, eight actual recorded energy readings, weather/presence unconfigured",
+  "images": [
+    {
+      "style": "tour",
+      "name": "Grand Tour",
+      "device": "desktop",
+      "file": "tour-desktop.png",
+      "width": 1184,
+      "height": 1657,
+      "sha256": "be2ce033c39e3fbac7651ce785bfc99f01c03c3d0dc70c4e2d43fdc39d18acea"
+    },
+    {
+      "style": "tour",
+      "name": "Grand Tour",
+      "device": "phone",
+      "file": "tour-phone.png",
+      "width": 380,
+      "height": 2523,
+      "sha256": "f36afefc5dffc0dac616022b2198d494d2b62a2e7488b169b7dcec4b9e29674d"
+    },
+    {
+      "style": "mars",
+      "name": "Mars Modern",
+      "device": "desktop",
+      "file": "mars-desktop.png",
+      "width": 1184,
+      "height": 1675,
+      "sha256": "e8d63ee6002d06f433b96eef5d44282b7fd6c7a9ca75b68b462a1c387f12df51"
+    },
+    {
+      "style": "mars",
+      "name": "Mars Modern",
+      "device": "phone",
+      "file": "mars-phone.png",
+      "width": 380,
+      "height": 2487,
+      "sha256": "38a61d4dd80558df70f9201f4603d0adde7679ed164ae9b014f8fb65608c30a4"
+    },
+    {
+      "style": "console",
+      "name": "Mission Control",
+      "device": "desktop",
+      "file": "console-desktop.png",
+      "width": 1184,
+      "height": 1597,
+      "sha256": "67afb2fc1dc12f5f809de9f5a97e9fb895d9436ab2e55650d612220bfa3cf1bb"
+    },
+    {
+      "style": "console",
+      "name": "Mission Control",
+      "device": "phone",
+      "file": "console-phone.png",
+      "width": 380,
+      "height": 2447,
+      "sha256": "86b18faeeb8e3443c0e18c2653836e6444280359f0da5d7d488f85e9a7e949af"
+    },
+    {
+      "style": "atomic",
+      "name": "Atomic Home",
+      "device": "desktop",
+      "file": "atomic-desktop.png",
+      "width": 1184,
+      "height": 1665,
+      "sha256": "e99c9b35e2409de1c435a3526e056af54a1d0da415d68762dee541ae38c99333"
+    },
+    {
+      "style": "atomic",
+      "name": "Atomic Home",
+      "device": "phone",
+      "file": "atomic-phone.png",
+      "width": 380,
+      "height": 2461,
+      "sha256": "4c934f5055003f03313f192ca4be0d34b937d628ee557578a55d1c931b2d8c19"
+    },
+    {
+      "style": "transit",
+      "name": "Lunar Transit",
+      "device": "desktop",
+      "file": "transit-desktop.png",
+      "width": 1184,
+      "height": 1801,
+      "sha256": "c3693c51f63df51f7983a0309db5e49555eec2af3f2370b8b42e899fc4143d9d"
+    },
+    {
+      "style": "transit",
+      "name": "Lunar Transit",
+      "device": "phone",
+      "file": "transit-phone.png",
+      "width": 380,
+      "height": 2476,
+      "sha256": "d76731efae6f177dcb2a800b2bb1690948b2d57de82589a0cbd8b99de17aa8ed"
+    },
+    {
+      "style": "deep",
+      "name": "Deep Space",
+      "device": "desktop",
+      "file": "deep-desktop.png",
+      "width": 1184,
+      "height": 1625,
+      "sha256": "0e9c7b42ce2821e61efa23fdc3f5dd804931b6bae001f11ccf236bb33709e679"
+    },
+    {
+      "style": "deep",
+      "name": "Deep Space",
+      "device": "phone",
+      "file": "deep-phone.png",
+      "width": 380,
+      "height": 2361,
+      "sha256": "935c361062f85e486488734b9b96ac2aca1322f62b4aca8f46e98a00b998d909"
+    },
+    {
+      "style": "disco",
+      "name": "Solar Disco",
+      "device": "desktop",
+      "file": "disco-desktop.png",
+      "width": 1184,
+      "height": 1712,
+      "sha256": "d9b2efd8e48cd60e99aef4cc7a38f43440b2b813af8cce9906d68b5ddfaa40fb"
+    },
+    {
+      "style": "disco",
+      "name": "Solar Disco",
+      "device": "phone",
+      "file": "disco-phone.png",
+      "width": 380,
+      "height": 2514,
+      "sha256": "af93dc9969b090cbde516258ddebec45f0a487cd10b24b7998ecb86f5162bcf8"
+    },
+    {
+      "style": "blueprint",
+      "name": "Orbital Blueprint",
+      "device": "desktop",
+      "file": "blueprint-desktop.png",
+      "width": 1184,
+      "height": 1575,
+      "sha256": "a484c2984ce48a38ba98b18c142888ed5eb195249b0cb71f25bc146b50c67157"
+    },
+    {
+      "style": "blueprint",
+      "name": "Orbital Blueprint",
+      "device": "phone",
+      "file": "blueprint-phone.png",
+      "width": 380,
+      "height": 2461,
+      "sha256": "4a6e9d91c6dabfb47a52b7a508f87cd2920c8837a241e758359fe15d753d282c"
+    },
+    {
+      "style": "streamline",
+      "name": "Cosmic Streamline",
+      "device": "desktop",
+      "file": "streamline-desktop.png",
+      "width": 1184,
+      "height": 1714,
+      "sha256": "7505c1c665ef8ce38f52a58703b48c6e58f20185097791693849e41ac7d1f8ea"
+    },
+    {
+      "style": "streamline",
+      "name": "Cosmic Streamline",
+      "device": "phone",
+      "file": "streamline-phone.png",
+      "width": 380,
+      "height": 2567,
+      "sha256": "f364f7c92df84881805eeef0d4c632e05031f8c72900e95ae58c73144170f87f"
+    },
+    {
+      "style": "terminal",
+      "name": "Space Terminal",
+      "device": "desktop",
+      "file": "terminal-desktop.png",
+      "width": 1184,
+      "height": 1584,
+      "sha256": "4741f4b6cb35e06e0586c22308c9d927d4c11d6a9b8292c51ea63272e13d98c1"
+    },
+    {
+      "style": "terminal",
+      "name": "Space Terminal",
+      "device": "phone",
+      "file": "terminal-phone.png",
+      "width": 380,
+      "height": 2437,
+      "sha256": "675a0cb18059a35f80181f7bb4557e77b7ab31b8c49a9bedd97be8e07dc19f5f"
+    }
+  ],
+  "visual_review_gate": "Independent image inspection of all twenty replacements required before merge/public sync",
+  "rendering_bundle_matches": "0.1.1 except card-version constant"
+}

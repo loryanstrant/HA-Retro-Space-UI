@@ -1,0 +1,1275 @@
+{
+  "title": "Retro Space Showcase",
+  "views": [
+    {
+      "title": "Grand Tour",
+      "path": "tour",
+      "theme": "Retro Space - Grand Tour",
+      "type": "panel",
+      "cards": [
+        {
+          "type": "custom:retro-space-layout",
+          "style": "auto",
+          "cards": [
+            {
+              "type": "custom:retro-space-card",
+              "kind": "heading",
+              "style": "auto",
+              "title": "Grand Tour",
+              "eyebrow": "01 / 10  -  RETRO SPACE UI",
+              "subtitle": "TEST1 showcase - isolated test helpers, not household devices."
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "navigation",
+              "style": "auto",
+              "title": "Explore the styles",
+              "items": [
+                {
+                  "label": "Back",
+                  "path": "/retro-space-showcase/terminal"
+                },
+                {
+                  "label": "Here",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Next",
+                  "path": "/retro-space-showcase/mars"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "shortcuts",
+              "style": "auto",
+              "title": "Quick comparison",
+              "items": [
+                {
+                  "label": "Grand Tour",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Blueprint",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Terminal",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "weather",
+              "style": "auto",
+              "title": "Weather",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "presence",
+              "style": "auto",
+              "title": "People at home",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "climate",
+              "style": "auto",
+              "title": "Test climate",
+              "entity": "climate.retro_space_showcase_climate",
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "status",
+              "style": "auto",
+              "title": "Test checklist",
+              "entities": [
+                "input_boolean.retro_space_showcase_checklist",
+                "input_boolean.retro_space_showcase_relay"
+              ],
+              "labels": {
+                "input_boolean.retro_space_showcase_checklist": "Showcase ready",
+                "input_boolean.retro_space_showcase_relay": "Test heater"
+              },
+              "actions": {
+                "input_boolean.retro_space_showcase_checklist": {
+                  "service": "input_boolean.toggle",
+                  "label": "Toggle"
+                }
+              },
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "goal",
+              "style": "auto",
+              "title": "Test progress",
+              "entity": "input_number.retro_space_showcase_progress",
+              "goal": 100,
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "energy",
+              "style": "auto",
+              "title": "Test energy",
+              "entities": [
+                "input_number.retro_space_showcase_energy"
+              ],
+              "labels": {
+                "input_number.retro_space_showcase_energy": "Test energy reading"
+              },
+              "serial": "TEST"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mars Modern",
+      "path": "mars",
+      "theme": "Retro Space - Mars Modern",
+      "type": "panel",
+      "cards": [
+        {
+          "type": "custom:retro-space-layout",
+          "style": "auto",
+          "cards": [
+            {
+              "type": "custom:retro-space-card",
+              "kind": "heading",
+              "style": "auto",
+              "title": "Mars Modern",
+              "eyebrow": "02 / 10  -  RETRO SPACE UI",
+              "subtitle": "TEST1 showcase - isolated test helpers, not household devices."
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "navigation",
+              "style": "auto",
+              "title": "Explore the styles",
+              "items": [
+                {
+                  "label": "Back",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Here",
+                  "path": "/retro-space-showcase/mars"
+                },
+                {
+                  "label": "Next",
+                  "path": "/retro-space-showcase/console"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "shortcuts",
+              "style": "auto",
+              "title": "Quick comparison",
+              "items": [
+                {
+                  "label": "Grand Tour",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Blueprint",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Terminal",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "weather",
+              "style": "auto",
+              "title": "Weather",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "presence",
+              "style": "auto",
+              "title": "People at home",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "climate",
+              "style": "auto",
+              "title": "Test climate",
+              "entity": "climate.retro_space_showcase_climate",
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "status",
+              "style": "auto",
+              "title": "Test checklist",
+              "entities": [
+                "input_boolean.retro_space_showcase_checklist",
+                "input_boolean.retro_space_showcase_relay"
+              ],
+              "labels": {
+                "input_boolean.retro_space_showcase_checklist": "Showcase ready",
+                "input_boolean.retro_space_showcase_relay": "Test heater"
+              },
+              "actions": {
+                "input_boolean.retro_space_showcase_checklist": {
+                  "service": "input_boolean.toggle",
+                  "label": "Toggle"
+                }
+              },
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "goal",
+              "style": "auto",
+              "title": "Test progress",
+              "entity": "input_number.retro_space_showcase_progress",
+              "goal": 100,
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "energy",
+              "style": "auto",
+              "title": "Test energy",
+              "entities": [
+                "input_number.retro_space_showcase_energy"
+              ],
+              "labels": {
+                "input_number.retro_space_showcase_energy": "Test energy reading"
+              },
+              "serial": "TEST"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mission Control",
+      "path": "console",
+      "theme": "Retro Space - Mission Control",
+      "type": "panel",
+      "cards": [
+        {
+          "type": "custom:retro-space-layout",
+          "style": "auto",
+          "cards": [
+            {
+              "type": "custom:retro-space-card",
+              "kind": "heading",
+              "style": "auto",
+              "title": "Mission Control",
+              "eyebrow": "03 / 10  -  RETRO SPACE UI",
+              "subtitle": "TEST1 showcase - isolated test helpers, not household devices."
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "navigation",
+              "style": "auto",
+              "title": "Explore the styles",
+              "items": [
+                {
+                  "label": "Back",
+                  "path": "/retro-space-showcase/mars"
+                },
+                {
+                  "label": "Here",
+                  "path": "/retro-space-showcase/console"
+                },
+                {
+                  "label": "Next",
+                  "path": "/retro-space-showcase/atomic"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "shortcuts",
+              "style": "auto",
+              "title": "Quick comparison",
+              "items": [
+                {
+                  "label": "Grand Tour",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Blueprint",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Terminal",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "weather",
+              "style": "auto",
+              "title": "Weather",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "presence",
+              "style": "auto",
+              "title": "People at home",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "climate",
+              "style": "auto",
+              "title": "Test climate",
+              "entity": "climate.retro_space_showcase_climate",
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "status",
+              "style": "auto",
+              "title": "Test checklist",
+              "entities": [
+                "input_boolean.retro_space_showcase_checklist",
+                "input_boolean.retro_space_showcase_relay"
+              ],
+              "labels": {
+                "input_boolean.retro_space_showcase_checklist": "Showcase ready",
+                "input_boolean.retro_space_showcase_relay": "Test heater"
+              },
+              "actions": {
+                "input_boolean.retro_space_showcase_checklist": {
+                  "service": "input_boolean.toggle",
+                  "label": "Toggle"
+                }
+              },
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "goal",
+              "style": "auto",
+              "title": "Test progress",
+              "entity": "input_number.retro_space_showcase_progress",
+              "goal": 100,
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "energy",
+              "style": "auto",
+              "title": "Test energy",
+              "entities": [
+                "input_number.retro_space_showcase_energy"
+              ],
+              "labels": {
+                "input_number.retro_space_showcase_energy": "Test energy reading"
+              },
+              "serial": "TEST"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Atomic Home",
+      "path": "atomic",
+      "theme": "Retro Space - Atomic Home",
+      "type": "panel",
+      "cards": [
+        {
+          "type": "custom:retro-space-layout",
+          "style": "auto",
+          "cards": [
+            {
+              "type": "custom:retro-space-card",
+              "kind": "heading",
+              "style": "auto",
+              "title": "Atomic Home",
+              "eyebrow": "04 / 10  -  RETRO SPACE UI",
+              "subtitle": "TEST1 showcase - isolated test helpers, not household devices."
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "navigation",
+              "style": "auto",
+              "title": "Explore the styles",
+              "items": [
+                {
+                  "label": "Back",
+                  "path": "/retro-space-showcase/console"
+                },
+                {
+                  "label": "Here",
+                  "path": "/retro-space-showcase/atomic"
+                },
+                {
+                  "label": "Next",
+                  "path": "/retro-space-showcase/transit"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "shortcuts",
+              "style": "auto",
+              "title": "Quick comparison",
+              "items": [
+                {
+                  "label": "Grand Tour",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Blueprint",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Terminal",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "weather",
+              "style": "auto",
+              "title": "Weather",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "presence",
+              "style": "auto",
+              "title": "People at home",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "climate",
+              "style": "auto",
+              "title": "Test climate",
+              "entity": "climate.retro_space_showcase_climate",
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "status",
+              "style": "auto",
+              "title": "Test checklist",
+              "entities": [
+                "input_boolean.retro_space_showcase_checklist",
+                "input_boolean.retro_space_showcase_relay"
+              ],
+              "labels": {
+                "input_boolean.retro_space_showcase_checklist": "Showcase ready",
+                "input_boolean.retro_space_showcase_relay": "Test heater"
+              },
+              "actions": {
+                "input_boolean.retro_space_showcase_checklist": {
+                  "service": "input_boolean.toggle",
+                  "label": "Toggle"
+                }
+              },
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "goal",
+              "style": "auto",
+              "title": "Test progress",
+              "entity": "input_number.retro_space_showcase_progress",
+              "goal": 100,
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "energy",
+              "style": "auto",
+              "title": "Test energy",
+              "entities": [
+                "input_number.retro_space_showcase_energy"
+              ],
+              "labels": {
+                "input_number.retro_space_showcase_energy": "Test energy reading"
+              },
+              "serial": "TEST"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Lunar Transit",
+      "path": "transit",
+      "theme": "Retro Space - Lunar Transit",
+      "type": "panel",
+      "cards": [
+        {
+          "type": "custom:retro-space-layout",
+          "style": "auto",
+          "cards": [
+            {
+              "type": "custom:retro-space-card",
+              "kind": "heading",
+              "style": "auto",
+              "title": "Lunar Transit",
+              "eyebrow": "05 / 10  -  RETRO SPACE UI",
+              "subtitle": "TEST1 showcase - isolated test helpers, not household devices."
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "navigation",
+              "style": "auto",
+              "title": "Explore the styles",
+              "items": [
+                {
+                  "label": "Back",
+                  "path": "/retro-space-showcase/atomic"
+                },
+                {
+                  "label": "Here",
+                  "path": "/retro-space-showcase/transit"
+                },
+                {
+                  "label": "Next",
+                  "path": "/retro-space-showcase/deep"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "shortcuts",
+              "style": "auto",
+              "title": "Quick comparison",
+              "items": [
+                {
+                  "label": "Grand Tour",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Blueprint",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Terminal",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "weather",
+              "style": "auto",
+              "title": "Weather",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "presence",
+              "style": "auto",
+              "title": "People at home",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "climate",
+              "style": "auto",
+              "title": "Test climate",
+              "entity": "climate.retro_space_showcase_climate",
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "status",
+              "style": "auto",
+              "title": "Test checklist",
+              "entities": [
+                "input_boolean.retro_space_showcase_checklist",
+                "input_boolean.retro_space_showcase_relay"
+              ],
+              "labels": {
+                "input_boolean.retro_space_showcase_checklist": "Showcase ready",
+                "input_boolean.retro_space_showcase_relay": "Test heater"
+              },
+              "actions": {
+                "input_boolean.retro_space_showcase_checklist": {
+                  "service": "input_boolean.toggle",
+                  "label": "Toggle"
+                }
+              },
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "goal",
+              "style": "auto",
+              "title": "Test progress",
+              "entity": "input_number.retro_space_showcase_progress",
+              "goal": 100,
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "energy",
+              "style": "auto",
+              "title": "Test energy",
+              "entities": [
+                "input_number.retro_space_showcase_energy"
+              ],
+              "labels": {
+                "input_number.retro_space_showcase_energy": "Test energy reading"
+              },
+              "serial": "TEST"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Deep Space",
+      "path": "deep",
+      "theme": "Retro Space - Deep Space",
+      "type": "panel",
+      "cards": [
+        {
+          "type": "custom:retro-space-layout",
+          "style": "auto",
+          "cards": [
+            {
+              "type": "custom:retro-space-card",
+              "kind": "heading",
+              "style": "auto",
+              "title": "Deep Space",
+              "eyebrow": "06 / 10  -  RETRO SPACE UI",
+              "subtitle": "TEST1 showcase - isolated test helpers, not household devices."
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "navigation",
+              "style": "auto",
+              "title": "Explore the styles",
+              "items": [
+                {
+                  "label": "Back",
+                  "path": "/retro-space-showcase/transit"
+                },
+                {
+                  "label": "Here",
+                  "path": "/retro-space-showcase/deep"
+                },
+                {
+                  "label": "Next",
+                  "path": "/retro-space-showcase/disco"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "shortcuts",
+              "style": "auto",
+              "title": "Quick comparison",
+              "items": [
+                {
+                  "label": "Grand Tour",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Blueprint",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Terminal",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "weather",
+              "style": "auto",
+              "title": "Weather",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "presence",
+              "style": "auto",
+              "title": "People at home",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "climate",
+              "style": "auto",
+              "title": "Test climate",
+              "entity": "climate.retro_space_showcase_climate",
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "status",
+              "style": "auto",
+              "title": "Test checklist",
+              "entities": [
+                "input_boolean.retro_space_showcase_checklist",
+                "input_boolean.retro_space_showcase_relay"
+              ],
+              "labels": {
+                "input_boolean.retro_space_showcase_checklist": "Showcase ready",
+                "input_boolean.retro_space_showcase_relay": "Test heater"
+              },
+              "actions": {
+                "input_boolean.retro_space_showcase_checklist": {
+                  "service": "input_boolean.toggle",
+                  "label": "Toggle"
+                }
+              },
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "goal",
+              "style": "auto",
+              "title": "Test progress",
+              "entity": "input_number.retro_space_showcase_progress",
+              "goal": 100,
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "energy",
+              "style": "auto",
+              "title": "Test energy",
+              "entities": [
+                "input_number.retro_space_showcase_energy"
+              ],
+              "labels": {
+                "input_number.retro_space_showcase_energy": "Test energy reading"
+              },
+              "serial": "TEST"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Solar Disco",
+      "path": "disco",
+      "theme": "Retro Space - Solar Disco",
+      "type": "panel",
+      "cards": [
+        {
+          "type": "custom:retro-space-layout",
+          "style": "auto",
+          "cards": [
+            {
+              "type": "custom:retro-space-card",
+              "kind": "heading",
+              "style": "auto",
+              "title": "Solar Disco",
+              "eyebrow": "07 / 10  -  RETRO SPACE UI",
+              "subtitle": "TEST1 showcase - isolated test helpers, not household devices."
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "navigation",
+              "style": "auto",
+              "title": "Explore the styles",
+              "items": [
+                {
+                  "label": "Back",
+                  "path": "/retro-space-showcase/deep"
+                },
+                {
+                  "label": "Here",
+                  "path": "/retro-space-showcase/disco"
+                },
+                {
+                  "label": "Next",
+                  "path": "/retro-space-showcase/blueprint"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "shortcuts",
+              "style": "auto",
+              "title": "Quick comparison",
+              "items": [
+                {
+                  "label": "Grand Tour",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Blueprint",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Terminal",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "weather",
+              "style": "auto",
+              "title": "Weather",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "presence",
+              "style": "auto",
+              "title": "People at home",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "climate",
+              "style": "auto",
+              "title": "Test climate",
+              "entity": "climate.retro_space_showcase_climate",
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "status",
+              "style": "auto",
+              "title": "Test checklist",
+              "entities": [
+                "input_boolean.retro_space_showcase_checklist",
+                "input_boolean.retro_space_showcase_relay"
+              ],
+              "labels": {
+                "input_boolean.retro_space_showcase_checklist": "Showcase ready",
+                "input_boolean.retro_space_showcase_relay": "Test heater"
+              },
+              "actions": {
+                "input_boolean.retro_space_showcase_checklist": {
+                  "service": "input_boolean.toggle",
+                  "label": "Toggle"
+                }
+              },
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "goal",
+              "style": "auto",
+              "title": "Test progress",
+              "entity": "input_number.retro_space_showcase_progress",
+              "goal": 100,
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "energy",
+              "style": "auto",
+              "title": "Test energy",
+              "entities": [
+                "input_number.retro_space_showcase_energy"
+              ],
+              "labels": {
+                "input_number.retro_space_showcase_energy": "Test energy reading"
+              },
+              "serial": "TEST"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Orbital Blueprint",
+      "path": "blueprint",
+      "theme": "Retro Space - Orbital Blueprint",
+      "type": "panel",
+      "cards": [
+        {
+          "type": "custom:retro-space-layout",
+          "style": "auto",
+          "cards": [
+            {
+              "type": "custom:retro-space-card",
+              "kind": "heading",
+              "style": "auto",
+              "title": "Orbital Blueprint",
+              "eyebrow": "08 / 10  -  RETRO SPACE UI",
+              "subtitle": "TEST1 showcase - isolated test helpers, not household devices."
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "navigation",
+              "style": "auto",
+              "title": "Explore the styles",
+              "items": [
+                {
+                  "label": "Back",
+                  "path": "/retro-space-showcase/disco"
+                },
+                {
+                  "label": "Here",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Next",
+                  "path": "/retro-space-showcase/streamline"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "shortcuts",
+              "style": "auto",
+              "title": "Quick comparison",
+              "items": [
+                {
+                  "label": "Grand Tour",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Blueprint",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Terminal",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "weather",
+              "style": "auto",
+              "title": "Weather",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "presence",
+              "style": "auto",
+              "title": "People at home",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "climate",
+              "style": "auto",
+              "title": "Test climate",
+              "entity": "climate.retro_space_showcase_climate",
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "status",
+              "style": "auto",
+              "title": "Test checklist",
+              "entities": [
+                "input_boolean.retro_space_showcase_checklist",
+                "input_boolean.retro_space_showcase_relay"
+              ],
+              "labels": {
+                "input_boolean.retro_space_showcase_checklist": "Showcase ready",
+                "input_boolean.retro_space_showcase_relay": "Test heater"
+              },
+              "actions": {
+                "input_boolean.retro_space_showcase_checklist": {
+                  "service": "input_boolean.toggle",
+                  "label": "Toggle"
+                }
+              },
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "goal",
+              "style": "auto",
+              "title": "Test progress",
+              "entity": "input_number.retro_space_showcase_progress",
+              "goal": 100,
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "energy",
+              "style": "auto",
+              "title": "Test energy",
+              "entities": [
+                "input_number.retro_space_showcase_energy"
+              ],
+              "labels": {
+                "input_number.retro_space_showcase_energy": "Test energy reading"
+              },
+              "serial": "TEST"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cosmic Streamline",
+      "path": "streamline",
+      "theme": "Retro Space - Cosmic Streamline",
+      "type": "panel",
+      "cards": [
+        {
+          "type": "custom:retro-space-layout",
+          "style": "auto",
+          "cards": [
+            {
+              "type": "custom:retro-space-card",
+              "kind": "heading",
+              "style": "auto",
+              "title": "Cosmic Streamline",
+              "eyebrow": "09 / 10  -  RETRO SPACE UI",
+              "subtitle": "TEST1 showcase - isolated test helpers, not household devices."
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "navigation",
+              "style": "auto",
+              "title": "Explore the styles",
+              "items": [
+                {
+                  "label": "Back",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Here",
+                  "path": "/retro-space-showcase/streamline"
+                },
+                {
+                  "label": "Next",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "shortcuts",
+              "style": "auto",
+              "title": "Quick comparison",
+              "items": [
+                {
+                  "label": "Grand Tour",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Blueprint",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Terminal",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "weather",
+              "style": "auto",
+              "title": "Weather",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "presence",
+              "style": "auto",
+              "title": "People at home",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "climate",
+              "style": "auto",
+              "title": "Test climate",
+              "entity": "climate.retro_space_showcase_climate",
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "status",
+              "style": "auto",
+              "title": "Test checklist",
+              "entities": [
+                "input_boolean.retro_space_showcase_checklist",
+                "input_boolean.retro_space_showcase_relay"
+              ],
+              "labels": {
+                "input_boolean.retro_space_showcase_checklist": "Showcase ready",
+                "input_boolean.retro_space_showcase_relay": "Test heater"
+              },
+              "actions": {
+                "input_boolean.retro_space_showcase_checklist": {
+                  "service": "input_boolean.toggle",
+                  "label": "Toggle"
+                }
+              },
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "goal",
+              "style": "auto",
+              "title": "Test progress",
+              "entity": "input_number.retro_space_showcase_progress",
+              "goal": 100,
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "energy",
+              "style": "auto",
+              "title": "Test energy",
+              "entities": [
+                "input_number.retro_space_showcase_energy"
+              ],
+              "labels": {
+                "input_number.retro_space_showcase_energy": "Test energy reading"
+              },
+              "serial": "TEST"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Space Terminal",
+      "path": "terminal",
+      "theme": "Retro Space - Space Terminal",
+      "type": "panel",
+      "cards": [
+        {
+          "type": "custom:retro-space-layout",
+          "style": "auto",
+          "cards": [
+            {
+              "type": "custom:retro-space-card",
+              "kind": "heading",
+              "style": "auto",
+              "title": "Space Terminal",
+              "eyebrow": "10 / 10  -  RETRO SPACE UI",
+              "subtitle": "TEST1 showcase - isolated test helpers, not household devices."
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "navigation",
+              "style": "auto",
+              "title": "Explore the styles",
+              "items": [
+                {
+                  "label": "Back",
+                  "path": "/retro-space-showcase/streamline"
+                },
+                {
+                  "label": "Here",
+                  "path": "/retro-space-showcase/terminal"
+                },
+                {
+                  "label": "Next",
+                  "path": "/retro-space-showcase/tour"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "shortcuts",
+              "style": "auto",
+              "title": "Quick comparison",
+              "items": [
+                {
+                  "label": "Grand Tour",
+                  "path": "/retro-space-showcase/tour"
+                },
+                {
+                  "label": "Blueprint",
+                  "path": "/retro-space-showcase/blueprint"
+                },
+                {
+                  "label": "Terminal",
+                  "path": "/retro-space-showcase/terminal"
+                }
+              ]
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "weather",
+              "style": "auto",
+              "title": "Weather",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "presence",
+              "style": "auto",
+              "title": "People at home",
+              "serial": "NOT CONNECTED"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "climate",
+              "style": "auto",
+              "title": "Test climate",
+              "entity": "climate.retro_space_showcase_climate",
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "status",
+              "style": "auto",
+              "title": "Test checklist",
+              "entities": [
+                "input_boolean.retro_space_showcase_checklist",
+                "input_boolean.retro_space_showcase_relay"
+              ],
+              "labels": {
+                "input_boolean.retro_space_showcase_checklist": "Showcase ready",
+                "input_boolean.retro_space_showcase_relay": "Test heater"
+              },
+              "actions": {
+                "input_boolean.retro_space_showcase_checklist": {
+                  "service": "input_boolean.toggle",
+                  "label": "Toggle"
+                }
+              },
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "goal",
+              "style": "auto",
+              "title": "Test progress",
+              "entity": "input_number.retro_space_showcase_progress",
+              "goal": 100,
+              "serial": "TEST"
+            },
+            {
+              "type": "custom:retro-space-card",
+              "kind": "energy",
+              "style": "auto",
+              "title": "Test energy",
+              "entities": [
+                "input_number.retro_space_showcase_energy"
+              ],
+              "labels": {
+                "input_number.retro_space_showcase_energy": "Test energy reading"
+              },
+              "serial": "TEST"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
