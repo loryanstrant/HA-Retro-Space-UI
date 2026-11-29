@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Centred Cosmic Streamline climate headings inside the curved panel so light labels do not cross onto the light background. Final installed acceptance is recorded separately.
+
 - Fixed history retry feedback to show Loading immediately and prevent duplicate pending or post-response requests; offline regressions pass and installed acceptance is still pending.
 
 - Distinguished nested-card layout inheritance from explicitly following the dashboard theme in the native style selector.

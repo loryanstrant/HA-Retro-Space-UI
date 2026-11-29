@@ -226,6 +226,7 @@
 .rs-root[data-style=streamline] .people{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rs-root[data-style=streamline] .avatar{border:3px double #153f43;background:#fbf4e1}
 .rs-root[data-style=streamline] .climate{--rs-panel:#153f43;--rs-ink:#fbf4e1;--rs-muted:#fbf4e1;--rs-line:#fbf4e1;border-radius:150px 150px 24px 24px;padding-top:42px;box-shadow:inset 0 0 0 5px #416366}
+.rs-root[data-style=streamline] .climate .panel-head{justify-content:center;border:0;text-align:center}
 .rs-root[data-style=streamline] .gauge{border:5px double #fbf4e1}
 .rs-root[data-style=streamline] .gauge-core{border:5px double #153f43;background:#fbf4e1;color:#153f43}
 .rs-root[data-style=streamline] .temp-actions button{border:3px double #fbf4e1;border-radius:30px;background:#153f43;color:#fbf4e1}
