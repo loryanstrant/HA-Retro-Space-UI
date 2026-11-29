@@ -1,30 +1,75 @@
 # Verification record
 
-Development in progress. This record deliberately separates offline results from installed-package evidence.
+Private development remains incomplete. Offline checks, installed DEV behaviour and release-path acceptance are separate results. No production or stable-release approval is implied.
 
 ## Offline evidence (30 November 2026, AEDT)
 
 - Exact upstream font binaries match all three approved originals by SHA-256. Original OFL licences and attribution are bundled; see [font provenance](font-provenance.md).
-- `devenv --link` builds the isolated pinned test environment. Local Python is 3.12; `pytest-homeassistant-custom-component==0.13.205` supplies HA 2025.1.4, with its exact frontend package. This is a baseline, NOT the DEV target.
-- `.venv/bin/python -m pytest -q --tb=short --disable-warnings`: 49 tests passed at this milestone, including real frontend/Lovelace collections, collisions, preservation, rollback, wrapped handler compatibility and font/translation packaging checks.
-- `node --test tests/frontend/*.test.js`: 25 state/capability, editor and card lifecycle tests passed, including deferred-request/action regressions. Real browser action/editor coverage remains outstanding.
-- `npm run build` and `python scripts/package.py`: local-only frontend build and deterministic integration-root ZIP created. Archive root, translations and every font/licence hash verified from archive contents.
-- Python lint passes after formatting. Official hassfest passes without warnings using `ghcr.io/home-assistant/hassfest:latest` against the verified host worktree mount. HACS official validation remains unrun because the required public repository/release path is not authorised.
+- `devenv --link` builds the isolated pinned environment. Local Python is 3.12; `pytest-homeassistant-custom-component==0.13.205` supplies HA 2025.1.4 and its exact frontend package. This is a baseline, NOT the DEV target.
+- Final checkpoint: `npm run build`, `npm run lint`, `npm test`, `.venv/bin/python -m pytest -q --tb=short --disable-warnings`, `.venv/bin/ruff check custom_components tests scripts/package.py` and `python scripts/package.py` all pass. Python: 49 tests. Frontend: 25 tests.
+- Coverage includes real baseline Lovelace collections, setup/reload/unload, collisions, preservation, rollback/native-edit races, target compatibility adapter, font/translation packaging, editor inheritance, deferred history, stale action results and duplicate layout slots. Baseline tests do not prove target-version compatibility.
+- The build produces a dependency-free frontend and deterministic integration-root ZIP. Archive root, translations and bundled font/licence hashes were checked at the earlier packaging checkpoint. The final command rebuilt `dist/retro_space_ui.zip`; that local archive is not evidence of release installation.
+- Official hassfest passed without warnings at the earlier checkpoint using `ghcr.io/home-assistant/hassfest:latest` and the verified worktree mount. HACS official validation remains unrun; public GitHub/HACS delivery has not been authorised or tested.
 
 ## Design previews
 
-Revised setup/editor proposal: `_IMAGES/setup-editor-plain-labels-d8cbb79538674df79bbc274ded2c3b79-1440x1000.png` and `-380x800.png`. Both are proposals, not built UI. The owner explicitly approved this revised design through the parent session. Design approval is not installed verification or deployment authorisation. Phone browser capture `_IMAGES/mcp-browser_take_screenshot-1795957684951886742-1-f03bedbe.png` was visually inspected; labels fit and phone page had no horizontal overflow. Desktop browser transport terminated; that check did not pass. Consultant returned only a quota notice, not a visual review.
+Revised setup/editor proposals are `_IMAGES/setup-editor-plain-labels-d8cbb79538674df79bbc274ded2c3b79-1440x1000.png` and `-380x800.png`. The owner explicitly approved this revised design through the parent session. These are proposals, not built UI or deployment authorisation. Consultant quota responses are not counted as reviews.
 
-## Live boundaries and gaps
+## Installed DEV target and boundaries
 
-Live Dockhand environment 3 listed HomeAssistant-DEV as `created`, with image label HA 2026.11.3. DEV was started by this project and the component copied after confirming no existing Retro Space UI component. Initial setup form completed, but the entry remained in setup_retry due to our use of a removed frontend constant re-export. The import was corrected to homeassistant.const and regression-tested. The next routed restart returned an uncertain DiscoveryError. A later exact process-start check proved that restart had not occurred. A fresh Dockhand DEV-only restart succeeded; actual WebSocket state now reports loaded, ten themes and both resources. The parent independently observed the same loaded registrations. TEST1/TEST2 remain untouched. Production is outside scope.
+Dockhand environment 3 on BLASTER reports HomeAssistant-DEV running HA 2026.11.3. DEV was started by this project. No existing Retro Space UI component was present before the component copy. An initial setup_retry caused by a removed frontend constant re-export was corrected and regression-tested. After verifying an uncertain restart had not occurred, a fresh DEV-only Dockhand restart succeeded. WebSocket state then reported the integration loaded, ten themes and both Lovelace resources; the parent independently observed those registrations.
 
-Pending: installed setup/editor verification, real target config/options flow, resource/theme reload, safe actions, starter creation/collision, served decompressed asset bodies, browser-used fonts, all ten installed styles at 1440px and 380px plus 360px checks, keyboard/accessibility and companion-WebView coverage. Mockups do not count as those checks.
+No production operation occurred. TEST1 was used only for the separately recorded private release-path attempt and is stopped; no successful release-install acceptance is claimed. TEST2 remains untouched and stopped. The private Gitea draft archive was independently checked by the parent, but an available archive is not an installed-package result. Public mirror creation and stable/latest promotion remain outside scope.
 
-Private manual release-artifact testing on TEST1 will use a Gitea draft with an attached integration ZIP, downloaded rather than host-copied from the working tree. This route does not require a public mirror. Public HACS/GitHub delivery remains unauthorised/unverified; no mirror is created. No TEST1 result is claimed yet.
+## Installed setup, editor and safe controls
 
-Independent read-only checkpoint review completed; its four findings were fixed with regressions. See [review evidence](review-checkpoint.md). No second review or parent diff QA is claimed. A source-equivalence regression verifies that the generated CSS literal exactly matches the complete editable stylesheet that was reviewed. [Draft HA-Retro-Space-UI #2](https://gitea.strant.casa/loryanstrant/HA-Retro-Space-UI/pulls/2) is open, not merged. Project-started DEV remains running during the ongoing installed test; it must be stopped when this project finishes unless shared use requires leaving it running. The exact temporary preview process and disposable hassfest image were removed after checking.
+The saved successful browser results from this session establish the following on DEV:
 
-## Installed native editor checkpoint
+- Native options open with Create starter dashboard off by default. Desktop dialog and 380px full-screen dialog were captured; the phone dialog measured no horizontal overflow. Choosing optional devices uses native entity selectors. The creation summary requires a separate confirmation; submitting without confirmation stayed on that step with a validation error.
+- An explicitly confirmed temporary starter created separate Family Area and Mobile views with the selected theme and bindings. Before creation, all five existing dashboards had configurations captured. Afterwards, none of those configurations changed. A repeat request with the same name returned `dashboard_exists`, and exactly one temporary dashboard remained.
+- Installed native `ha-form` value-changed events preserved omitted nested style during unrelated edits, saved explicit `auto`, passed `auto` to the runtime child and removed the override on selecting inheritance. A visible Title edit at 380px retained inheritance and measured no panel overflow. Screenshots: `_IMAGES/mcp-browser_take_screenshot-1795980466866981488-1-74ab0501.png` (desktop) and `_IMAGES/mcp-browser_take_screenshot-1795980534983715684-1-713e6cdd.png` (phone).
+- Isolated QA climate control changed a helper-backed target from 20 to 20.5 and reported State updated after the observed state change. Heat mode changed only the QA relay to on. Increment/decrement controls were disabled at the configured upper/lower bounds. An explicitly bound QA status action changed that relay from on to off. No household device action was used.
+- The temporary dashboard contains all nine card kinds: heading, navigation, weather, presence, climate, status, energy, goal and shortcuts. Missing selections remain explicit; this does not establish real weather, presence or recorded-history correctness.
 
-On HA 2026.11.3, the installed bundle registers both card and editor elements. A browser-only panel uses real HA native forms and the real DEV hass object; no saved dashboard is altered. Actual ha-form value-changed events verify that unrelated title edits retain omitted nested style, explicit auto is saved and passed through to the runtime child, and choosing inherit removes the override. Filling the visible Title field at 380px updates the nested config without losing inheritance; measured panel horizontal overflow is false. Desktop screenshot `_IMAGES/mcp-browser_take_screenshot-1795980466866981488-1-74ab0501.png` was visually inspected. This is installed component/editor evidence, not starter-dashboard or action QA.
+Setup screenshots: `_IMAGES/mcp-browser_take_screenshot-1795980980949217549-1-1c007a72.png` (desktop optional starter), `_IMAGES/mcp-browser_take_screenshot-1795981055504818019-1-06578f8b.png` (phone optional starter), `_IMAGES/mcp-browser_take_screenshot-1795981341785873350-1-459a1af5.png` (name/style), `_IMAGES/mcp-browser_take_screenshot-1795981592359043307-1-4e15d633.png` (native entity selector), `_IMAGES/mcp-browser_take_screenshot-1795981713515495053-1-b68ed078.png` (explicit confirmation).
+
+These image paths are session artefacts, not shipped product assets. The shorter final label Use layout style passes offline tests but has not received a fresh installed screenshot; the editor screenshots show its longer preceding wording.
+
+## Installed theme screenshot matrix
+
+Screenshots use desktop 1440x1000 and phone 380x800, the repository's configured screenshot sizes. Each recorded measurement below found no overflowing card root. Geometry/style identifiers changed on the installed dashboard, not merely in a mockup. The first six paired styles were visually inspected during the earlier pass; this continuation audited their saved measurements and paths rather than claiming a new visual inspection.
+
+| Style | Desktop session image | Phone session image | Evidence limit |
+| --- | --- | --- | --- |
+| Grand Tour | `mcp-browser_take_screenshot-1795982074928209623-1-fa2c5b2a.png` | `mcp-browser_take_screenshot-1795982139281042715-1-51ef0a14.png` | Both captured; no measured card overflow |
+| Mars Modern | `mcp-browser_take_screenshot-1795982350267733611-1-0a9c17c6.png` | `mcp-browser_take_screenshot-1795982415689174133-1-676899a4.png` | Both captured; no measured card overflow |
+| Mission Control | `mcp-browser_take_screenshot-1795982453349489402-1-8178f87d.png` | `mcp-browser_take_screenshot-1795982529480657948-1-63c9d412.png` | Both captured; no measured card overflow |
+| Atomic Home | `mcp-browser_take_screenshot-1795982588189782174-1-0a725c4d.png` | `mcp-browser_take_screenshot-1795982897237573747-1-0bf95b7d.png` | Both captured; no measured card overflow |
+| Lunar Transit | `mcp-browser_take_screenshot-1795982969081497003-1-e4a66aac.png` | `mcp-browser_take_screenshot-1795983001086664424-1-a56cc5dd.png` | Both captured; native fixed toolbar hidden only in browser for unobstructed image |
+| Deep Space | `mcp-browser_take_screenshot-1795983040514687721-1-a881a5be.png` | `mcp-browser_take_screenshot-1795983141612595501-1-0949706a.png` | Both captured; no measured card overflow |
+| Solar Disco | `mcp-browser_take_screenshot-1795983187123657283-1-f282e4df.png` | Pending | Desktop captured/measured; final pair inspection incomplete |
+| Orbital Blueprint | Pending | Pending | Installed acceptance incomplete |
+| Cosmic Streamline | Pending | Pending | Installed acceptance incomplete |
+| Space Terminal | Pending | Pending | Installed acceptance incomplete |
+
+All matrix images are under this session's `_IMAGES/`. Long-label/control edge checks at 360px remain outstanding. No actual companion app/WebView test was performed.
+
+## Font evidence and limits
+
+On the installed Grand Tour dashboard, `document.fonts` reported all three faces loaded: Retro Space Display weight 400 and Retro Space Barlow weights 400/600. Computed heading/body family declarations matched Retro Space Display and Retro Space Barlow respectively. Those observations establish loaded faces and requested CSS families, NOT the actual glyph font used for every rendered label. Platform-font/glyph inspection and a complete served/decompressed JS/CSS/font body comparison against the final build remain acceptance gaps. Space Terminal's intended monospace rendering is also unverified.
+
+## Blockers and remaining acceptance
+
+A fresh continuation first probed the browser read-only and found `about:blank`. The next exact discovered `playwright/playwright-browser_run_code_unsafe` action, intended only to reopen the temporary DEV dashboard, was refused by the router with `DiscoveryError: router search failed; use explicit selection, not guessed tools; no automatic retry`. No automatic retry, login replay, dashboard save or restart followed. This is an action-transport failure, not evidence that Home Assistant is unavailable.
+
+Remaining: Solar Disco phone and final pair inspection; Blueprint/Streamline/Terminal both widths; 360px edge cases; actual glyph fonts; final served asset-body equality; native reload/resource preservation on target; real history/error/empty-state checks; full keyboard/focus/touch-target/contrast checks; installed release-artifact acceptance on TEST1; HACS delivery validation; companion-WebView coverage.
+
+The existing independent implementation review and fixed findings are in [review-checkpoint.md](review-checkpoint.md). A fresh read-only review of the pending four-substitution label change was refused before dispatch because writer recovery is pending. The named recovery journal confirms the prior editor/test file writes and lists preserved Python/test cache changes; no recovery journal was modified. This is not a completed second review. A tiny consultant fallback also returned only a quota notice (job `76628752-c9da-4980-8d35-575fdf602faa`), not findings. Parent diff QA is still required.
+
+[Draft HA-Retro-Space-UI #2](https://gitea.strant.casa/loryanstrant/HA-Retro-Space-UI/pulls/2) must remain unmerged pending installed acceptance and parent QA.
+
+## Cleanup handoff
+
+At the live continuation check: DEV running, TEST1/TEST2 stopped. DEV is retained for ongoing acceptance by the parent session, not silently shut down while work remains active. No TEST1/TEST2 start or restart was performed in this continuation. Earlier temporary preview process and disposable hassfest image were removed. No new container, volume, server or build cache was created by this continuation.
+
+Before project completion, remove only confirmed project-owned QA resources: temporary dashboard title `Retro Space QA f1b338`, id `retro_space_retro_space_qa_f1b338`, URL path `retro-space-retro-space-qa-f1b338`; QA entities `climate.retro_space_qa_f1b338_climate`, `input_boolean.retro_space_qa_f1b338_relay`, `input_number.retro_space_qa_f1b338_temperature` and `sensor.retro_space_qa_f1b338_reading`. Resolve owning helper/config entries live before removal; never infer ownership from a name filter. Preserve unrelated dashboard contents, helpers and the integration's ownership ledger. Cleanup has not been verified and is not claimed complete. Stop DEV through Dockhand only once the parent finishes and confirms no other session needs DEV.

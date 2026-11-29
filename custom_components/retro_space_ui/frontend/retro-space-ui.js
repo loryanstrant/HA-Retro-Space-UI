@@ -217,7 +217,7 @@ if(!customElements.get('retro-space-layout'))customElements.define('retro-space-
 const EDITOR_DOMAINS={weather:['weather'],climate:['climate'],presence:['person','device_tracker','binary_sensor'],goal:['sensor','number','input_number','counter'],energy:['sensor']};
 const EDITOR_LABELS={kind:'Card type',style:'Style',title:'Title',subtitle:'Subtitle',eyebrow:'Eyebrow',serial:'Serial',entity:'Entity',entities:'Entities',goal:'Goal target',label:'Label',path:'Local destination path',icon:'Icon',initials:'Initials',service:'Explicit action',actionLabel:'Action button label'};
 const editorText=name=>({name,selector:{text:{}}});
-const editorStyleField=(inherit=false)=>({name:'style',selector:{select:{mode:'dropdown',options:[...(inherit?[{value:'inherit',label:'Use layout style (or dashboard theme)'}]:[]),{value:'auto',label:'Follow dashboard theme'},...Object.entries(STYLES).map(([value,label])=>({value,label}))]}}});
+const editorStyleField=(inherit=false)=>({name:'style',selector:{select:{mode:'dropdown',options:[...(inherit?[{value:'inherit',label:'Use layout style'}]:[]),{value:'auto',label:'Follow dashboard theme'},...Object.entries(STYLES).map(([value,label])=>({value,label}))]}}});
 function editorSchema(config={}) {
   const kind=config.kind || 'status';
   const schema=[{name:'kind',selector:{select:{mode:'dropdown',options:KINDS.map(value=>({value,label:value[0].toUpperCase()+value.slice(1)}))}}},editorStyleField(true),...['title',...(kind==='heading'?['subtitle','eyebrow']:['serial'])].map(editorText)];

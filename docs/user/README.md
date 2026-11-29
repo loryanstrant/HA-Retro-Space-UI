@@ -12,13 +12,13 @@ This is a private development build, not a stable release. Local tests are usefu
 4. Confirm setup. Setup adds themes and card resources; setup does not select your theme or create a dashboard.
 5. Use Home Assistant's existing profile or dashboard-view theme control to select a `Retro Space - ...` theme. Ordinary cards inherit normal colours and fonts, but detailed retro shapes are provided by the matching cards.
 
-HACS packaging is prepared, but HACS release installation remains unverified until an authorised mirror and published release exist. Actual menu labels on the DEV target still require verification.
+HACS packaging is prepared, but HACS release installation remains unverified until an authorised mirror and published release exist. DEV's integration Configure action and native starter wizard have been exercised; full release-install acceptance remains incomplete.
 
 ## Matching cards
 
 Add a Retro Space UI card in the dashboard card picker. The native editor offers labelled fields, entity selectors and style selection. Installed editor verification remains recorded separately in the verification log.
 
-Card kinds cover headings, navigation, shortcuts, weather, people at home, climate controls, status readings, goals and energy. The default Style follows the selected dashboard theme. A per-card style override is available in configuration. Inside a layout, Use layout style (or dashboard theme) preserves inheritance; Follow dashboard theme explicitly ignores the layout override. Under a non-retro theme the card uses readable neutral Home Assistant colours.
+Card kinds cover headings, navigation, shortcuts, weather, people at home, climate controls, status readings, goals and energy. The default Style follows the selected dashboard theme. A per-card style override is available in configuration. Inside a layout, Use layout style preserves inheritance; Follow dashboard theme explicitly ignores the layout override. Under a non-retro theme the card uses readable neutral Home Assistant colours.
 
 Unavailable, unknown, missing and zero are different states. A status sensor is read-only. Only explicitly configured, supported actions are offered. Climate controls use the selected entity's capabilities, temperature bounds, step and units; unsupported single-temperature controls are explained rather than inferred. A request accepted by Home Assistant without a confirming device state is labelled as unconfirmed, not as a completed state change.
 
@@ -26,7 +26,7 @@ Energy cards show selected readings and actual recorded history for the first se
 
 ## Starter dashboards
 
-The native wizard is implemented and tested locally. The revised screen design was explicitly approved; installed options-flow verification is recorded separately.
+The native wizard was exercised on DEV, including explicit confirmation, device selection and collision rejection. Existing dashboard configurations were unchanged. The revised screen design was explicitly approved; exact installed evidence and remaining limits are recorded in the verification log.
 
 1. Open Retro Space UI's integration options/Configure action.
 2. Enable Create starter dashboard. Leaving this off changes nothing.

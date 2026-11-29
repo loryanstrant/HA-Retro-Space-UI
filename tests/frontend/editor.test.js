@@ -8,7 +8,7 @@ test('native schemas cover kinds, styles, text and domain-sensitive selectors',(
   const schema=editorSchema({kind:'weather'});
   const field=name=>schema.find(row=>row.name===name);
   assert.equal(field('kind').selector.select.options.length,9);
-  assert.equal(field('style').selector.select.options[0].label,'Use layout style (or dashboard theme)');
+  assert.equal(field('style').selector.select.options[0].label,'Use layout style');
   assert.equal(field('style').selector.select.options[1].label,'Follow dashboard theme');
   assert.equal(field('style').selector.select.options.length,12);
   for(const name of ['title','serial'])assert.ok(field(name).selector.text);
