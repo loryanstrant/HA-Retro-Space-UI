@@ -140,7 +140,7 @@ All items below are implementation requirements; none are marked passed merely b
 - [ ] All ten installed styles receive desktop and phone screenshots and actual visual inspection.
 - [ ] Python/frontend tests, build/lint, hassfest and HACS validation pass, or a genuine blocker is explicitly reported rather than passed over.
 - [ ] DEV config flow and rendered cards are exercised; served asset bodies and active browser fonts match the intended build.
-- [ ] TEST1 installs the release artifact rather than the working tree; TEST2 is used if a clean second install is needed.
+- [x] TEST1 installs the release artifact rather than the working tree; TEST2 is used if a clean second install is needed. The private manual route passed; see `../test1-release-verification.md`.
 - [ ] An independent read-only implementation review is completed and findings addressed before merging.
 - [ ] Production Home Assistant, existing dashboards and stable/latest release selection remain unchanged without separate authorisation.
 

@@ -1,6 +1,6 @@
 # Retro Space UI test plan
 
-Status: final-runtime offline and scoped DEV checks pass; release-install acceptance remains blocked. This plan precedes product code and tests the specification, not merely the existence of files. Implementation records must name actual commands, artifacts, target versions, results and gaps.
+Status: final-runtime offline, scoped DEV and private manual release-install checks on TEST1 pass. Public HACS delivery and actual-device coverage remain unverified. This plan precedes product code and tests the specification, not merely the existence of files. Implementation records must name actual commands, artifacts, target versions, results and gaps.
 
 ## Package and assets
 
@@ -56,7 +56,7 @@ Use pytest-homeassistant-custom-component, with real HA fixtures where possible.
 
 ## Release-path test and review
 
-- Install the published pre-release artifact into checked TEST1, not the working tree; use TEST2 if a fresh install is needed.
+- Install the published pre-release artifact, or private draft artifact for the documented manual route, into checked TEST1, not the working tree; use TEST2 if a fresh install is needed.
 - Verify archive/release/tag identity and actual served build on the tester.
 - Require an independent read-only diff review; fix findings and record verified CI/local gates before merging.
 - Do not promote stable/latest or touch production without separate authorisation.
@@ -64,4 +64,4 @@ Use pytest-homeassistant-custom-component, with real HA fixtures where possible.
 
 ## Current evidence
 
-Offline HA baseline tests, frontend state/capability/editor tests, build/lint/archive checks and official hassfest have run. Installed DEV setup, explicit starter creation, collision rejection, unchanged existing dashboards, native editor inheritance and isolated QA controls have successful evidence. All ten installed themes have inspected desktop-and-phone evidence. Narrow-phone long-heading/touch-target checks, actual glyph fonts, installed history retry/error/empty states, target reload preservation and final editor labels are recorded. TEST1 release installation, public HACS delivery, actual companion-device coverage and exhaustive real-device/accessibility coverage remain explicit gaps. See [the verification record](verification.md) for exact commands, image paths, blockers and cleanup ownership. Static sources and design previews are not installed QA. The earlier independent implementation review is recorded separately; a fresh label-only review was refused before dispatch.
+Offline HA baseline tests, frontend state/capability/editor tests, build/lint/archive checks and official hassfest have run. Installed DEV setup, explicit starter creation, collision rejection, unchanged existing dashboards, native editor inheritance and isolated QA controls have successful evidence. All ten installed themes have inspected desktop-and-phone evidence. Narrow-phone long-heading/touch-target checks, actual glyph fonts, installed history retry/error/empty states, target reload preservation and final editor labels are recorded. The downloaded private release passed TEST1 setup, served-body comparison, starter creation, reload preservation and exact cleanup; see the [release-test receipt](test1-release-verification.md). Public HACS delivery, actual companion-device coverage and exhaustive real-device/accessibility coverage remain explicit gaps. TEST1 paired screenshots are not claimed. See [the verification record](verification.md) for exact commands, image paths, blockers and cleanup ownership. Static sources and design previews are not installed QA. The earlier independent implementation review is recorded separately; a fresh label-only review was refused before dispatch.

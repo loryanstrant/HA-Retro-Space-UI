@@ -1,6 +1,6 @@
 # Verification record
 
-DEV verification is completed for the private implementation within the scope below. Release installation, public HACS delivery and physical-device coverage are not passed. Production and stable/latest selection remain unchanged.
+DEV verification is completed for the private implementation within the scope below. The later [TEST1 manual release-install check](test1-release-verification.md) also passes and supersedes the historical credential blocker recorded below. Public HACS delivery and physical-device coverage are not passed. Production and stable/latest selection remain unchanged.
 
 The final runtime is `7cca2fdeea8fa1ae5b8f7acbc8deaee438c5b4c7`. Later evidence-only commits do not change its installable files. [Machine-readable evidence](verification-evidence.json) records exact screenshot dimensions, glyph fonts, narrow-layout measurements, asset hashes, retry/reload results and cleanup.
 
@@ -77,9 +77,9 @@ The fresh, correct DEV-only Retro Space UI reload returned require_restart=false
 
 The parent created canonical tag `v0.1.0-test.2` at final runtime `7cca2fd` and private draft release 495 with asset 269. [Private test candidate](https://gitea.strant.casa/loryanstrant/HA-Retro-Space-UI/releases/tag/v0.1.0-test.2). The parent independently downloaded the attachment and compared it byte-for-byte. Archive SHA-256: `08eb377e46f8b2a218f887b54ad685b43206a900436d1e2b5440bb79d8bb2990`. The earlier test.1/0737 artifact is historical, not the final runtime.
 
-These four gaps remain explicit:
+The TEST1 follow-up resolves the earlier release-install blocker. These limits remain explicit:
 
-1. TEST1 has not installed this release artifact; the supported credential reader remains blocked. An available, verified archive is not installed-package acceptance.
+1. TEST1 now passes manual installation of this exact private artifact; the earlier credential-reader blocker is resolved. Extra TEST1 desktop/phone captures were not obtained because the browser reset between requests. The complete visual matrix remains the DEV evidence above.
 2. Official public HACS delivery validation is unauthorised/unrun. No public mirror was created and no stable/latest promotion occurred.
 3. Actual companion WebView/device testing is unrun; browser checks are not a real-device claim.
 4. Real weather/presence device bindings and an exhaustive contrast/accessibility audit are not claimed. Those cards' missing-data states were visually checked and their data logic has offline coverage.
