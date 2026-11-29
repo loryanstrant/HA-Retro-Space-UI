@@ -6,6 +6,6 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/frontend/*.test.js",
-    "lint": "node --check frontend/model.js && node --check frontend/card.js && node --check frontend/layout.js && node --check scripts/build.mjs"
+    "lint": "node --check frontend/model.js && node --check frontend/card.js && node --check frontend/editor.js && node --check frontend/layout.js && node --check scripts/build.mjs"
   }
 }

@@ -18,7 +18,7 @@
 .rs-root a{text-decoration:none}
 .rs-root :focus-visible{outline:3px solid var(--rs-ink);outline-offset:3px;box-shadow:0 0 0 3px var(--rs-panel)}
 .rs-root svg{display:block;max-width:100%;flex-shrink:0}
-.rs-root .panel{position:relative;min-width:0;padding:20px;border:1px solid var(--rs-line);background:var(--rs-panel)}
+.rs-root .panel{color:var(--rs-ink);position:relative;min-width:0;padding:20px;border:1px solid var(--rs-line);background:var(--rs-panel)}
 .rs-root .panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--rs-line)}
 .rs-root .panel-head h2{min-width:0;font:400 28px/1.1 var(--rs-display);letter-spacing:.7px}
 .rs-root :is(.serial,.eyebrow){font-size:11px;font-weight:600;letter-spacing:1.7px;text-transform:uppercase}

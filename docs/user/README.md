@@ -16,7 +16,7 @@ HACS packaging is prepared, but HACS release installation remains unverified unt
 
 ## Matching cards
 
-Add a Retro Space UI card in the dashboard card picker. The native editor is pending design approval and implementation. The current bundle is not ready for the promised no-configuration-text editing workflow.
+Add a Retro Space UI card in the dashboard card picker. The native editor offers labelled fields, entity selectors and style selection. Installed editor verification remains recorded separately in the verification log.
 
 Card kinds cover headings, navigation, shortcuts, weather, people at home, climate controls, status readings, goals and energy. The default Style follows the selected dashboard theme. A per-card style override is available in configuration. Under a non-retro theme the card uses readable neutral Home Assistant colours.
 
@@ -26,7 +26,7 @@ Energy cards show selected readings and actual recorded history for the first se
 
 ## Starter dashboards
 
-The backend wizard is drafted and tested locally; installed options-flow verification and final screen approval remain outstanding.
+The native wizard is implemented and tested locally. The revised screen design was explicitly approved; installed options-flow verification is recorded separately.
 
 1. Open Retro Space UI's integration options/Configure action.
 2. Enable Create starter dashboard. Leaving this off changes nothing.

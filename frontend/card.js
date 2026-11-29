@@ -68,7 +68,7 @@ export class RetroSpaceCard extends HTMLElement {
   }
   _presence(c,h){
     const ids=listIds(c);if(!ids.length)return this._empty();
-    return `<div class="people">${ids.map(id=>{const s=entityState(h,id),name=displayName(s.entity,id),initials=c.initials?.[id] || name.split(/\s+/).slice(0,2).map(w=>w[0]).join('');return `<div class="person"><div class="avatar" aria-hidden="true">${esc(initials)}</div><span class="name">${esc(name)}</span><span class="state">${s.available?'●':'○'} ${esc(stateText(h,id))}</span></div>`;}).join('')}</div>`;
+    return `<div class="people">${ids.map(id=>{const s=entityState(h,id),name=displayName(s.entity,id),initials=c.initials?.[id] || name.split(/\s+/).slice(0,2).map(w=>w[0]).join('');return `<div class="person"><div class="avatar" aria-hidden="true">${c.icons?.[id]?icon(c.icons[id]):esc(initials)}</div><span class="name">${esc(name)}</span><span class="state">${s.available?'●':'○'} ${esc(stateText(h,id))}</span></div>`;}).join('')}</div>`;
   }
   _climate(c,h){
     const s=climateControl(h,c.entity);if(!s.available)return this._empty(s.label);

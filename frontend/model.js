@@ -19,11 +19,13 @@ export function displayName(entity, fallback='Not configured') {
   return entity?.attributes?.friendly_name || entity?.entity_id || fallback;
 }
 export function validateConfig(config) {
-  if (!config || !KINDS.includes(config.kind || 'status')) throw Error('Choose a supported card type.');
+  if (!config || typeof config!=='object' || Array.isArray(config) || !KINDS.includes(config.kind || 'status')) throw Error('Choose a supported card type.');
   if (config.style && config.style !== 'auto' && !STYLES[config.style]) throw Error('Choose a supported Style.');
   if (config.kind === 'goal' && (finite(config.goal) === null || finite(config.goal) <= 0)) throw Error('Goal target must be a positive number.');
-  if (config.entities && (!Array.isArray(config.entities) || config.entities.some(id=>typeof id!=='string'))) throw Error('Choose valid entities.');
-  if (config.items && !Array.isArray(config.items)) throw Error('Configure navigation items as a list.');
+  const validEntity=id=>typeof id==='string' && /^[a-z_]+\.[a-z0-9_]+$/.test(id);
+  if (config.entity!==undefined && !validEntity(config.entity)) throw Error('Choose a valid entity.');
+  if (config.entities!==undefined && (!Array.isArray(config.entities) || config.entities.some(id=>!validEntity(id)))) throw Error('Choose valid entities.');
+  if (config.items!==undefined && (!Array.isArray(config.items) || config.items.some(item=>!item || typeof item!=='object' || Array.isArray(item) || (item.path!==undefined && typeof item.path!=='string') || ['label','icon'].some(key=>item[key]!==undefined && typeof item[key]!=='string')))) throw Error('Configure navigation items as labelled destination objects.');
   return {...config,kind:config.kind || 'status',style:config.style || 'auto'};
 }
 export function safePath(path) {

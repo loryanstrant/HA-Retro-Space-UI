@@ -9,3 +9,8 @@ test('climate honours bounds step features domain and units',()=>{const control=
 test('sensor never infers appliance writes; explicit domain capability required',()=>{assert.equal(explicitAction(hass,'sensor.test',{service:'switch.turn_on'}),null);assert.equal(explicitAction(hass,'switch.test',null),null);assert.equal(explicitAction(hass,'switch.test',{service:'switch.unknown'}),null);assert.deepEqual(explicitAction(hass,'switch.test',{service:'switch.turn_on'}),{domain:'switch',service:'turn_on',data:{entity_id:'switch.test'}});});
 test('navigation accepts local paths only',()=>{for(const value of ['https://example.com','//example.com','javascript:alert(1)','/\\evil','/a b'])assert.equal(safePath(value),null);assert.equal(safePath('/retro-space/home'),'/retro-space/home');});
 test('energy extracts numeric recorded data only, never fills fake values',()=>{assert.deepEqual(historySamples({'sensor.test':[{s:'0',lu:1},{s:'unknown',lu:2},{s:'3',lu:3}]},'sensor.test'),[{value:0,time:1},{value:3,time:3}]);assert.deepEqual(historySamples({},'sensor.test'),[]);});
+test('malformed entity and navigation bindings fail usefully before render',()=>{
+ for(const entity of [42,{},[],null,'sensor.bad path'])assert.throws(()=>validateConfig({kind:'weather',entity}),/valid entity/);
+ for(const items of [[null],[42],['bad'],[{path:3}],[{label:{bad:true}}]])assert.throws(()=>validateConfig({kind:'navigation',items}),/destination objects/);
+ assert.throws(()=>validateConfig({kind:'status',entities:[1]}),/valid entities/);
+});

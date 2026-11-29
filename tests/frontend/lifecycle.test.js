@@ -30,3 +30,10 @@ test('reconfigure clears completed feedback and duplicate submits are prevented'
 test('only first card kind receives a fixed slot; duplicates auto-place',()=>{
  assert.deepEqual(model.layoutSlotKinds([{kind:'weather'},{kind:'weather'},{kind:'status'},{kind:'status'},{kind:'climate'},{kind:'climate'}]),['weather','extra','status','extra','climate','extra']);
 });
+test('layout observes ancestor theme changes and disconnects cleanly',async()=>{
+ const source=(await readFile(new URL('../../frontend/layout.js',import.meta.url),'utf8')).replace(/^import .*?;\n/gm,'').replace('export class RetroSpaceLayout','class RetroSpaceLayout');
+ let callback,disconnected=false;const styles={value:'tour'};
+ const env={...model,HTMLElement:class {},customElements:{get:()=>true},MutationObserver:class{constructor(cb){callback=cb;}observe(){}disconnect(){disconnected=true;}},window:{addEventListener(){},removeEventListener(){}},getComputedStyle:()=>({getPropertyValue:()=>styles.value})};
+ vm.runInNewContext(source+'\nglobalThis.Layout=RetroSpaceLayout;',env);
+ const layout=Object.create(env.Layout.prototype);layout._config={style:'auto'};layout._root={dataset:{}};layout.parentNode={nodeType:1};layout.connectedCallback();assert.equal(layout._root.dataset.style,'tour');styles.value='transit';callback();assert.equal(layout._root.dataset.style,'transit');layout.disconnectedCallback();assert.equal(disconnected,true);
+});

@@ -4,8 +4,7 @@ await mkdir(target,{recursive:true});
 let model=await readFile('frontend/model.js','utf8');
 let card=await readFile('frontend/card.js','utf8');
 const layout=await readFile('frontend/layout.js','utf8');
-let editor='';
-try {editor=await readFile('frontend/editor.js','utf8');}catch { /* Native editor pending design review. */ }
+const editor=await readFile('frontend/editor.js','utf8');
 const strip=source=>source.replace(/^import .*?;\n/gm,'').replace(/^export /gm,'');
 const css=await readFile('frontend/styles.css','utf8');
 await writeFile(`${target}/retro-space-ui.js`,(`// Built by npm run build. Edit frontend/ sources instead.\nconst CARD_CSS=${JSON.stringify(css)};\n${strip(model)}\n${strip(card)}\n${strip(layout)}\n${strip(editor)}`).trimEnd()+'\n');

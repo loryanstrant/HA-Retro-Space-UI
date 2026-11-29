@@ -183,3 +183,13 @@ async def test_upgrade_updates_only_exact_owned_resource(runtime, lovelace_stora
     assert dict(upgraded) in runtime.ledger["resources"]
     await runtime.async_cleanup()
     assert resources.async_items() == [unrelated]
+
+
+async def test_theme_event_does_not_depend_on_frontend_reexport(hass, runtime, monkeypatch):
+    monkeypatch.delattr(frontend, "EVENT_THEMES_UPDATED", raising=False)
+    hass.data[frontend.DATA_THEMES] = {}
+    runtime.themes = {"Owned": {"primary-color": "orange"}}
+    runtime.insert_themes()
+    assert hass.data[frontend.DATA_THEMES]["Owned"] == runtime.themes["Owned"]
+    await runtime.async_cleanup()
+    assert not hass.data[frontend.DATA_THEMES]

@@ -13,6 +13,7 @@ from homeassistant.components import frontend, persistent_notification
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.components.lovelace.resources import ResourceStorageCollection
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EVENT_THEMES_UPDATED
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady, HomeAssistantError
 from homeassistant.helpers import config_validation as cv
@@ -78,7 +79,7 @@ class Runtime:
                 self.inserted[name] = owned
                 changed = True
         if changed:
-            self.hass.bus.async_fire(frontend.EVENT_THEMES_UPDATED)
+            self.hass.bus.async_fire(EVENT_THEMES_UPDATED)
 
     @callback
     def themes_updated(self, event) -> None:
@@ -160,7 +161,7 @@ class Runtime:
                 changed = True
         self.inserted.clear()
         if changed:
-            self.hass.bus.async_fire(frontend.EVENT_THEMES_UPDATED)
+            self.hass.bus.async_fire(EVENT_THEMES_UPDATED)
         if self.resources is not None:
             for record in list(self.ledger["resources"]):
                 if record["id"] not in self.resource_ids:
@@ -203,7 +204,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             data["static_registered"] = True
         runtime.insert_themes()
         runtime.unsubscribe = hass.bus.async_listen(
-            frontend.EVENT_THEMES_UPDATED,
+            EVENT_THEMES_UPDATED,
             runtime.themes_updated,
         )
         await runtime.async_register_resources()

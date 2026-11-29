@@ -41,9 +41,18 @@ def test_translations_and_agent_instructions_match():
     assert json.loads((COMPONENT / "strings.json").read_text()) == json.loads(
         (COMPONENT / "translations/en.json").read_text()
     )
-    assert (ROOT / "AGENTS.md").read_text() == (
-        ROOT / ".github/copilot-instructions.md"
-    ).read_text()
+
+    def substantive(text):
+        return re.sub(
+            r"<!-- navgen:start-here:begin -->.*?<!-- navgen:start-here:end -->\s*",
+            "",
+            text,
+            flags=re.DOTALL,
+        ).strip()
+
+    assert substantive((ROOT / "AGENTS.md").read_text()) == substantive(
+        (ROOT / ".github/copilot-instructions.md").read_text()
+    )
 
 
 def test_generated_css_is_exactly_the_reviewed_editable_source():
