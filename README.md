@@ -2,7 +2,7 @@
 
 Ten picture-free retro-space themes with locally bundled fonts, matching home-control cards and optional starter dashboards.
 
-**Private development build, not a stable release.** Scoped DEV checks cover all ten styles, setup, native editors, safe QA controls, history feedback and reload preservation. Release-artifact installation remains unverified. No production installation or public mirror has been authorised.
+**Private development build, not a stable release.** Scoped DEV checks cover all ten styles, setup, native editors, safe QA controls, history feedback and reload preservation. Manual installation of the downloaded private release passes on TEST1; see the [release-test receipt](docs/test1-release-verification.md). Public HACS delivery and actual companion-device testing remain unverified. No production installation or public mirror has been authorised.
 
 - [User instructions and limitations](docs/user/README.md)
 - [Build specification](docs/specs/retro-space-ui.md)

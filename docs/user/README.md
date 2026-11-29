@@ -2,9 +2,9 @@
 
 ## Development status
 
-This is a private development build, not a stable release. Scoped installed checks on the DEV target now cover setup, all ten styles, native editors, safe QA controls, history feedback and reload preservation. Release-artifact installation remains unverified. Read [verification](../verification.md) before installing. No public GitHub mirror or public HACS installation path has been authorised. Do not add the private Gitea address as a GitHub custom repository in HACS.
+This is a private development build, not a stable release. Scoped installed checks on the DEV target now cover setup, all ten styles, native editors, safe QA controls, history feedback and reload preservation. The downloaded private test.2 archive also passed manual release installation on TEST1; see the [release-test receipt](../test1-release-verification.md). Read [verification](../verification.md) before installing. No public GitHub mirror or public HACS installation path has been authorised. Do not add the private Gitea address as a GitHub custom repository in HACS.
 
-## Manual installation (when verified)
+## Manual installation (private test build)
 
 1. Download the private test archive `retro_space_ui.zip` from this project's Gitea release, when one is published.
 2. Back up your Home Assistant configuration. Extract the archive contents into `custom_components/retro_space_ui/` under your configuration directory. The manifest must be directly inside that folder, not in a second nested component folder.
@@ -12,7 +12,7 @@ This is a private development build, not a stable release. Scoped installed chec
 4. Confirm setup. Setup adds themes and card resources; setup does not select your theme or create a dashboard.
 5. Use Home Assistant's existing profile or dashboard-view theme control to select a `Retro Space - ...` theme. Ordinary cards inherit normal colours and fonts, but detailed retro shapes are provided by the matching cards.
 
-HACS packaging is prepared, but HACS release installation remains unverified until an authorised mirror and published release exist. DEV's integration Configure action and native starter wizard have been exercised; full release-install acceptance remains incomplete.
+HACS packaging is prepared, but HACS release installation remains unverified until an authorised mirror and published release exist. The private manual-install path, setup and explicitly confirmed starter creation were exercised on TEST1. DEV retains the full desktop/phone visual matrix and device-selector/control checks. TEST1 paired screenshots were not captured; rendering there was observed through the installed DOM only.
 
 ## Matching cards
 

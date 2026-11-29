@@ -534,7 +534,6 @@
     "new_scratch_containers_volumes_servers": false
   },
   "remaining_gaps": [
-    "TEST1 release-artifact installation blocked by supported credential reader",
     "Official public HACS delivery validation unauthorised/unrun",
     "Actual companion WebView/device testing unrun",
     "Weather/presence real-device bindings and exhaustive contrast/accessibility audit not claimed"
@@ -548,5 +547,13 @@
     "parent_offline_gate": "49 Python, 27 frontend, build, lint, ruff, reproducible bundle and package passed",
     "parent_final_docs_qa": "pending",
     "new_helper_review": "refused before dispatch by pending writer recovery; not counted as completed"
+  },
+  "test1_follow_up": {
+    "recorded_at": "2026-11-30T08:38:45.107342+11:00",
+    "manual_release_installation": "passed",
+    "record": "test1-release-verification.md",
+    "evidence": "test1-release-evidence.json",
+    "earlier_test1_blocker_resolved": true,
+    "earlier_private_release_receipt_is_historical": true
   }
 }
