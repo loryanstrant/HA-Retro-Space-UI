@@ -14,6 +14,8 @@ This is an incomplete private implementation review, not release approval. The r
 
 ## Retest
 
-`.venv/bin/python -m pytest -q --tb=short --disable-warnings`: 46 passed on baseline HA2025.1.4.
+`.venv/bin/python -m pytest -q --tb=short --disable-warnings`: 47 passed on baseline HA2025.1.4.
 `npm run build`, `npm run lint`, `npm test`: passed, including 12 frontend model/lifecycle tests.
 No second review pass is claimed. Parent QA must read the fixes and the full current diff before merging. No release, DEV install or production operation occurred.
+
+Generated CSS/source equivalence is now covered by a Python regression. The reviewer did not independently rerun that regression; no additional review pass is claimed. Rollback also requires the same newly allocated in-memory dashboard object, captured before post-registration ledger I/O, to avoid treating a replacement object as owned.

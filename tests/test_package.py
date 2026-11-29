@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from custom_components.retro_space_ui import _read_themes
@@ -43,3 +44,10 @@ def test_translations_and_agent_instructions_match():
     assert (ROOT / "AGENTS.md").read_text() == (
         ROOT / ".github/copilot-instructions.md"
     ).read_text()
+
+
+def test_generated_css_is_exactly_the_reviewed_editable_source():
+    script = (COMPONENT / "frontend/retro-space-ui.js").read_text()
+    declaration = re.search(r"^const CARD_CSS=(.*);$", script, re.MULTILINE)
+    assert declaration is not None
+    assert json.loads(declaration.group(1)) == (ROOT / "frontend/styles.css").read_text()

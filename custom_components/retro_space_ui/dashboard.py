@@ -134,8 +134,8 @@ async def async_create_dashboard(hass, entry, selection: dict[str, Any]) -> str:
                 )
             )
             record["id"] = created["id"]
-            await runtime.async_save_ledger()
             dashboard = dashboards[path]
+            await runtime.async_save_ledger()
             # Registration is visible to native editors while ledger I/O is in flight.
             # A new but already edited configuration is no longer ours to initialise.
             try:
@@ -174,7 +174,7 @@ async def async_create_dashboard(hass, entry, selection: dict[str, Any]) -> str:
                     except Exception:
                         # An uncertain or unreadable config is not permission to delete it.
                         config_owned = False
-                if current == created and config_owned:
+                if current == created and config_owned and dashboards.get(path) is owned_dashboard:
                     try:
                         await collection.async_delete_item(created["id"])
                         record["state"] = "rolled_back"
