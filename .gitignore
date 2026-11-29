@@ -1,0 +1,8 @@
+_IMAGES/
+_CONSULTANT/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+node_modules/
+.env
