@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Retro Space UI",
+        "description": "Make ten local themes and matching cards available. This does not change your selected theme or create a dashboard. Starter dashboards are optional and available through Configure after setup."
+      }
+    },
+    "abort": {
+      "already_configured": "Retro Space UI is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Retro Space UI",
+        "description": "Existing dashboards are never updated or replaced. Leave this off to keep using themes and cards without creating a starter.",
+        "data": {
+          "create_starter": "Create starter dashboard"
+        }
+      },
+      "starter": {
+        "title": "New starter dashboard",
+        "description": "Choose a new name and style. A separate dashboard will contain Family Area and Mobile views.",
+        "data": {
+          "name": "Dashboard name",
+          "style": "Style"
+        }
+      },
+      "entities": {
+        "title": "Choose what to show",
+        "description": "Every group is optional. Skipped groups are omitted; no sample readings are added. Status is read-only. The positive goal target applies to every selected goal entity; edit individual cards afterwards for different targets.",
+        "data": {
+          "weather": "Weather",
+          "climate": "Climate control",
+          "presence": "People at home",
+          "status": "Status readings",
+          "goals": "Goal readings",
+          "goal": "Goal target",
+          "energy": "Energy"
+        }
+      },
+      "confirm": {
+        "title": "Confirm new dashboard",
+        "description": "Name: {name}\nStyle: {style}\nSelected groups: {sections}\nViews: Family Area and Mobile\n\nConfirm to create a NEW dashboard. No existing dashboard will be overwritten. Generated dashboards and your edits remain after this integration is removed.",
+        "data": {
+          "confirm": "Create this new dashboard"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a dashboard name containing letters or numbers.",
+      "dashboard_exists": "A dashboard already uses this name or path. Choose another name.",
+      "goal_required": "Enter a positive target for the selected goal entities.",
+      "confirmation_required": "Confirm explicitly to create the new dashboard.",
+      "integration_unavailable": "The integration is not loaded. Enable or reload it before creating a dashboard.",
+      "creation_failed": "The dashboard could not be created. Check Home Assistant logs and the dashboard list before retrying; rollback problems are recorded in the ownership ledger."
+    },
+    "abort": {
+      "already_created": "This request already created its dashboard."
+    }
+  }
+}

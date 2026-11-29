@@ -1,0 +1,18 @@
+{
+  "domain": "retro_space_ui",
+  "name": "Retro Space UI",
+  "codeowners": [
+    "@loryanstrant"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "lovelace"
+  ],
+  "documentation": "https://gitea.strant.casa/loryanstrant/HA-Retro-Space-UI",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "0.1.0"
+}
