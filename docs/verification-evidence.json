@@ -1,0 +1,552 @@
+{
+  "recorded_at": "2026-11-30T08:11:09.736913+11:00",
+  "runtime_commit": "7cca2fdeea8fa1ae5b8f7acbc8deaee438c5b4c7",
+  "image_scope": "Session artefacts in _IMAGES, not distributed runtime assets. Desktop crops exclude the 256px native sidebar; full-content height may exceed viewport.",
+  "viewport_receipt": {
+    "desktop_window": [
+      1440,
+      1000
+    ],
+    "desktop_cdp_visual_width": 1440,
+    "desktop_crop_x": 256,
+    "desktop_crop_width": 1184,
+    "phone_window": [
+      380,
+      800
+    ],
+    "phone_cdp_visual_width": 380,
+    "phone_crop_width": 380,
+    "cdp_agreement_scope": "Representative final Space Terminal checks; earlier pairs record window widths and saved PNG crops."
+  },
+  "themes": [
+    {
+      "name": "Grand Tour",
+      "style": "tour",
+      "screenshots": {
+        "desktop": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795982074928209623-1-fa2c5b2a.png",
+          "png_width": 1184,
+          "png_height": 1597,
+          "inspected": true
+        },
+        "phone": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795982139281042715-1-51ef0a14.png",
+          "png_width": 380,
+          "png_height": 2444,
+          "inspected": true
+        }
+      },
+      "edge_360": {
+        "width": 360,
+        "height": 780,
+        "visible_cards": 9,
+        "long_headings": true,
+        "page_overflow": false,
+        "card_overflow": [],
+        "active_controls_under_44px": []
+      },
+      "actual_glyph_fonts": {
+        "heading": "Bebas Neue",
+        "body": "Barlow",
+        "bold_label": "Barlow",
+        "custom_heading": true,
+        "custom_body": true,
+        "custom_bold_label": true,
+        "method": "CDP CSS.getPlatformFontsForNode over complete pierced shadow DOM"
+      }
+    },
+    {
+      "name": "Mars Modern",
+      "style": "mars",
+      "screenshots": {
+        "desktop": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795982350267733611-1-0a9c17c6.png",
+          "png_width": 1184,
+          "png_height": 1678,
+          "inspected": true
+        },
+        "phone": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795982415689174133-1-676899a4.png",
+          "png_width": 380,
+          "png_height": 2418,
+          "inspected": true
+        }
+      },
+      "edge_360": {
+        "width": 360,
+        "height": 780,
+        "visible_cards": 9,
+        "long_headings": true,
+        "page_overflow": false,
+        "card_overflow": [],
+        "active_controls_under_44px": []
+      },
+      "actual_glyph_fonts": {
+        "heading": "Bebas Neue",
+        "body": "Barlow",
+        "bold_label": "Barlow",
+        "custom_heading": true,
+        "custom_body": true,
+        "custom_bold_label": true,
+        "method": "CDP CSS.getPlatformFontsForNode over complete pierced shadow DOM"
+      }
+    },
+    {
+      "name": "Mission Control",
+      "style": "console",
+      "screenshots": {
+        "desktop": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795982453349489402-1-8178f87d.png",
+          "png_width": 1184,
+          "png_height": 1600,
+          "inspected": true
+        },
+        "phone": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795982529480657948-1-63c9d412.png",
+          "png_width": 380,
+          "png_height": 2269,
+          "inspected": true
+        }
+      },
+      "edge_360": {
+        "width": 360,
+        "height": 780,
+        "visible_cards": 9,
+        "long_headings": true,
+        "page_overflow": false,
+        "card_overflow": [],
+        "active_controls_under_44px": []
+      },
+      "actual_glyph_fonts": {
+        "heading": "Bebas Neue",
+        "body": "Barlow",
+        "bold_label": "Barlow",
+        "custom_heading": true,
+        "custom_body": true,
+        "custom_bold_label": true,
+        "method": "CDP CSS.getPlatformFontsForNode over complete pierced shadow DOM"
+      }
+    },
+    {
+      "name": "Atomic Home",
+      "style": "atomic",
+      "screenshots": {
+        "desktop": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795982588189782174-1-0a725c4d.png",
+          "png_width": 1184,
+          "png_height": 1438,
+          "inspected": true
+        },
+        "phone": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795982897237573747-1-0bf95b7d.png",
+          "png_width": 380,
+          "png_height": 2390,
+          "inspected": true
+        }
+      },
+      "edge_360": {
+        "width": 360,
+        "height": 780,
+        "visible_cards": 9,
+        "long_headings": true,
+        "page_overflow": false,
+        "card_overflow": [],
+        "active_controls_under_44px": []
+      },
+      "actual_glyph_fonts": {
+        "heading": "Bebas Neue",
+        "body": "Barlow",
+        "bold_label": "Barlow",
+        "custom_heading": true,
+        "custom_body": true,
+        "custom_bold_label": true,
+        "method": "CDP CSS.getPlatformFontsForNode over complete pierced shadow DOM"
+      }
+    },
+    {
+      "name": "Lunar Transit",
+      "style": "transit",
+      "screenshots": {
+        "desktop": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795982969081497003-1-e4a66aac.png",
+          "png_width": 1184,
+          "png_height": 1667,
+          "inspected": true
+        },
+        "phone": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795983001086664424-1-a56cc5dd.png",
+          "png_width": 380,
+          "png_height": 2259,
+          "inspected": true
+        }
+      },
+      "edge_360": {
+        "width": 360,
+        "height": 780,
+        "visible_cards": 9,
+        "long_headings": true,
+        "page_overflow": false,
+        "card_overflow": [],
+        "active_controls_under_44px": []
+      },
+      "actual_glyph_fonts": {
+        "heading": "Bebas Neue",
+        "body": "Barlow",
+        "bold_label": "Barlow",
+        "custom_heading": true,
+        "custom_body": true,
+        "custom_bold_label": true,
+        "method": "CDP CSS.getPlatformFontsForNode over complete pierced shadow DOM"
+      }
+    },
+    {
+      "name": "Deep Space",
+      "style": "deep",
+      "screenshots": {
+        "desktop": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795983040514687721-1-a881a5be.png",
+          "png_width": 1184,
+          "png_height": 1411,
+          "inspected": true
+        },
+        "phone": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795983141612595501-1-0949706a.png",
+          "png_width": 380,
+          "png_height": 2294,
+          "inspected": true
+        }
+      },
+      "edge_360": {
+        "width": 360,
+        "height": 780,
+        "visible_cards": 9,
+        "long_headings": true,
+        "page_overflow": false,
+        "card_overflow": [],
+        "active_controls_under_44px": []
+      },
+      "actual_glyph_fonts": {
+        "heading": "Bebas Neue",
+        "body": "Barlow",
+        "bold_label": "Barlow",
+        "custom_heading": true,
+        "custom_body": true,
+        "custom_bold_label": true,
+        "method": "CDP CSS.getPlatformFontsForNode over complete pierced shadow DOM"
+      }
+    },
+    {
+      "name": "Solar Disco",
+      "style": "disco",
+      "screenshots": {
+        "desktop": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795985969369272117-1-5e33725f.png",
+          "png_width": 1184,
+          "png_height": 1479,
+          "inspected": true
+        },
+        "phone": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795985179495972610-1-ea2654bc.png",
+          "png_width": 380,
+          "png_height": 2443,
+          "inspected": true
+        }
+      },
+      "edge_360": {
+        "width": 360,
+        "height": 780,
+        "visible_cards": 9,
+        "long_headings": true,
+        "page_overflow": false,
+        "card_overflow": [],
+        "active_controls_under_44px": []
+      },
+      "actual_glyph_fonts": {
+        "heading": "Bebas Neue",
+        "body": "Barlow",
+        "bold_label": "Barlow",
+        "custom_heading": true,
+        "custom_body": true,
+        "custom_bold_label": true,
+        "method": "CDP CSS.getPlatformFontsForNode over complete pierced shadow DOM"
+      }
+    },
+    {
+      "name": "Orbital Blueprint",
+      "style": "blueprint",
+      "screenshots": {
+        "desktop": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795985200826817929-1-521df84b.png",
+          "png_width": 1184,
+          "png_height": 1612,
+          "inspected": true
+        },
+        "phone": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795985225804112104-1-69727198.png",
+          "png_width": 380,
+          "png_height": 2355,
+          "inspected": true
+        }
+      },
+      "edge_360": {
+        "width": 360,
+        "height": 780,
+        "visible_cards": 9,
+        "long_headings": true,
+        "page_overflow": false,
+        "card_overflow": [],
+        "active_controls_under_44px": []
+      },
+      "actual_glyph_fonts": {
+        "heading": "Bebas Neue",
+        "body": "DejaVu Sans Mono",
+        "bold_label": "Barlow",
+        "custom_heading": true,
+        "custom_body": false,
+        "custom_bold_label": true,
+        "method": "CDP CSS.getPlatformFontsForNode over complete pierced shadow DOM"
+      }
+    },
+    {
+      "name": "Cosmic Streamline",
+      "style": "streamline",
+      "screenshots": {
+        "desktop": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795985445956550936-1-c56535c5.png",
+          "png_width": 1184,
+          "png_height": 1484,
+          "inspected": true
+        },
+        "phone": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795985476949929392-1-2ad61fad.png",
+          "png_width": 380,
+          "png_height": 2528,
+          "inspected": true
+        }
+      },
+      "edge_360": {
+        "width": 360,
+        "height": 780,
+        "visible_cards": 9,
+        "long_headings": true,
+        "page_overflow": false,
+        "card_overflow": [],
+        "active_controls_under_44px": []
+      },
+      "actual_glyph_fonts": {
+        "heading": "Bebas Neue",
+        "body": "Barlow",
+        "bold_label": "Barlow",
+        "custom_heading": true,
+        "custom_body": true,
+        "custom_bold_label": true,
+        "method": "CDP CSS.getPlatformFontsForNode over complete pierced shadow DOM"
+      }
+    },
+    {
+      "name": "Space Terminal",
+      "style": "terminal",
+      "screenshots": {
+        "desktop": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795985534853534946-1-9b0c27a2.png",
+          "png_width": 1184,
+          "png_height": 1586,
+          "inspected": true
+        },
+        "phone": {
+          "path": "_IMAGES/mcp-browser_take_screenshot-1795985558231202712-1-4f1fcdc2.png",
+          "png_width": 380,
+          "png_height": 2350,
+          "inspected": true
+        }
+      },
+      "edge_360": {
+        "width": 360,
+        "height": 780,
+        "visible_cards": 9,
+        "long_headings": true,
+        "page_overflow": false,
+        "card_overflow": [],
+        "active_controls_under_44px": []
+      },
+      "actual_glyph_fonts": {
+        "heading": "Liberation Mono",
+        "body": "Liberation Mono",
+        "bold_label": "Liberation Mono",
+        "custom_heading": false,
+        "custom_body": false,
+        "custom_bold_label": false,
+        "method": "CDP CSS.getPlatformFontsForNode over complete pierced shadow DOM"
+      }
+    }
+  ],
+  "served_assets": [
+    {
+      "asset": "retro-space-ui.js",
+      "encoding": "identity",
+      "matches_local": true,
+      "sha256": "c03c5976c3c620eb0e990eab720173e65fb2156fc38166986f944c1a57e40314"
+    },
+    {
+      "asset": "fonts.css",
+      "encoding": "identity",
+      "matches_local": true,
+      "sha256": "173b4902636c027fed62c4b5e42d01a70ad7905ad04b3028018d823446cfd05f"
+    },
+    {
+      "asset": "themes.json",
+      "encoding": "identity",
+      "matches_local": true,
+      "sha256": "dd2048646e3960a75f99070f6151cebf57212bd9ccd1ca3a588645a5d318ed95"
+    },
+    {
+      "asset": "fonts/BebasNeue.ttf",
+      "encoding": "identity",
+      "matches_local": true,
+      "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73"
+    },
+    {
+      "asset": "fonts/Barlow.ttf",
+      "encoding": "identity",
+      "matches_local": true,
+      "sha256": "95aa02c7c43096e0dd44d787ba6216864a67157e402adab59b35572e0c1577ea"
+    },
+    {
+      "asset": "fonts/Barlow-SemiBold.ttf",
+      "encoding": "identity",
+      "matches_local": true,
+      "sha256": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5"
+    }
+  ],
+  "owned_qa_sensor_wire": {
+    "rows": 1,
+    "timestamp_key_sets": [
+      [
+        "lu",
+        "s"
+      ]
+    ],
+    "lc_without_lu": 0,
+    "parsed_rows": 1,
+    "parser_change_required_by_this_observation": false
+  },
+  "installed_retry": {
+    "browser_only_fault_injection": true,
+    "actual_installed_card": true,
+    "error_shows_retry": true,
+    "three_retry_clicks_new_requests": 1,
+    "pending_loading_words": true,
+    "pending_retry_buttons": 0,
+    "pending_desktop_viewport": [
+      1440,
+      1000
+    ],
+    "pending_phone_viewport": [
+      380,
+      800
+    ],
+    "real_response_rows": 1,
+    "real_response_rendered_bars": 1,
+    "pending_after_completion": false,
+    "empty_response_message": "No history available",
+    "empty_response_error": false,
+    "empty_response_retry_buttons": 0,
+    "fault_wrapper_removed": true,
+    "images": {
+      "error": "_IMAGES/mcp-browser_take_screenshot-1795985758242148071-1-a00af5ea.png",
+      "loading_desktop": "_IMAGES/mcp-browser_take_screenshot-1795985795425022524-1-447ec708.png",
+      "loading_phone": "_IMAGES/mcp-browser_take_screenshot-1795985830502677378-1-81c05582.png",
+      "empty_phone": "_IMAGES/mcp-browser_take_screenshot-1795985931617413866-1-ab42eca4.png"
+    }
+  },
+  "keyboard": {
+    "navigation_tab_target": "Mobile link",
+    "climate_tab_target": "Mode select",
+    "both_focus_visible": true,
+    "outline": "3px",
+    "device_action_performed": false
+  },
+  "reduced_motion": {
+    "media_query_matches": true,
+    "spinner_animation": "none",
+    "media_emulation_restored": true
+  },
+  "target_reload": {
+    "initial_wrong_path_http_status": 404,
+    "wrong_path_no_reload_claimed": true,
+    "verified_route_source": "https://github.com/home-assistant/core/blob/2026.11.3/homeassistant/components/config/config_entries.py#L135",
+    "require_restart": false,
+    "state": "loaded",
+    "dashboard_configs_compared": 7,
+    "dashboard_configs_changed": 0,
+    "foreign_resources_unchanged": true,
+    "owned_resources": 2,
+    "duplicate_owned_urls": 0,
+    "owned_resource_ids_reallocated": true,
+    "themes_unchanged": true
+  },
+  "final_native_editor": {
+    "browser_only_panel_with_real_installed_editor_and_hass": true,
+    "label": "Use layout style",
+    "no_horizontal_overflow_both_sizes": true,
+    "panel_removed": true,
+    "images": {
+      "desktop": "_IMAGES/mcp-browser_take_screenshot-1795986215438815819-1-7ebd51d8.png",
+      "phone": "_IMAGES/mcp-browser_take_screenshot-1795986233865184039-1-d0567fec.png"
+    }
+  },
+  "private_release": {
+    "tag": "v0.1.0-test.2",
+    "source_commit": "7cca2fdeea8fa1ae5b8f7acbc8deaee438c5b4c7",
+    "release_id": 495,
+    "asset_id": 269,
+    "sha256": "08eb377e46f8b2a218f887b54ad685b43206a900436d1e2b5440bb79d8bb2990",
+    "url": "https://gitea.strant.casa/loryanstrant/HA-Retro-Space-UI/releases/tag/v0.1.0-test.2",
+    "verified_by": "Parent independently downloaded and compared archive bytes; not an installed TEST1 result",
+    "test1_installed": false,
+    "public_hacs": false,
+    "stable_promoted": false
+  },
+  "cleanup": {
+    "status": "verified complete for exact temporary QA records",
+    "dashboard_removed": "retro_space_retro_space_qa_f1b338",
+    "entities_removed": [
+      "climate.retro_space_qa_f1b338_climate",
+      "sensor.retro_space_qa_f1b338_reading",
+      "input_boolean.retro_space_qa_f1b338_relay",
+      "input_number.retro_space_qa_f1b338_temperature"
+    ],
+    "qa_registry_entries_remaining": 0,
+    "qa_states_remaining": 0,
+    "qa_template_entries_remaining": 0,
+    "qa_dashboard_remaining": false,
+    "unrelated_dashboard_configs_compared": 6,
+    "unrelated_dashboard_configs_changed": 0,
+    "integration_state": "loaded",
+    "owned_resources_remaining": 2,
+    "owned_themes_remaining": 10,
+    "qa_editor_panel_remaining": false,
+    "history_fault_wrapper_remaining": false,
+    "dev": "left running because another Home Assistant session is active",
+    "test1_test2": "stopped; no writes in final continuation",
+    "recovery_backup_retained": "/config/_component_backups/retro_space_ui_frontend_f1b338_20261129T204032Z",
+    "temporary_staging_directories": "removed by exact name; initial permission failure resolved without replaying copy",
+    "new_scratch_containers_volumes_servers": false
+  },
+  "remaining_gaps": [
+    "TEST1 release-artifact installation blocked by supported credential reader",
+    "Official public HACS delivery validation unauthorised/unrun",
+    "Actual companion WebView/device testing unrun",
+    "Weather/presence real-device bindings and exhaustive contrast/accessibility audit not claimed"
+  ],
+  "independent_review": {
+    "initial_helper_checkpoint": "0c3a5b0",
+    "initial_findings_fixed": true,
+    "parent_reviewed_retry_commit": "17425bbe9ab8f8c4cbb4f4c1d7ff7e6876c9461d",
+    "parent_reviewed_runtime_commit": "7cca2fdeea8fa1ae5b8f7acbc8deaee438c5b4c7",
+    "parent_runtime_findings": "none",
+    "parent_offline_gate": "49 Python, 27 frontend, build, lint, ruff, reproducible bundle and package passed",
+    "parent_final_docs_qa": "pending",
+    "new_helper_review": "refused before dispatch by pending writer recovery; not counted as completed"
+  }
+}

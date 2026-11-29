@@ -1,6 +1,6 @@
 # Retro Space UI test plan
 
-Status: offline checks pass; installed DEV verification is partial and release-install acceptance remains blocked. This plan precedes product code and tests the specification, not merely the existence of files. Implementation records must name actual commands, artifacts, target versions, results and gaps.
+Status: final-runtime offline and scoped DEV checks pass; release-install acceptance remains blocked. This plan precedes product code and tests the specification, not merely the existence of files. Implementation records must name actual commands, artifacts, target versions, results and gaps.
 
 ## Package and assets
 
@@ -64,4 +64,4 @@ Use pytest-homeassistant-custom-component, with real HA fixtures where possible.
 
 ## Current evidence
 
-Offline HA baseline tests, frontend state/capability/editor tests, build/lint/archive checks and official hassfest have run. Installed DEV setup, explicit starter creation, collision rejection, unchanged existing dashboards, native editor inheritance and isolated QA controls have successful evidence. Six installed themes have desktop-and-phone evidence; Solar Disco has a desktop capture only. The remaining themes, narrow-phone edge cases, actual glyph fonts and TEST1 release-install acceptance are not passed. See [the verification record](verification.md) for exact commands, image paths, blockers and cleanup ownership. Static sources and design previews are not installed QA. The earlier independent implementation review is recorded separately; a fresh label-only review was refused before dispatch.
+Offline HA baseline tests, frontend state/capability/editor tests, build/lint/archive checks and official hassfest have run. Installed DEV setup, explicit starter creation, collision rejection, unchanged existing dashboards, native editor inheritance and isolated QA controls have successful evidence. All ten installed themes have inspected desktop-and-phone evidence. Narrow-phone long-heading/touch-target checks, actual glyph fonts, installed history retry/error/empty states, target reload preservation and final editor labels are recorded. TEST1 release installation, public HACS delivery, actual companion-device coverage and exhaustive real-device/accessibility coverage remain explicit gaps. See [the verification record](verification.md) for exact commands, image paths, blockers and cleanup ownership. Static sources and design previews are not installed QA. The earlier independent implementation review is recorded separately; a fresh label-only review was refused before dispatch.

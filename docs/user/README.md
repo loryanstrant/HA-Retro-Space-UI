@@ -2,7 +2,7 @@
 
 ## Development status
 
-This is a private development build, not a stable release. Local tests are useful evidence but do not establish compatibility with the DEV target. Read [verification](../verification.md) before installing. No public GitHub mirror or public HACS installation path has been authorised. Do not add the private Gitea address as a GitHub custom repository in HACS.
+This is a private development build, not a stable release. Scoped installed checks on the DEV target now cover setup, all ten styles, native editors, safe QA controls, history feedback and reload preservation. Release-artifact installation remains unverified. Read [verification](../verification.md) before installing. No public GitHub mirror or public HACS installation path has been authorised. Do not add the private Gitea address as a GitHub custom repository in HACS.
 
 ## Manual installation (when verified)
 
@@ -16,13 +16,13 @@ HACS packaging is prepared, but HACS release installation remains unverified unt
 
 ## Matching cards
 
-Add a Retro Space UI card in the dashboard card picker. The native editor offers labelled fields, entity selectors and style selection. Installed editor verification remains recorded separately in the verification log.
+Add a Retro Space UI card in the dashboard card picker. The native editor offers labelled fields, entity selectors and style selection. Installed desktop/phone editor evidence is recorded separately in the verification log.
 
 Card kinds cover headings, navigation, shortcuts, weather, people at home, climate controls, status readings, goals and energy. The default Style follows the selected dashboard theme. A per-card style override is available in configuration. Inside a layout, Use layout style preserves inheritance; Follow dashboard theme explicitly ignores the layout override. Under a non-retro theme the card uses readable neutral Home Assistant colours.
 
 Unavailable, unknown, missing and zero are different states. A status sensor is read-only. Only explicitly configured, supported actions are offered. Climate controls use the selected entity's capabilities, temperature bounds, step and units; unsupported single-temperature controls are explained rather than inferred. A request accepted by Home Assistant without a confirming device state is labelled as unconfirmed, not as a completed state change.
 
-Energy cards show selected readings and actual recorded history for the first selected entity over the last 24 hours. Bars are recorded values, not hourly energy consumption or fabricated samples. Units come from the selected entity. When Home Assistant has no accessible numeric history, the card says No history available. History permission failures offer a retry. While a history request is pending, the card shows Loading history and does not offer another retry. This behaviour has offline regression coverage; installed verification remains pending.
+Energy cards show selected readings and actual recorded history for the first selected entity over the last 24 hours. Bars are recorded values, not hourly energy consumption or fabricated samples. Units come from the selected entity. When Home Assistant has no accessible numeric history, the card says No history available. History permission failures offer a retry. While a history request is pending, the card shows Loading history and does not offer another retry. This behaviour has offline regressions and installed desktop/phone checks with simulated transport failures and real QA history completion.
 
 ## Starter dashboards
 
