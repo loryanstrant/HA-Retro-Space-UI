@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prepared the public 0.1.1 test candidate: HACS/hassfest and offline GitHub checks, published-release zip/checksum packaging with downloaded-byte verification, public documentation/issues metadata, approved MIT licensing and original local brand assets. Stable/latest promotion remains separate.
+
 - Verified manual installation of the downloaded private test.2 archive on TEST1, including setup, starter creation, served assets, reload preservation and exact test-dashboard cleanup. TEST1 is stopped; public HACS and actual-device testing remain separate.
 
 - Centred Cosmic Streamline climate headings inside the curved panel so light labels do not cross onto the light background. Corrected installed desktop/phone captures are recorded separately.

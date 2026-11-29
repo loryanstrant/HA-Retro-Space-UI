@@ -2,17 +2,17 @@
 
 ## Development status
 
-This is a private development build, not a stable release. Scoped installed checks on the DEV target now cover setup, all ten styles, native editors, safe QA controls, history feedback and reload preservation. The downloaded private test.2 archive also passed manual release installation on TEST1; see the [release-test receipt](../test1-release-verification.md). Read [verification](../verification.md) before installing. No public GitHub mirror or public HACS installation path has been authorised. Do not add the private Gitea address as a GitHub custom repository in HACS.
+This is a test build, not a stable release. Scoped installed checks on the DEV target now cover setup, all ten styles, native editors, safe QA controls, history feedback and reload preservation. The downloaded private test.2 archive also passed manual release installation on TEST1; see the [release-test receipt](../test1-release-verification.md). Read [verification](../verification.md) before installing. A public GitHub mirror and test pre-release are authorised; publication and HACS installation must be checked separately. Do not add the private Gitea address as a GitHub custom repository in HACS.
 
-## Manual installation (private test build)
+## Manual installation (test build)
 
-1. Download the private test archive `retro_space_ui.zip` from this project's Gitea release, when one is published.
+1. Download `retro_space_ui.zip` from the published [GitHub test release](https://github.com/loryanstrant/HA-Retro-Space-UI/releases), when available. Verify the accompanying SHA-256 checksum before installing. The earlier private test archive remains historical test evidence.
 2. Back up your Home Assistant configuration. Extract the archive contents into `custom_components/retro_space_ui/` under your configuration directory. The manifest must be directly inside that folder, not in a second nested component folder.
 3. Restart your own Home Assistant, then open Settings > Devices & services > Add integration and search for Retro Space UI.
 4. Confirm setup. Setup adds themes and card resources; setup does not select your theme or create a dashboard.
 5. Use Home Assistant's existing profile or dashboard-view theme control to select a `Retro Space - ...` theme. Ordinary cards inherit normal colours and fonts, but detailed retro shapes are provided by the matching cards.
 
-HACS packaging is prepared, but HACS release installation remains unverified until an authorised mirror and published release exist. The private manual-install path, setup and explicitly confirmed starter creation were exercised on TEST1. DEV retains the full desktop/phone visual matrix and device-selector/control checks. TEST1 paired screenshots were not captured; rendering there was observed through the installed DOM only.
+HACS packaging is prepared, but public release installation remains unverified until a published candidate is actually installed. Use the public GitHub repository address, not Gitea, if adding an Integration custom repository in HACS; test candidates require pre-releases to be enabled. The [release procedure](../releases.md) describes the exact delivery checks. The private manual-install path, setup and explicitly confirmed starter creation were exercised on TEST1. DEV retains the full desktop/phone visual matrix and device-selector/control checks. TEST1 paired screenshots were not captured; rendering there was observed through the installed DOM only.
 
 ## Matching cards
 

@@ -14,7 +14,8 @@ jobs:
         with:
           node-version: '22'
       - run: pip install -r requirements-dev.txt
-      - run: npm run build && npm test
+      - run: npm run lint && npm run build && npm test
+      - run: git diff --exit-code -- custom_components/retro_space_ui/frontend
       - run: python -m pytest -q
-      - run: ruff check custom_components tests scripts/package.py
-      - run: python scripts/package.py
+      - run: ruff check custom_components tests scripts/package.py scripts/check_release.py scripts/build_brand.py
+      - run: python scripts/package.py && python scripts/check_release.py
