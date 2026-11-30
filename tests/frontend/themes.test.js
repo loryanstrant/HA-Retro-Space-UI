@@ -25,6 +25,7 @@ test('all ten theme definitions explicitly pair readable input foreground and ba
     assert.equal(theme['input-fill-color'],theme['card-background-color'],name);
     assert.equal(theme['input-ink-color'],theme['primary-text-color'],name);
     assert.equal(theme['input-label-ink-color'],theme['secondary-text-color'],name);
+    assert.equal(theme['ha-color-text-secondary'],theme['secondary-text-color'],name);
     assert.ok(contrast(theme['primary-text-color'],theme['ha-color-form-background'])>=4.5,name);
     assert.ok(contrast(theme['input-label-ink-color'],theme['input-fill-color'])>=4.5,name+' label');
   }

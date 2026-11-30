@@ -4,6 +4,7 @@
 
 - Set themed number-input surfaces so values can remain readable when the dashboard theme differs from Home Assistant's light/dark appearance.
 - Darkened Mars Modern secondary text for readable Mushroom Title subtitles on the red page background.
+- Aligned number-input unit suffixes with the theme's secondary text colour.
 - Kept the ten matching card designs and existing page/card palettes unchanged.
 - Added automated theme-contrast and generated-theme checks. Installed compatibility results are recorded separately.
 

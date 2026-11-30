@@ -68,7 +68,7 @@ Offline HA baseline tests, frontend state/capability/editor tests, build/lint/ar
 
 ## Mixed-card contrast regressions
 
-For the 0.1.3 patch, test editable/built theme parity, explicit input foreground/background tokens in all ten definitions, and ordinary-text contrast of at least 4.5:1. Mars Modern secondary text must pass on both its unchanged red page and cream card backgrounds. The installed retest must measure all ten view themes in both actual overall appearances at 1440px and 380px, plus 360px fitting checks. Verify actual painted input fill and subtitle background, representative focus/hover and theme switches, numeric state changes/restoration, and unchanged unrelated dashboard configurations/resources after reload and cleanup. Source-level contrast tests alone do not establish installed compatibility; keep the 0.1.2 findings until installed evidence replaces them.
+For the 0.1.3 patch, test editable/built theme parity, explicit input foreground/background tokens in all ten definitions, and ordinary-text contrast of at least 4.5:1. Mars Modern secondary text must pass on both its unchanged red page and cream card backgrounds. The installed retest must measure all ten view themes in both actual overall appearances at 1440px and 380px, plus 360px fitting checks. Verify actual painted input fill, the unit suffix secondary-text colour, and subtitle background, representative focus/hover and theme switches, numeric state changes/restoration, and unchanged unrelated dashboard configurations/resources after reload and cleanup. Source-level contrast tests alone do not establish installed compatibility; keep the 0.1.2 findings until installed evidence replaces them.
 
 ## Release automation regressions
 
