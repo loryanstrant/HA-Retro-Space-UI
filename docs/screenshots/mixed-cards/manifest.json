@@ -1,0 +1,198 @@
+{
+  "source": "Temporary mixed-card QA dashboard installed on the TEST1 Home Assistant instance",
+  "home_assistant": "2026.11.0",
+  "integration_version": "0.1.2",
+  "captured": "2026-11-30",
+  "cards_per_view": 15,
+  "browser_widths": {
+    "desktop": 1440,
+    "phone": 380
+  },
+  "desktop_crop": "No crop; 1440px viewport with the Home Assistant sidebar hidden, not cropped out",
+  "capture": "Browser-protocol PNG. Viewport grown to the measured content height so every card is inside the image; width re-verified at 1440 or 380 in the same call as the capture.",
+  "readings": "Dedicated isolated QA helpers and one isolated template sensor; no household entities",
+  "appearance": "Home Assistant light appearance (the browser default used for these captures)",
+  "images": [
+    {
+      "style": "tour",
+      "name": "Grand Tour",
+      "device": "desktop",
+      "file": "tour-desktop.png",
+      "width": 1440,
+      "height": 1072,
+      "sha256": "9ab4865d6fbc1c319bfedf9f5172d134e4a84d25167319bd0c92856897e6f235"
+    },
+    {
+      "style": "tour",
+      "name": "Grand Tour",
+      "device": "phone",
+      "file": "tour-phone.png",
+      "width": 380,
+      "height": 2951,
+      "sha256": "9f556b7f0a861ca35f22e8a7fd91da52611f6016ba488f5ebef453d2c2e1b35e"
+    },
+    {
+      "style": "mars",
+      "name": "Mars Modern",
+      "device": "desktop",
+      "file": "mars-desktop.png",
+      "width": 1440,
+      "height": 1072,
+      "sha256": "4c30fcf32be3aee5f41bbe214ab3ed89d712047c398bd83c19a9416d8a9227f2"
+    },
+    {
+      "style": "mars",
+      "name": "Mars Modern",
+      "device": "phone",
+      "file": "mars-phone.png",
+      "width": 380,
+      "height": 2950,
+      "sha256": "98d3d4c0016a8bef8da471592ad692df2f56356968c2985f130b509d87b3fdbd"
+    },
+    {
+      "style": "console",
+      "name": "Mission Control",
+      "device": "desktop",
+      "file": "console-desktop.png",
+      "width": 1440,
+      "height": 1072,
+      "sha256": "2adc6e150eddf8e4dc58bc77d16148447fdc3da84e1d2f0d09f715e5d4a1fdd2"
+    },
+    {
+      "style": "console",
+      "name": "Mission Control",
+      "device": "phone",
+      "file": "console-phone.png",
+      "width": 380,
+      "height": 2932,
+      "sha256": "86ded9c52ed55161cd4fd6585683e6bf07424b6187e8bbc26842234125ae2249"
+    },
+    {
+      "style": "atomic",
+      "name": "Atomic Home",
+      "device": "desktop",
+      "file": "atomic-desktop.png",
+      "width": 1440,
+      "height": 1072,
+      "sha256": "26f1d9560d20a9fa00e199e76fb4f2c795273dda8ecc499d325ce990978de943"
+    },
+    {
+      "style": "atomic",
+      "name": "Atomic Home",
+      "device": "phone",
+      "file": "atomic-phone.png",
+      "width": 380,
+      "height": 2945,
+      "sha256": "2b9147d71073c0730534160750f348ef777443a3dc9e16e9ef034efd890f6bcc"
+    },
+    {
+      "style": "transit",
+      "name": "Lunar Transit",
+      "device": "desktop",
+      "file": "transit-desktop.png",
+      "width": 1440,
+      "height": 1072,
+      "sha256": "2166e16b5b500ec8705eaca714992cf3fa32e265850e5180299b8d1163e30d0c"
+    },
+    {
+      "style": "transit",
+      "name": "Lunar Transit",
+      "device": "phone",
+      "file": "transit-phone.png",
+      "width": 380,
+      "height": 2925,
+      "sha256": "b688fca4244f4a4bf281e2be0c3bb3b9b8e735687266eb5ed3b3ec67984f0d8b"
+    },
+    {
+      "style": "deep",
+      "name": "Deep Space",
+      "device": "desktop",
+      "file": "deep-desktop.png",
+      "width": 1440,
+      "height": 1072,
+      "sha256": "6c36c6337e8a53a2ed74d5c0064a0ff47ac8a3864d51416c8ae343ee80c4ed9d"
+    },
+    {
+      "style": "deep",
+      "name": "Deep Space",
+      "device": "phone",
+      "file": "deep-phone.png",
+      "width": 380,
+      "height": 2932,
+      "sha256": "f94afb835c1c0c5b86021e3c5ed8622d570e736bfaae0a3d9db74ca02c9aef4f"
+    },
+    {
+      "style": "disco",
+      "name": "Solar Disco",
+      "device": "desktop",
+      "file": "disco-desktop.png",
+      "width": 1440,
+      "height": 1072,
+      "sha256": "68d014f72bcb9c4d0a119e7c5fc71e38912ca5e5be6dd5e42a5cc938548993a7"
+    },
+    {
+      "style": "disco",
+      "name": "Solar Disco",
+      "device": "phone",
+      "file": "disco-phone.png",
+      "width": 380,
+      "height": 2952,
+      "sha256": "c03865a54239a05df9f5f6decfb0a14cda93e9db4b40f866fbfcedbaf44ab11d"
+    },
+    {
+      "style": "blueprint",
+      "name": "Orbital Blueprint",
+      "device": "desktop",
+      "file": "blueprint-desktop.png",
+      "width": 1440,
+      "height": 1072,
+      "sha256": "7a50b70c5bb62cd8e58504649d3fd686d60e97a8662649c93b7ef9ad8be94bc4"
+    },
+    {
+      "style": "blueprint",
+      "name": "Orbital Blueprint",
+      "device": "phone",
+      "file": "blueprint-phone.png",
+      "width": 380,
+      "height": 2934,
+      "sha256": "32cb3e1c31d2532d8ec86c0399f1da0f9eb0883fd8756f7c55b40645608366d1"
+    },
+    {
+      "style": "streamline",
+      "name": "Cosmic Streamline",
+      "device": "desktop",
+      "file": "streamline-desktop.png",
+      "width": 1440,
+      "height": 1072,
+      "sha256": "58ca470382bdefd84416ce011ddcebab9951c2fc7b5fe6e61ab19ee1ae226c8b"
+    },
+    {
+      "style": "streamline",
+      "name": "Cosmic Streamline",
+      "device": "phone",
+      "file": "streamline-phone.png",
+      "width": 380,
+      "height": 2947,
+      "sha256": "479a0dcc7b082aed6d2a5c16f60316ee4ad7e3115314c2d5fb52f832a99a06bd"
+    },
+    {
+      "style": "terminal",
+      "name": "Space Terminal",
+      "device": "desktop",
+      "file": "terminal-desktop.png",
+      "width": 1440,
+      "height": 1072,
+      "sha256": "bd660146089b0fda2dd733f924b9a6a7c5c2678d6b40444babc59a00db57728b"
+    },
+    {
+      "style": "terminal",
+      "name": "Space Terminal",
+      "device": "phone",
+      "file": "terminal-phone.png",
+      "width": 380,
+      "height": 2982,
+      "sha256": "cbdd299f8b1a92a7b3cd23e8f012cd166efccc2046b5b1846146c31206ab6797"
+    }
+  ],
+  "visual_review_gate": "All twenty images were inspected individually before publication"
+}
