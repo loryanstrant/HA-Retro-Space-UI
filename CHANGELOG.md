@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added a mixed-card compatibility report and twenty installed desktop/phone screenshots for all ten themes.
+- Documented low-contrast Entities number inputs in mismatched light/dark appearance and the Mars Modern Mushroom subtitle contrast failure.
+- Documentation only; no released theme or card behaviour changed.
+
 ## 0.1.2
 
 - Added all ten installed theme previews and a complete card catalogue to the README.
