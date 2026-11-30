@@ -1,105 +1,80 @@
 # Using Retro Space themes with other cards
 
-**All ten themes render the tested standard and custom cards on desktop and phone, but not every combination is readable.** The tests found two problems in Retro Space UI 0.1.2: low-contrast number inputs when a view theme and Home Assistant's overall appearance differ, and a low-contrast Mushroom subtitle in Mars Modern.
+**The number-input values and unit labels, and the Mars Modern Mushroom subtitle, are readable in the tested Retro Space UI 0.1.3 candidate.** All ten themes were measured with Home Assistant's overall appearance set to both light and dark, on desktop and phone widths.
 
-The tests did not change the released themes. The screenshots below show the current behaviour, including the problems.
+These checks cover the named cards and configurations below, not every third-party card or every Home Assistant screen. The [original 0.1.2 findings](card-compatibility-0.1.2.md) remain available as a historical comparison.
 
 ## What was tested
 
-Tested on 30 November 2026 with Home Assistant **2026.11.0** and Retro Space UI **0.1.2**, on a separate test dashboard. No household devices or existing dashboards were used for the controls.
+Tested on 30 November 2026 with Home Assistant **2026.11.0** and Retro Space UI **0.1.3**. The same fifteen cards appeared in each of ten view-themed test pages. Every theme was captured at **1440px desktop** and **380px phone** in **both overall appearances**: forty actual captures, not calculated substitutes.
 
-| Cards | Version |
+| Cards | Tested version |
 | --- | --- |
 | Home Assistant Markdown, Tile, Entities, Button, Thermostat, Gauge, History graph and Sensor | 2026.11.0 |
 | [Mushroom](https://github.com/piitaya/lovelace-mushroom/releases/tag/v5.3.0) Title, Entity, Climate and Number | 5.3.0 |
 | [Button Card](https://github.com/custom-cards/button-card/releases/tag/v7.1.0) | 7.1.0 |
 | [Mini Graph Card](https://github.com/kalkih/mini-graph-card/releases/tag/v0.13.0) | 0.13.0 |
-| Matching Retro Space status card, for comparison | 0.1.2 |
+| Matching Retro Space status card, for comparison | 0.1.3 |
 
-Each of the ten views contained the same fifteen cards. All were checked at **1440px desktop** and **380px phone**; an additional **360px fitting check** was performed. The three custom-card files served by the tester matched the exact published downloads.
+The installed theme objects and served theme/card files match the tested candidate. Third-party card files use the same exact release assets as the original test. Controls use isolated demonstration entities, not household devices.
 
-The controls used isolated showcase helpers and one additional temporary temperature sensor. Graphs used recorded history from both the numeric helper and the sensor, not fabricated chart data.
+## What changed
+
+Number inputs now receive each theme's card background and text colours instead of combining themed text with Home Assistant's overall light/dark input fill. Unit suffixes also use the theme's secondary text colour. These values are declared through theme variables; no third-party card files or global styling shim were changed.
+
+Mars Modern secondary text is now `#141018`, matching its existing primary text. The Mushroom Title subtitle reaches **4.69:1** on the unchanged red background `#e9402d`, compared with **2.43:1** before the patch. Secondary text also remains readable on the cream card surface. Mars Modern's primary and secondary text no longer differ by colour; the card still uses its normal size and hierarchy.
+
+Existing page/card palettes, local fonts and the matching Retro Space cards' geometry are unchanged.
+
+## Input contrast results
+
+Each row gives the lowest ratio across the theme's four actual desktop/phone and light/dark captures. The ordinary-text threshold is **4.5:1**. Foreground colours were read from the rendered element; backgrounds were checked against the actual painted image. Small antialiased glyph edge pixels are not used as a separate accessibility score.
+
+| Theme | Number value | Unit label |
+| --- | --- | --- |
+| Grand Tour | 12.32 | 6.99 |
+| Mars Modern | 16.20 | 16.20 |
+| Mission Control | 9.20 | 6.72 |
+| Atomic Home | 10.52 | 6.63 |
+| Lunar Transit | 12.26 | 7.17 |
+| Deep Space | 11.19 | 8.15 |
+| Solar Disco | 11.84 | 7.74 |
+| Orbital Blueprint | 8.43 | 6.79 |
+| Cosmic Streamline | 10.49 | 6.85 |
+| Space Terminal | 11.32 | 7.87 |
+
+All tested number values and unit labels meet this threshold. All fifteen cards rendered in every captured combination without an error card or horizontal card overflow. Final images were checked to contain all fifteen card bounds; incomplete earlier phone captures were excluded.
 
 ## What carries over
 
-- Standard cards and the tested custom cards inherit the view's card colours and body font. Barlow is used by nine styles; Space Terminal uses a monospace font.
-- Those cards retain their own shapes, sizes, headings and control layouts. They do **not** gain Retro Space's orbital decorations, console panels or instrument styling.
-- The matching Retro Space card has its own theme-specific geometry and heading treatment. The responsive Retro Space layout also provides its own arrangements.
-- A theme selected for a dashboard view does not restyle the whole Home Assistant sidebar or toolbar.
+- Standard and tested custom cards inherit the theme's colours and body font.
+- Those cards retain their own shapes, controls and layout. They do **not** acquire the matching Retro Space cards' orbital ornaments, console panels or instruments.
+- Matching Retro Space cards provide those distinctive shapes and headings.
+- View-level themes apply to the view, not the whole sidebar, toolbar or dialogs outside that view.
 
-## Rendering and layout results
+Some long labels use normal ellipsis, particularly with Space Terminal's monospace font. The contrast checks do not establish exhaustive keyboard, touch-target or screen-reader accessibility.
 
-All fifteen cards rendered in all ten themes at each tested width. No error cards or horizontal card overflow were observed. Some long labels use the cards' normal ellipsis behaviour, particularly with Space Terminal's wider monospace lettering.
+## Actual comparison images
 
-The browser logged a pre-existing unrelated resource-load error during the tests. That resource was not changed, and the tested card set still rendered. This is **not** a claim that the browser console was error-free.
+Each link shows the actual **Entities control and Mushroom Title** captured under the named theme and appearance. The two card crops are stacked for comparison; this is **not the original dashboard layout**. Account names, unrelated dashboards and internal test labels have been excluded.
 
-| Card group | Result in this test |
+Desktop captures used a 1440px viewport; the visible dashboard area was narrower with the sidebar open. Phone captures used a 380px viewport. [Image dimensions, capture widths and hashes](screenshots/contrast-fix/manifest.json) are recorded separately.
+
+| Theme | Desktop and phone comparisons |
 | --- | --- |
-| Markdown, Tile, Button, Thermostat, Gauge, History graph and Sensor | Rendered and fitted all ten themes. |
-| Entities | Rendered and fitted; number-input readability depends on the overall light/dark appearance, below. |
-| Mushroom Entity, Climate and Number | Rendered and fitted all ten themes. |
-| Mushroom Title | Rendered and fitted; the smaller subtitle fails the text-contrast check in Mars Modern. |
-| Button Card and Mini Graph Card | Rendered and fitted all ten themes. |
-| Matching Retro Space status card | Rendered with the corresponding Retro Space styling. |
+| Grand Tour | [Light Desktop](screenshots/contrast-fix/tour-light-1440.png) · [Light Phone](screenshots/contrast-fix/tour-light-380.png) · [Dark Desktop](screenshots/contrast-fix/tour-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/tour-dark-380.png) |
+| Mars Modern | [Light Desktop](screenshots/contrast-fix/mars-light-1440.png) · [Light Phone](screenshots/contrast-fix/mars-light-380.png) · [Dark Desktop](screenshots/contrast-fix/mars-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/mars-dark-380.png) |
+| Mission Control | [Light Desktop](screenshots/contrast-fix/console-light-1440.png) · [Light Phone](screenshots/contrast-fix/console-light-380.png) · [Dark Desktop](screenshots/contrast-fix/console-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/console-dark-380.png) |
+| Atomic Home | [Light Desktop](screenshots/contrast-fix/atomic-light-1440.png) · [Light Phone](screenshots/contrast-fix/atomic-light-380.png) · [Dark Desktop](screenshots/contrast-fix/atomic-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/atomic-dark-380.png) |
+| Lunar Transit | [Light Desktop](screenshots/contrast-fix/transit-light-1440.png) · [Light Phone](screenshots/contrast-fix/transit-light-380.png) · [Dark Desktop](screenshots/contrast-fix/transit-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/transit-dark-380.png) |
+| Deep Space | [Light Desktop](screenshots/contrast-fix/deep-light-1440.png) · [Light Phone](screenshots/contrast-fix/deep-light-380.png) · [Dark Desktop](screenshots/contrast-fix/deep-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/deep-dark-380.png) |
+| Solar Disco | [Light Desktop](screenshots/contrast-fix/disco-light-1440.png) · [Light Phone](screenshots/contrast-fix/disco-light-380.png) · [Dark Desktop](screenshots/contrast-fix/disco-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/disco-dark-380.png) |
+| Orbital Blueprint | [Light Desktop](screenshots/contrast-fix/blueprint-light-1440.png) · [Light Phone](screenshots/contrast-fix/blueprint-light-380.png) · [Dark Desktop](screenshots/contrast-fix/blueprint-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/blueprint-dark-380.png) |
+| Cosmic Streamline | [Light Desktop](screenshots/contrast-fix/streamline-light-1440.png) · [Light Phone](screenshots/contrast-fix/streamline-light-380.png) · [Dark Desktop](screenshots/contrast-fix/streamline-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/streamline-dark-380.png) |
+| Space Terminal | [Light Desktop](screenshots/contrast-fix/terminal-light-1440.png) · [Light Phone](screenshots/contrast-fix/terminal-light-380.png) · [Dark Desktop](screenshots/contrast-fix/terminal-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/terminal-dark-380.png) |
 
-Two controls in the built-in Entities card were exercised: the switch was turned off and restored on, and the temperature was changed from 21 to 22 and restored to 21. Home Assistant's recorded history and a final state comparison confirmed the changes and restoration. The linked sensor followed the number change.
+## Verification boundary
 
-The Thermostat, Mushroom Climate and Mushroom Number buttons, and Button Card tap actions were **not** exercised. Their appearance was checked; this report is not a complete functional test of those cards. A complete clickable-area, keyboard or screen-reader audit was not performed.
+The final forty-image matrix verifies normal rendered input values, unit suffixes and the Mushroom Title subtitle in the listed versions. Controlled input interactions, reload preservation and narrow-width checks are recorded in the [test plan](test-plan.md); do not infer a functional pass for every third-party action from screenshots.
 
-## Problem 1: number-input contrast
-
-In the tested Entities card, the number input's fill followed Home Assistant's overall light/dark appearance while its text followed the selected view theme. The observed light fill was `#f3f3f3`; the observed dark fill was `#363636`. Some text/fill combinations have very low contrast.
-
-Ordinary text is assessed against **4.5:1** contrast; large text uses **3:1**. The numbers below are contrast ratios, not a complete accessibility score.
-
-| View theme | Overall light appearance | Overall dark appearance |
-| --- | --- | --- |
-| Grand Tour | 12.65 — Pass | 1.16 — Fail |
-| Mars Modern | 16.94 — Pass | 1.56 — Fail |
-| Mission Control | 1.11 — Fail | 9.80 — Pass |
-| Atomic Home | 10.46 — Pass | 1.04 — Fail* |
-| Lunar Transit | 11.71 — Pass | 1.07 — Fail* |
-| Deep Space | 1.12 — Fail | 9.69 — Pass |
-| Solar Disco | 12.03 — Pass | 1.10 — Fail* |
-| Orbital Blueprint | 1.02 — Fail | 10.63 — Pass* |
-| Cosmic Streamline | 10.38 — Pass | 1.05 — Fail* |
-| Space Terminal | 1.20 — Fail | 9.05 — Pass* |
-
-**Evidence boundary:** all ten inputs were observed in light appearance. Both overall appearances were exercised on Grand Tour, Mars Modern, Mission Control and Deep Space. The six dark-appearance figures marked **\*** are calculations using those themes' observed text colours and the dark fill measured on the four representatives; those six combinations were not separately photographed.
-
-The four dark view themes have nearly invisible values when Home Assistant uses light appearance. The representative light view themes have the reverse problem in dark appearance. A rendering pass does not resolve this readability problem.
-
-## Problem 2: Mars Modern subtitle
-
-Mushroom Title has a transparent background. In Mars Modern, its smaller subtitle uses `#4e4142` directly on the red page background `#e9402d`: **2.43:1**, below the ordinary-text threshold. The larger title measures **4.69:1**.
-
-The other nine observed Mushroom subtitles measured **5.80–9.67:1** against their actual page backgrounds. Earlier estimates that treated transparent titles as sitting on Home Assistant's default background were discarded; the final result uses the painted background.
-
-## Screenshots of all ten themes
-
-These are installed-card screenshots, not mockups. They were captured with Home Assistant's overall appearance set to **light**. The dark-theme number-input problems are visible in that configuration. The calculated reverse cases in dark appearance are not shown here.
-
-Desktop images show the full page at 1440px, with the sidebar hidden. Phone images show the full scrollable page at 380px. Dimensions and file hashes are in the [screenshot manifest](screenshots/mixed-cards/manifest.json).
-
-| Theme | Desktop | Phone |
-| --- | --- | --- |
-| Grand Tour | [Desktop](screenshots/mixed-cards/tour-desktop.png) | [Phone](screenshots/mixed-cards/tour-phone.png) |
-| Mars Modern | [Desktop](screenshots/mixed-cards/mars-desktop.png) | [Phone](screenshots/mixed-cards/mars-phone.png) |
-| Mission Control | [Desktop](screenshots/mixed-cards/console-desktop.png) | [Phone](screenshots/mixed-cards/console-phone.png) |
-| Atomic Home | [Desktop](screenshots/mixed-cards/atomic-desktop.png) | [Phone](screenshots/mixed-cards/atomic-phone.png) |
-| Lunar Transit | [Desktop](screenshots/mixed-cards/transit-desktop.png) | [Phone](screenshots/mixed-cards/transit-phone.png) |
-| Deep Space | [Desktop](screenshots/mixed-cards/deep-desktop.png) | [Phone](screenshots/mixed-cards/deep-phone.png) |
-| Solar Disco | [Desktop](screenshots/mixed-cards/disco-desktop.png) | [Phone](screenshots/mixed-cards/disco-phone.png) |
-| Orbital Blueprint | [Desktop](screenshots/mixed-cards/blueprint-desktop.png) | [Phone](screenshots/mixed-cards/blueprint-phone.png) |
-| Cosmic Streamline | [Desktop](screenshots/mixed-cards/streamline-desktop.png) | [Phone](screenshots/mixed-cards/streamline-phone.png) |
-| Space Terminal | [Desktop](screenshots/mixed-cards/terminal-desktop.png) | [Phone](screenshots/mixed-cards/terminal-phone.png) |
-
-## Limits
-
-- Only the listed cards and versions were checked, with default configurations and no additional CSS or card-mod overrides.
-- The full matrix used view-level themes in one desktop browser engine. Whole-profile theme selection was not separately tested.
-- Phone-width browser checks are **not** actual phone, tablet or Home Assistant companion-app tests.
-- Dark appearance was exercised on four representatives, not the entire ten-theme matrix.
-- No exhaustive accessibility, unavailable-entity, large-dashboard or third-party action test is claimed.
-
-The original theme gallery demonstrates the matching Retro Space cards. Use this report when assessing an existing dashboard containing other cards. See the [test plan](test-plan.md) for the broader verification scope.
+Whole-profile theme selection, actual phone/companion-app use, disabled/invalid inputs, arbitrary custom CSS/card-mod overrides and unlisted custom cards are not covered by this matrix. The Thermostat, Mushroom and Button Card action controls were not comprehensively exercised. No blanket compatibility or accessibility guarantee is made.

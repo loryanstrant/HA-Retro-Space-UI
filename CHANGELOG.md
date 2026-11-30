@@ -1,10 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
-- Added a mixed-card compatibility report and twenty installed desktop/phone screenshots for all ten themes.
-- Documented low-contrast Entities number inputs in mismatched light/dark appearance and the Mars Modern Mushroom subtitle contrast failure.
-- Documentation only; no released theme or card behaviour changed.
+- Set themed number-input surfaces so values can remain readable when the dashboard theme differs from Home Assistant's light/dark appearance.
+- Darkened Mars Modern secondary text for readable Mushroom Title subtitles on the red page background.
+- Aligned number-input unit suffixes with the theme's secondary text colour.
+- Kept the ten matching card designs and existing page/card palettes unchanged.
+- Added automated theme-contrast and generated-theme checks. Installed compatibility results are recorded separately.
+
+## Earlier compatibility findings
+
+- Added a mixed-card compatibility report and twenty installed desktop/phone screenshots for all ten themes using 0.1.2.
+- Recorded low-contrast Entities number inputs in mismatched light/dark appearance and the Mars Modern Mushroom subtitle contrast failure.
 
 ## 0.1.2
 

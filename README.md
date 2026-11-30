@@ -165,7 +165,7 @@ Use [GitHub issues](https://github.com/loryanstrant/HA-Retro-Space-UI/issues) to
 
 Desktop and phone-width browser layouts have been checked. Actual Home Assistant companion-app/device testing has not been completed. See the [user guide](docs/user/README.md) for supported behaviour and limitations.
 
-All ten themes were also checked with standard Home Assistant cards, Mushroom, Button Card and Mini Graph Card. The tested cards render and fit, but the checks found low-contrast number inputs in some light/dark appearance combinations and a low-contrast Mushroom subtitle in Mars Modern. Ordinary cards keep their own geometry. See the [mixed-card compatibility report](docs/card-compatibility.md) for all twenty screenshots, tested versions and limitations.
+The 0.1.3 contrast patch has been checked with standard Home Assistant cards, Mushroom, Button Card and Mini Graph Card. Number-input values and units, and the Mars Modern Mushroom subtitle, are readable in the tested desktop/phone light/dark combinations. Ordinary cards keep their own geometry. See the [mixed-card compatibility report](docs/card-compatibility.md) for forty actual comparison images, tested versions and limits.
 
 ## Licence
 
