@@ -1,4 +1,4 @@
-export const CARD_VERSION = '0.1.1';
+export const CARD_VERSION = '0.1.2';
 export const STYLES = {tour:'Grand Tour',mars:'Mars Modern',console:'Mission Control',atomic:'Atomic Home',transit:'Lunar Transit',deep:'Deep Space',disco:'Solar Disco',blueprint:'Orbital Blueprint',streamline:'Cosmic Streamline',terminal:'Space Terminal'};
 export const KINDS = ['heading','navigation','shortcuts','weather','presence','climate','status','goal','energy'];
 export function finite(value) {
