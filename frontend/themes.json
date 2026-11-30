@@ -12,7 +12,11 @@
     "divider-color": "#162f37",
     "primary-font-family": "'Retro Space Barlow', sans-serif",
     "ha-font-family-body": "'Retro Space Barlow', sans-serif",
-    "ha-font-family-heading": "'Retro Space Display', sans-serif"
+    "ha-font-family-heading": "'Retro Space Display', sans-serif",
+    "ha-color-form-background": "#f7f0da",
+    "input-fill-color": "#f7f0da",
+    "input-ink-color": "#162f37",
+    "input-label-ink-color": "#3f5554"
   },
   "Retro Space - Mars Modern": {
     "retro-space-style": "mars",
@@ -22,12 +26,16 @@
     "card-background-color": "#ffedbd",
     "ha-card-background": "#ffedbd",
     "primary-text-color": "#141018",
-    "secondary-text-color": "#4e4142",
+    "secondary-text-color": "#141018",
     "accent-color": "#e9402d",
     "divider-color": "#211e2b",
     "primary-font-family": "'Retro Space Barlow', sans-serif",
     "ha-font-family-body": "'Retro Space Barlow', sans-serif",
-    "ha-font-family-heading": "'Retro Space Display', sans-serif"
+    "ha-font-family-heading": "'Retro Space Display', sans-serif",
+    "ha-color-form-background": "#ffedbd",
+    "input-fill-color": "#ffedbd",
+    "input-ink-color": "#141018",
+    "input-label-ink-color": "#141018"
   },
   "Retro Space - Mission Control": {
     "retro-space-style": "console",
@@ -42,7 +50,11 @@
     "divider-color": "#b5b9ad",
     "primary-font-family": "'Retro Space Barlow', sans-serif",
     "ha-font-family-body": "'Retro Space Barlow', sans-serif",
-    "ha-font-family-heading": "'Retro Space Display', sans-serif"
+    "ha-font-family-heading": "'Retro Space Display', sans-serif",
+    "ha-color-form-background": "#2d3c48",
+    "input-fill-color": "#2d3c48",
+    "input-ink-color": "#f5e6c7",
+    "input-label-ink-color": "#d1c6b3"
   },
   "Retro Space - Atomic Home": {
     "retro-space-style": "atomic",
@@ -57,7 +69,11 @@
     "divider-color": "#183e43",
     "primary-font-family": "'Retro Space Barlow', sans-serif",
     "ha-font-family-body": "'Retro Space Barlow', sans-serif",
-    "ha-font-family-heading": "'Retro Space Display', sans-serif"
+    "ha-font-family-heading": "'Retro Space Display', sans-serif",
+    "ha-color-form-background": "#fcf3df",
+    "input-fill-color": "#fcf3df",
+    "input-ink-color": "#183e43",
+    "input-label-ink-color": "#3b5c5c"
   },
   "Retro Space - Lunar Transit": {
     "retro-space-style": "transit",
@@ -72,7 +88,11 @@
     "divider-color": "#153638",
     "primary-font-family": "'Retro Space Barlow', sans-serif",
     "ha-font-family-body": "'Retro Space Barlow', sans-serif",
-    "ha-font-family-heading": "'Retro Space Display', sans-serif"
+    "ha-font-family-heading": "'Retro Space Display', sans-serif",
+    "ha-color-form-background": "#f9f9ef",
+    "input-fill-color": "#f9f9ef",
+    "input-ink-color": "#153638",
+    "input-label-ink-color": "#425857"
   },
   "Retro Space - Deep Space": {
     "retro-space-style": "deep",
@@ -87,7 +107,11 @@
     "divider-color": "#8098ae",
     "primary-font-family": "'Retro Space Barlow', sans-serif",
     "ha-font-family-body": "'Retro Space Barlow', sans-serif",
-    "ha-font-family-heading": "'Retro Space Display', sans-serif"
+    "ha-font-family-heading": "'Retro Space Display', sans-serif",
+    "ha-color-form-background": "#182d47",
+    "input-fill-color": "#182d47",
+    "input-ink-color": "#eee6ce",
+    "input-label-ink-color": "#c1c7c8"
   },
   "Retro Space - Solar Disco": {
     "retro-space-style": "disco",
@@ -102,7 +126,11 @@
     "divider-color": "#6f3c21",
     "primary-font-family": "'Retro Space Barlow', sans-serif",
     "ha-font-family-body": "'Retro Space Barlow', sans-serif",
-    "ha-font-family-heading": "'Retro Space Display', sans-serif"
+    "ha-font-family-heading": "'Retro Space Display', sans-serif",
+    "ha-color-form-background": "#fff0cf",
+    "input-fill-color": "#fff0cf",
+    "input-ink-color": "#492617",
+    "input-label-ink-color": "#6c402b"
   },
   "Retro Space - Orbital Blueprint": {
     "retro-space-style": "blueprint",
@@ -117,7 +145,11 @@
     "divider-color": "#a1c5e2",
     "primary-font-family": "'Retro Space Barlow', sans-serif",
     "ha-font-family-body": "'Retro Space Barlow', sans-serif",
-    "ha-font-family-heading": "'Retro Space Display', sans-serif"
+    "ha-font-family-heading": "'Retro Space Display', sans-serif",
+    "ha-color-form-background": "#194773",
+    "input-fill-color": "#194773",
+    "input-ink-color": "#f0f2df",
+    "input-label-ink-color": "#c6dced"
   },
   "Retro Space - Cosmic Streamline": {
     "retro-space-style": "streamline",
@@ -132,7 +164,11 @@
     "divider-color": "#153f43",
     "primary-font-family": "'Retro Space Barlow', sans-serif",
     "ha-font-family-body": "'Retro Space Barlow', sans-serif",
-    "ha-font-family-heading": "'Retro Space Display', sans-serif"
+    "ha-font-family-heading": "'Retro Space Display', sans-serif",
+    "ha-color-form-background": "#fbf4e1",
+    "input-fill-color": "#fbf4e1",
+    "input-ink-color": "#153f43",
+    "input-label-ink-color": "#3c5a57"
   },
   "Retro Space - Space Terminal": {
     "retro-space-style": "terminal",
@@ -147,6 +183,10 @@
     "divider-color": "#7c9b7c",
     "primary-font-family": "'Courier New', monospace",
     "ha-font-family-body": "'Courier New', monospace",
-    "ha-font-family-heading": "'Courier New', monospace"
+    "ha-font-family-heading": "'Courier New', monospace",
+    "ha-color-form-background": "#1c2922",
+    "input-fill-color": "#1c2922",
+    "input-ink-color": "#c5e8c6",
+    "input-label-ink-color": "#a0c4a5"
   }
 }
