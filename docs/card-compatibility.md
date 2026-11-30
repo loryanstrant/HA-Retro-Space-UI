@@ -1,6 +1,6 @@
 # Using Retro Space themes with other cards
 
-**The number-input values and unit labels, and the Mars Modern Mushroom subtitle, are readable in the tested Retro Space UI 0.1.3 candidate.** All ten themes were measured with Home Assistant's overall appearance set to both light and dark, on desktop and phone widths.
+**The number-input values and unit labels, and the Mars Modern Mushroom subtitle, are readable in the tested Retro Space UI 0.1.3 candidate at rest.** All ten themes were measured with Home Assistant's overall appearance set to both light and dark, on desktop and phone widths.
 
 These checks cover the named cards and configurations below, not every third-party card or every Home Assistant screen. The [original 0.1.2 findings](card-compatibility-0.1.2.md) remain available as a historical comparison.
 
@@ -72,6 +72,10 @@ Desktop captures used a 1440px viewport; the visible dashboard area was narrower
 | Orbital Blueprint | [Light Desktop](screenshots/contrast-fix/blueprint-light-1440.png) · [Light Phone](screenshots/contrast-fix/blueprint-light-380.png) · [Dark Desktop](screenshots/contrast-fix/blueprint-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/blueprint-dark-380.png) |
 | Cosmic Streamline | [Light Desktop](screenshots/contrast-fix/streamline-light-1440.png) · [Light Phone](screenshots/contrast-fix/streamline-light-380.png) · [Dark Desktop](screenshots/contrast-fix/streamline-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/streamline-dark-380.png) |
 | Space Terminal | [Light Desktop](screenshots/contrast-fix/terminal-light-1440.png) · [Light Phone](screenshots/contrast-fix/terminal-light-380.png) · [Dark Desktop](screenshots/contrast-fix/terminal-dark-1440.png) · [Dark Phone](screenshots/contrast-fix/terminal-dark-380.png) |
+
+## Hover and focus follow-up
+
+The 0.1.3 test candidate passes the normal-state matrix above, but an additional check found Grand Tour input text unreadable while hovered or focused in overall dark appearance: 1.58:1 on the default `#4a4a4a` fill. The candidate was not promoted. The 0.1.4 follow-up sets `ha-color-form-background-hover` to the same theme-matched input surface. Its installed hover/focus verification is recorded separately; the existing forty comparisons remain evidence for the unchanged normal-state colours.
 
 ## Verification boundary
 

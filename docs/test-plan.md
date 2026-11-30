@@ -73,3 +73,7 @@ For the 0.1.3 patch, test editable/built theme parity, explicit input foreground
 ## Release automation regressions
 
 Before implementing release automation, define and exercise: read-only validation and strict HACS checks; published-release-only packaging; complete deterministic integration-only archives; missing/extra/nested/duplicate/mismatched zip-file rejection; matching version/test-tag acceptance and wrong-version rejection; public manifest URLs, local branding and licence inclusion; generated-build drift; and download checksum/byte comparison. Run the real HA fixtures, frontend lint/build/tests, Ruff and official hassfest. Record hosted HACS and actual published-download checks separately rather than counting local schema checks as hosted delivery. See [release operations](releases.md).
+
+## Hover and focus follow-up
+
+The 0.1.3 normal-state matrix does not cover the default hovered/focused background. The 0.1.4 patch must verify `ha-color-form-background-hover` is consumed by the actual input in every theme, both appearances and desktop/phone widths, with actual foreground and painted fill contrast at least 4.5:1. Check that normal theme colours and layouts remain identical apart from this added input-state token and versioned resource URLs. Repeat controlled value restoration and exact integration reload preservation.

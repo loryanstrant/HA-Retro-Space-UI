@@ -22,6 +22,7 @@ test('all ten theme definitions explicitly pair readable input foreground and ba
   assert.equal(Object.keys(source).length,10);
   for(const [name,theme] of Object.entries(source)){
     assert.equal(theme['ha-color-form-background'],theme['card-background-color'],name);
+    assert.equal(theme['ha-color-form-background-hover'],theme['card-background-color'],name);
     assert.equal(theme['input-fill-color'],theme['card-background-color'],name);
     assert.equal(theme['input-ink-color'],theme['primary-text-color'],name);
     assert.equal(theme['input-label-ink-color'],theme['secondary-text-color'],name);
