@@ -75,7 +75,9 @@ Desktop captures used a 1440px viewport; the visible dashboard area was narrower
 
 ## Hover and focus follow-up
 
-The 0.1.3 test candidate passes the normal-state matrix above, but an additional check found Grand Tour input text unreadable while hovered or focused in overall dark appearance: 1.58:1 on the default `#4a4a4a` fill. The candidate was not promoted. The 0.1.4 follow-up sets `ha-color-form-background-hover` to the same theme-matched input surface. Its installed hover/focus verification is recorded separately; the existing forty comparisons remain evidence for the unchanged normal-state colours.
+The 0.1.3 test candidate passed the normal-state matrix above, but an additional check found Grand Tour input text unreadable while hovered or focused in overall dark appearance: 1.58:1 on the default `#4a4a4a` fill. That candidate was not promoted. The 0.1.4 follow-up sets `ha-color-form-background-hover` to the same theme-matched input surface. All ten installed themes were directly checked at rest, on hover and with input focus, in both overall appearances at 1440px and 380px. The background remains theme-matched in every state; values and unit labels meet 4.5:1. [Forty actual focused-control images and measurements](screenshots/input-focus/manifest.json) record the final package. The earlier comparisons remain evidence for its unchanged normal-state colours.
+
+A controlled built-in number-input change from 21 to 22 and back was confirmed against the entity state. All ten views were additionally measured at an actual 360px width without horizontal card overflow. Keyboard access to the number input was exercised; this is not a full focus-indicator or keyboard accessibility audit.
 
 ## Verification boundary
 
