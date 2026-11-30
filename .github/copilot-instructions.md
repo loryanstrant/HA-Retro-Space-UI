@@ -2,7 +2,7 @@
 
 ## Goal and contract
 
-Home Assistant custom integration `retro_space_ui`: ten picture-free retro-space themes, local fonts and SVG/CSS decoration, optional matching cards and opt-in starter dashboards. Gitea is canonical; the repository is private. Read `docs/specs/retro-space-ui.md` before implementation. Write a test plan before product code. The sanitised design sources are in `docs/design-reference/`.
+Home Assistant custom integration `retro_space_ui`: ten retro-space themes, local fonts and SVG/CSS decoration, optional matching cards and opt-in starter dashboards. Gitea is canonical; the repository is private. Read `docs/specs/retro-space-ui.md` before implementation. Write a test plan before product code. The sanitised design sources are in `docs/design-reference/`.
 
 ## Boundaries
 

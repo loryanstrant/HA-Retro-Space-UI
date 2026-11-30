@@ -28,8 +28,8 @@ inclusion in the default HACS catalogue.
 
 1. Run all offline gates and inspect the built archive. Update the manifest,
    Python version constant, frontend card version and package version together;
-   rebuild and commit generated assets. The public test candidate uses runtime
-   `0.1.1` and tag `v0.1.1-test.1`.
+   rebuild and commit generated assets. For example, runtime
+   `0.1.2` uses stable tag `v0.1.2` or test tag `v0.1.2-test.1`.
 2. Merge the reviewed, green pull request into canonical Gitea main. Create the
    release tag in Gitea at the final commit, then create the matching Gitea release.
 3. Sync the authorised one-way GitHub mirror and verify the tag resolves to the
@@ -41,7 +41,7 @@ inclusion in the default HACS catalogue.
 5. Check the workflow result. Download `retro_space_ui.zip` and
    `retro_space_ui.zip.sha256`, verify the checksum and inspect the archive. Install
    that downloaded archive into TEST1, then verify setup, served assets, reload
-   preservation and rendered cards. Parent-owned verification records track these
+   preservation and rendered cards. Verification records track these
    live checks; a green packaging workflow alone is not installed-package QA.
 6. Ask separately before making this release stable/latest or changing production.
 
@@ -51,7 +51,7 @@ inclusion in the default HACS catalogue.
 deterministic package builder. The zip contains the **contents** of the integration,
 with `manifest.json` directly at its root. Frontend assets, fonts, licences and
 local brand assets are included; Python bytecode and caches are excluded.
-`python scripts/check_release.py --tag v0.1.1-test.1` verifies the tag's base version,
+`python scripts/check_release.py --tag v0.1.2-test.1` verifies the tag's base version,
 HACS filename, complete file list and exact file bytes. Accepted tags are
 `v<manifest version>` or `v<manifest version>-test.<positive integer>`.
 

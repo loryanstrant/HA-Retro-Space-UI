@@ -4,7 +4,7 @@ Status: accepted requirements; implementation pending.
 
 ## Context
 
-Ten approved designs depend on local fonts and detailed panel shapes, instruments and CSS/SVG ornaments. The owner rejected poster pictures and approved all ten picture-free directions. Existing dashboards must remain intact.
+Ten approved designs depend on local fonts and detailed panel shapes, instruments and CSS/SVG ornaments. The owner rejected poster pictures and approved all ten directions. Existing dashboards must remain intact.
 
 ## Decision
 

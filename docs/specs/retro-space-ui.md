@@ -4,11 +4,11 @@ Status: requirements confirmed; private implementation in progress. See `../veri
 
 ## What you will get
 
-One Home Assistant integration containing all ten approved picture-free retro-space styles, bundled fonts and decorative graphics, optional matching cards, and optional starter dashboards with device selection. Existing dashboards will not be replaced. Production Home Assistant will not be changed during development.
+One Home Assistant integration containing all ten approved retro-space styles, bundled fonts and decorative graphics, optional matching cards, and optional starter dashboards with device selection. Existing dashboards will not be replaced. Production Home Assistant will not be changed during development.
 
 ## Problem
 
-The initial poster-led mockups used the NASA pictures rather than making the dashboard itself recognisably retro-space themed. Those concepts were rejected. Ten subsequent picture-free designs were approved. A deliverable must preserve the typography, geometry, panel shapes and instrument styling of those designs, not just their colours.
+The initial poster-led mockups used the NASA pictures rather than making the dashboard itself recognisably retro-space themed. Those concepts were rejected. Ten subsequent designs were approved. A deliverable must preserve the typography, geometry, panel shapes and instrument styling of those designs, not just their colours.
 
 ## Confirmed decisions
 
@@ -44,9 +44,9 @@ These ten names and treatments are required:
 
 | Style | Defining treatment | Local reference bundle |
 | --- | --- | --- |
-| Grand Tour | Cream/mint/orange printed panels, hard shadows, capsule navigation and orbital linework | `../design-reference/picture-free-tour/` |
-| Mars Modern | Red/gold/turquoise geometry, heavy outlines and strong dividing lines | `../design-reference/picture-free-mars/` |
-| Mission Control | Analogue console, inset frames, instrument labels and mechanical keys | `../design-reference/picture-free-console/` |
+| Grand Tour | Cream/mint/orange printed panels, hard shadows, capsule navigation and orbital linework | `../design-reference/grand-tour/` |
+| Mars Modern | Red/gold/turquoise geometry, heavy outlines and strong dividing lines | `../design-reference/mars-modern/` |
+| Mission Control | Analogue console, inset frames, instrument labels and mechanical keys | `../design-reference/mission-control/` |
 | Atomic Home | Starbursts, skewed headings, asymmetry and curved enamel-like modules | `../design-reference/more-space-atomic/` |
 | Lunar Transit | Spaceport wayfinding, route lines, station numbering and editorial panels | `../design-reference/more-space-transit/` |
 | Deep Space | Midnight blue/amber, celestial-chart geometry and circular instruments | `../design-reference/more-space-deep/` |
@@ -63,7 +63,7 @@ The original comparison PDF and full-size captures remain in the originating des
 
 Existing bundles contain local HTML/CSS/fonts and inline SVG decoration. No poster pictures or raster backgrounds are required. All sample readings and nonfunctional mock controls are design-only evidence, not proof of integration compatibility.
 
-Visual-review gaps remain in the first picture-free round and in final Space Terminal/corrected Solar Disco/Orbital Blueprint captures. Some other pairs were visually inspected. Automated layout checks do not close these gaps. The installed package must receive a new complete visual pass.
+Visual-review gaps remain in the first round and in final Space Terminal/corrected Solar Disco/Orbital Blueprint captures. Some other pairs were visually inspected. Automated layout checks do not close these gaps. The installed package must receive a new complete visual pass.
 
 Before writing product code for new setup/editor screens, create previews that reuse Home Assistant's normal form treatment. In unattended work, attach the previews and label them unreviewed rather than pretending approval occurred. Show and obtain approval for any material departure from an approved dashboard design when the owner is available.
 

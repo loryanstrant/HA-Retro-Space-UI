@@ -1,32 +1,32 @@
 # Using Retro Space UI
 
-## Development status
+## Installation
 
-This is a test build, not a stable release. Scoped installed checks on the DEV target now cover setup, all ten styles, native editors, safe QA controls, history feedback and reload preservation. The downloaded private test.2 archive also passed manual release installation on TEST1; see the [release-test receipt](../test1-release-verification.md). Read [verification](../verification.md) before installing. A public GitHub mirror and test pre-release are authorised; publication and HACS installation must be checked separately. Do not add the private Gitea address as a GitHub custom repository in HACS.
+Requires Home Assistant 2025.1 or later. For HACS installation, follow the [README steps](../../README.md#hacs) to add the public GitHub repository as an **Integration** custom repository. Default-catalogue inclusion is not required. Actual HACS-UI and companion-app/device testing have not been completed; desktop and phone-width browser layouts have been checked.
 
-## Manual installation (test build)
+### Manual installation
 
-1. Download `retro_space_ui.zip` from the published [GitHub test release](https://github.com/loryanstrant/HA-Retro-Space-UI/releases), when available. Verify the accompanying SHA-256 checksum before installing. The earlier private test archive remains historical test evidence.
+1. Download `retro_space_ui.zip` from the [latest GitHub release](https://github.com/loryanstrant/HA-Retro-Space-UI/releases/latest). Verify the accompanying SHA-256 checksum before installing.
 2. Back up your Home Assistant configuration. Extract the archive contents into `custom_components/retro_space_ui/` under your configuration directory. The manifest must be directly inside that folder, not in a second nested component folder.
 3. Restart your own Home Assistant, then open Settings > Devices & services > Add integration and search for Retro Space UI.
 4. Confirm setup. Setup adds themes and card resources; setup does not select your theme or create a dashboard.
 5. Use Home Assistant's existing profile or dashboard-view theme control to select a `Retro Space - ...` theme. Ordinary cards inherit normal colours and fonts, but detailed retro shapes are provided by the matching cards.
 
-HACS packaging is prepared, but public release installation remains unverified until a published candidate is actually installed. Use the public GitHub repository address, not Gitea, if adding an Integration custom repository in HACS; test candidates require pre-releases to be enabled. The [release procedure](../releases.md) describes the exact delivery checks. The private manual-install path, setup and explicitly confirmed starter creation were exercised on TEST1. DEV retains the full desktop/phone visual matrix and device-selector/control checks. TEST1 paired screenshots were not captured; rendering there was observed through the installed DOM only.
+Use the public GitHub repository address in HACS. Pre-releases are optional test builds; the latest stable release does not require enabling pre-releases. The [theme gallery](../theme-gallery.md) shows every installed style on desktop and phone.
 
 ## Matching cards
 
-Add a Retro Space UI card in the dashboard card picker. The native editor offers labelled fields, entity selectors and style selection. Installed desktop/phone editor evidence is recorded separately in the verification log.
+Add a Retro Space UI card in the dashboard card picker. The visual editor offers labelled fields, entity selectors and style selection. See the [card catalogue](../../README.md#available-cards) for all nine card types and the responsive layout.
 
 Card kinds cover headings, navigation, shortcuts, weather, people at home, climate controls, status readings, goals and energy. The default Style follows the selected dashboard theme. A per-card style override is available in configuration. Inside a layout, Use layout style preserves inheritance; Follow dashboard theme explicitly ignores the layout override. Under a non-retro theme the card uses readable neutral Home Assistant colours.
 
 Unavailable, unknown, missing and zero are different states. A status sensor is read-only. Only explicitly configured, supported actions are offered. Climate controls use the selected entity's capabilities, temperature bounds, step and units; unsupported single-temperature controls are explained rather than inferred. A request accepted by Home Assistant without a confirming device state is labelled as unconfirmed, not as a completed state change.
 
-Energy cards show selected readings and actual recorded history for the first selected entity over the last 24 hours. Bars are recorded values, not hourly energy consumption or fabricated samples. Units come from the selected entity. When Home Assistant has no accessible numeric history, the card says No history available. History permission failures offer a retry. While a history request is pending, the card shows Loading history and does not offer another retry. This behaviour has offline regressions and installed desktop/phone checks with simulated transport failures and real QA history completion.
+Energy cards show selected readings and actual recorded history for the first selected entity over the last 24 hours. Bars are recorded values, not hourly energy consumption or fabricated samples. Units come from the selected entity. When Home Assistant has no accessible numeric history, the card says No history available. History permission failures offer a retry. While a history request is pending, the card shows Loading history and does not offer another retry. Recorded history requires access to Home Assistant's recorder data for the selected entity.
 
 ## Starter dashboards
 
-The native wizard was exercised on DEV, including explicit confirmation, device selection and collision rejection. Existing dashboard configurations were unchanged. The revised screen design was explicitly approved; exact installed evidence and remaining limits are recorded in the verification log.
+Starter dashboards are optional. The wizard creates a new dashboard only after you choose your entities and explicitly confirm creation; existing dashboards stay unchanged.
 
 1. Open Retro Space UI's integration options/Configure action.
 2. Enable Create starter dashboard. Leaving this off changes nothing.

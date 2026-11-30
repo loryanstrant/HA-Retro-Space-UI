@@ -2,22 +2,38 @@
   "schema_version": "1.0",
   "repository": "HA-Retro-Space-UI",
   "identity": {
-    "description": "Ten picture-free retro-space design directions for Home Assistant, planned as one integration with bundled fonts, optional matching cards and opt-in starter dashboards.",
+    "description": "Ten retro-space themes for Home Assistant, with distinctive typography, instrument-style controls and responsive dashboard layouts. Choose anything from warm space-age print design to an analogue control room or an early computer terminal.",
     "default_branch": "main",
-    "languages": {},
+    "languages": {
+      "Python": 17,
+      "JavaScript": 9
+    },
     "topics": [],
-    "licence": "",
-    "file_count": 29
+    "licence": "MIT License",
+    "file_count": 120
   },
   "start_here": {
     "readme": "README.md",
     "agents_md": "AGENTS.md",
     "entry_points": [],
     "decision_records": [
-      "docs/adr/0001-integration-themes-and-cards.md"
+      "docs/adr/0001-integration-themes-and-cards.md",
+      "docs/adr/0002-own-resources-and-reuse-ha-storage.md",
+      "docs/adr/0003-public-validation-and-release-packaging.md"
     ],
-    "build_config": [],
-    "source_roots": []
+    "build_config": [
+      "custom_components/retro_space_ui/manifest.json",
+      "docs/screenshots/manifest.json",
+      "hacs.json",
+      "package.json",
+      "pyproject.toml",
+      "requirements-dev.txt"
+    ],
+    "source_roots": [
+      "custom_components",
+      "scripts",
+      "frontend"
+    ]
   },
   "documentation": [
     {
@@ -55,19 +71,131 @@
     {
       "path": "CHANGELOG.md",
       "title": "Changelog",
-      "lines": 7,
+      "lines": 24,
       "headings": [
         {
           "level": 2,
-          "text": "Unreleased",
-          "anchor": "unreleased"
+          "text": "0.1.2",
+          "anchor": "012"
+        },
+        {
+          "level": 2,
+          "text": "0.1.1",
+          "anchor": "011"
+        },
+        {
+          "level": 2,
+          "text": "0.1.0",
+          "anchor": "010"
         }
       ]
     },
     {
       "path": "README.md",
       "title": "Retro Space UI",
-      "lines": 12,
+      "lines": 170,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Installation",
+          "anchor": "installation"
+        },
+        {
+          "level": 3,
+          "text": "HACS",
+          "anchor": "hacs"
+        },
+        {
+          "level": 3,
+          "text": "Manual download",
+          "anchor": "manual-download"
+        },
+        {
+          "level": 2,
+          "text": "Themes",
+          "anchor": "themes"
+        },
+        {
+          "level": 3,
+          "text": "Grand Tour",
+          "anchor": "grand-tour"
+        },
+        {
+          "level": 3,
+          "text": "Mars Modern",
+          "anchor": "mars-modern"
+        },
+        {
+          "level": 3,
+          "text": "Mission Control",
+          "anchor": "mission-control"
+        },
+        {
+          "level": 3,
+          "text": "Atomic Home",
+          "anchor": "atomic-home"
+        },
+        {
+          "level": 3,
+          "text": "Lunar Transit",
+          "anchor": "lunar-transit"
+        },
+        {
+          "level": 3,
+          "text": "Deep Space",
+          "anchor": "deep-space"
+        },
+        {
+          "level": 3,
+          "text": "Solar Disco",
+          "anchor": "solar-disco"
+        },
+        {
+          "level": 3,
+          "text": "Orbital Blueprint",
+          "anchor": "orbital-blueprint"
+        },
+        {
+          "level": 3,
+          "text": "Cosmic Streamline",
+          "anchor": "cosmic-streamline"
+        },
+        {
+          "level": 3,
+          "text": "Space Terminal",
+          "anchor": "space-terminal"
+        },
+        {
+          "level": 2,
+          "text": "Available cards",
+          "anchor": "available-cards"
+        },
+        {
+          "level": 3,
+          "text": "Example card",
+          "anchor": "example-card"
+        },
+        {
+          "level": 2,
+          "text": "Starter dashboards",
+          "anchor": "starter-dashboards"
+        },
+        {
+          "level": 2,
+          "text": "Support and compatibility",
+          "anchor": "support-and-compatibility"
+        },
+        {
+          "level": 2,
+          "text": "Licence",
+          "anchor": "licence"
+        }
+      ]
+    },
+    {
+      "path": "custom_components/retro_space_ui/frontend/fonts/ATTRIBUTION.md",
+      "title": "Attribution",
+      "lines": 3,
       "headings": []
     },
     {
@@ -98,10 +226,181 @@
       ]
     },
     {
+      "path": "docs/adr/0002-own-resources-and-reuse-ha-storage.md",
+      "title": "ADR 0002: Reuse Home Assistant storage and scope frontend treatment",
+      "lines": 29,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Decision",
+          "anchor": "decision"
+        },
+        {
+          "level": 2,
+          "text": "Private API dependency",
+          "anchor": "private-api-dependency"
+        },
+        {
+          "level": 2,
+          "text": "Alternatives and trade-offs",
+          "anchor": "alternatives-and-trade-offs"
+        }
+      ]
+    },
+    {
+      "path": "docs/adr/0003-public-validation-and-release-packaging.md",
+      "title": "ADR 0003: Validate the public mirror and package published releases",
+      "lines": 40,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Decision",
+          "anchor": "decision"
+        },
+        {
+          "level": 2,
+          "text": "Alternatives and trade-offs",
+          "anchor": "alternatives-and-trade-offs"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture.md",
+      "title": "Retro Space UI architecture",
+      "lines": 39,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Package and lifecycle",
+          "anchor": "package-and-lifecycle"
+        },
+        {
+          "level": 2,
+          "text": "Themes and card composition",
+          "anchor": "themes-and-card-composition"
+        },
+        {
+          "level": 2,
+          "text": "Lovelace resources and ownership",
+          "anchor": "lovelace-resources-and-ownership"
+        },
+        {
+          "level": 2,
+          "text": "Native dashboard storage compatibility",
+          "anchor": "native-dashboard-storage-compatibility"
+        },
+        {
+          "level": 2,
+          "text": "Starter transaction",
+          "anchor": "starter-transaction"
+        },
+        {
+          "level": 2,
+          "text": "Verification boundary",
+          "anchor": "verification-boundary"
+        }
+      ]
+    },
+    {
+      "path": "docs/brand-assets.md",
+      "title": "Retro Space UI brand",
+      "lines": 12,
+      "headings": []
+    },
+    {
       "path": "docs/design-reference/README.md",
       "title": "Approved design references",
       "lines": 7,
       "headings": []
+    },
+    {
+      "path": "docs/font-provenance.md",
+      "title": "Font provenance",
+      "lines": 11,
+      "headings": []
+    },
+    {
+      "path": "docs/github-mirror.md",
+      "title": "GitHub push mirror",
+      "lines": 24,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Initial GitHub content",
+          "anchor": "initial-github-content"
+        },
+        {
+          "level": 2,
+          "text": "Release boundary",
+          "anchor": "release-boundary"
+        }
+      ]
+    },
+    {
+      "path": "docs/release-automation-verification.md",
+      "title": "Release automation verification",
+      "lines": 58,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Executed checks",
+          "anchor": "executed-checks"
+        },
+        {
+          "level": 2,
+          "text": "Independent review",
+          "anchor": "independent-review"
+        },
+        {
+          "level": 2,
+          "text": "Not checked here",
+          "anchor": "not-checked-here"
+        }
+      ]
+    },
+    {
+      "path": "docs/releases.md",
+      "title": "Checking and publishing Retro Space UI",
+      "lines": 84,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Automated checks",
+          "anchor": "automated-checks"
+        },
+        {
+          "level": 2,
+          "text": "Release procedure",
+          "anchor": "release-procedure"
+        },
+        {
+          "level": 2,
+          "text": "Download contract and recovery",
+          "anchor": "download-contract-and-recovery"
+        },
+        {
+          "level": 2,
+          "text": "Upstream references checked",
+          "anchor": "upstream-references-checked"
+        }
+      ]
+    },
+    {
+      "path": "docs/review-checkpoint.md",
+      "title": "Independent implementation review checkpoint",
+      "lines": 21,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Findings and fixes",
+          "anchor": "findings-and-fixes"
+        },
+        {
+          "level": 2,
+          "text": "Retest",
+          "anchor": "retest"
+        }
+      ]
     },
     {
       "path": "docs/specs/retro-space-ui.md",
@@ -198,7 +497,7 @@
     {
       "path": "docs/test-plan.md",
       "title": "Retro Space UI test plan",
-      "lines": 67,
+      "lines": 71,
       "headings": [
         {
           "level": 2,
@@ -234,28 +533,861 @@
           "level": 2,
           "text": "Current evidence",
           "anchor": "current-evidence"
+        },
+        {
+          "level": 2,
+          "text": "Release automation regressions",
+          "anchor": "release-automation-regressions"
+        }
+      ]
+    },
+    {
+      "path": "docs/test1-release-verification.md",
+      "title": "TEST1 private release-install verification",
+      "lines": 29,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Exact artifact and target",
+          "anchor": "exact-artifact-and-target"
+        },
+        {
+          "level": 2,
+          "text": "What actually ran",
+          "anchor": "what-actually-ran"
+        },
+        {
+          "level": 2,
+          "text": "Evidence and limits",
+          "anchor": "evidence-and-limits"
+        }
+      ]
+    },
+    {
+      "path": "docs/theme-gallery.md",
+      "title": "Theme gallery",
+      "lines": 32,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Compare all ten",
+          "anchor": "compare-all-ten"
+        },
+        {
+          "level": 2,
+          "text": "Use these styles",
+          "anchor": "use-these-styles"
+        }
+      ]
+    },
+    {
+      "path": "docs/user/README.md",
+      "title": "Using Retro Space UI",
+      "lines": 48,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Installation",
+          "anchor": "installation"
+        },
+        {
+          "level": 3,
+          "text": "Manual installation",
+          "anchor": "manual-installation"
+        },
+        {
+          "level": 2,
+          "text": "Matching cards",
+          "anchor": "matching-cards"
+        },
+        {
+          "level": 2,
+          "text": "Starter dashboards",
+          "anchor": "starter-dashboards"
+        },
+        {
+          "level": 2,
+          "text": "Updates, disable and removal",
+          "anchor": "updates-disable-and-removal"
+        }
+      ]
+    },
+    {
+      "path": "docs/verification.md",
+      "title": "Verification record",
+      "lines": 95,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Offline and independent checks",
+          "anchor": "offline-and-independent-checks"
+        },
+        {
+          "level": 2,
+          "text": "Installed setup, starter and controls",
+          "anchor": "installed-setup-starter-and-controls"
+        },
+        {
+          "level": 2,
+          "text": "Installed theme matrix",
+          "anchor": "installed-theme-matrix"
+        },
+        {
+          "level": 2,
+          "text": "Actual fonts and served assets",
+          "anchor": "actual-fonts-and-served-assets"
+        },
+        {
+          "level": 2,
+          "text": "History retry, error and empty states",
+          "anchor": "history-retry-error-and-empty-states"
+        },
+        {
+          "level": 2,
+          "text": "Target integration reload and preservation",
+          "anchor": "target-integration-reload-and-preservation"
+        },
+        {
+          "level": 2,
+          "text": "Private release receipt and remaining gaps",
+          "anchor": "private-release-receipt-and-remaining-gaps"
+        },
+        {
+          "level": 2,
+          "text": "Cleanup and live instance state",
+          "anchor": "cleanup-and-live-instance-state"
         }
       ]
     }
   ],
   "code": {
-    "source_roots": [],
-    "symbol_source": "direct source scan (no repomix available)",
+    "source_roots": [
+      "custom_components",
+      "scripts",
+      "frontend"
+    ],
+    "symbol_source": "repomix (tree-sitter signatures)",
     "routes": [],
-    "files": []
+    "files": [
+      {
+        "path": "custom_components/retro_space_ui/__init__.py",
+        "symbols": [
+          {
+            "kind": "const",
+            "name": "CONFIG_SCHEMA",
+            "parent": "",
+            "signature": "CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)"
+          },
+          {
+            "kind": "class",
+            "name": "Runtime",
+            "parent": "",
+            "signature": "class Runtime"
+          },
+          {
+            "kind": "function",
+            "name": "async_save_ledger",
+            "parent": "Runtime",
+            "signature": "async_save_ledger(self) -> None"
+          },
+          {
+            "kind": "function",
+            "name": "insert_themes",
+            "parent": "Runtime",
+            "signature": "insert_themes(self) -> None"
+          },
+          {
+            "kind": "function",
+            "name": "themes_updated",
+            "parent": "Runtime",
+            "signature": "themes_updated(self, event) -> None"
+          },
+          {
+            "kind": "function",
+            "name": "async_register_resources",
+            "parent": "Runtime",
+            "signature": "async_register_resources(self) -> None"
+          },
+          {
+            "kind": "function",
+            "name": "async_cleanup",
+            "parent": "Runtime",
+            "signature": "async_cleanup(self) -> None"
+          },
+          {
+            "kind": "function",
+            "name": "async_setup",
+            "parent": "",
+            "signature": "async_setup(hass: HomeAssistant, config: dict[str, Any]) -> bool"
+          },
+          {
+            "kind": "function",
+            "name": "async_setup_entry",
+            "parent": "",
+            "signature": "async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool"
+          },
+          {
+            "kind": "function",
+            "name": "async_unload_entry",
+            "parent": "",
+            "signature": "async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool"
+          },
+          {
+            "kind": "function",
+            "name": "async_remove_entry",
+            "parent": "",
+            "signature": "async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None"
+          }
+        ]
+      },
+      {
+        "path": "custom_components/retro_space_ui/compat.py",
+        "symbols": [
+          {
+            "kind": "function",
+            "name": "lovelace_value",
+            "parent": "",
+            "signature": "lovelace_value(hass, name)"
+          },
+          {
+            "kind": "function",
+            "name": "dashboard_collection",
+            "parent": "",
+            "signature": "dashboard_collection(hass)"
+          }
+        ]
+      },
+      {
+        "path": "custom_components/retro_space_ui/config_flow.py",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "RetroSpaceConfigFlow",
+            "parent": "",
+            "signature": "class RetroSpaceConfigFlow(config_entries.ConfigFlow, domain=DOMAIN)"
+          },
+          {
+            "kind": "function",
+            "name": "async_step_user",
+            "parent": "RetroSpaceConfigFlow",
+            "signature": "async_step_user(self, user_input=None)"
+          },
+          {
+            "kind": "function",
+            "name": "async_get_options_flow",
+            "parent": "RetroSpaceConfigFlow",
+            "signature": "async_get_options_flow(config_entry)"
+          },
+          {
+            "kind": "class",
+            "name": "RetroSpaceOptionsFlow",
+            "parent": "",
+            "signature": "class RetroSpaceOptionsFlow(config_entries.OptionsFlow)"
+          },
+          {
+            "kind": "function",
+            "name": "async_step_init",
+            "parent": "RetroSpaceOptionsFlow",
+            "signature": "async_step_init(self, user_input=None)"
+          },
+          {
+            "kind": "function",
+            "name": "async_step_starter",
+            "parent": "RetroSpaceOptionsFlow",
+            "signature": "async_step_starter(self, user_input=None)"
+          },
+          {
+            "kind": "function",
+            "name": "async_step_entities",
+            "parent": "RetroSpaceOptionsFlow",
+            "signature": "async_step_entities(self, user_input=None)"
+          },
+          {
+            "kind": "function",
+            "name": "async_step_confirm",
+            "parent": "RetroSpaceOptionsFlow",
+            "signature": "async_step_confirm(self, user_input=None)"
+          },
+          {
+            "kind": "function",
+            "name": "async_step_starter_with_collision",
+            "parent": "RetroSpaceOptionsFlow",
+            "signature": "async_step_starter_with_collision(self)"
+          }
+        ]
+      },
+      {
+        "path": "custom_components/retro_space_ui/const.py",
+        "symbols": [
+          {
+            "kind": "const",
+            "name": "DOMAIN",
+            "parent": "",
+            "signature": "DOMAIN = \"retro_space_ui\""
+          },
+          {
+            "kind": "const",
+            "name": "VERSION",
+            "parent": "",
+            "signature": "VERSION = \"0.1.2\""
+          },
+          {
+            "kind": "const",
+            "name": "STATIC_URL",
+            "parent": "",
+            "signature": "STATIC_URL = \"/retro_space_ui\""
+          },
+          {
+            "kind": "const",
+            "name": "RESOURCE_URL",
+            "parent": "",
+            "signature": "RESOURCE_URL = f\"{STATIC_URL}/retro-space-ui.js?v={VERSION}\""
+          },
+          {
+            "kind": "const",
+            "name": "FONT_URL",
+            "parent": "",
+            "signature": "FONT_URL = f\"{STATIC_URL}/fonts.css?v={VERSION}\""
+          },
+          {
+            "kind": "const",
+            "name": "STYLES",
+            "parent": "",
+            "signature": "STYLES ="
+          }
+        ]
+      },
+      {
+        "path": "custom_components/retro_space_ui/dashboard.py",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "DashboardCollision",
+            "parent": "",
+            "signature": "class DashboardCollision(HomeAssistantError)"
+          },
+          {
+            "kind": "function",
+            "name": "build_dashboard",
+            "parent": "",
+            "signature": "build_dashboard(selection: dict[str, Any], path: str) -> dict[str, Any]"
+          },
+          {
+            "kind": "function",
+            "name": "card",
+            "parent": "",
+            "signature": "card(kind: str, title: str, **config: Any) -> dict[str, Any]"
+          },
+          {
+            "kind": "function",
+            "name": "async_create_dashboard",
+            "parent": "",
+            "signature": "async_create_dashboard(hass, entry, selection: dict[str, Any]) -> str"
+          }
+        ]
+      },
+      {
+        "path": "custom_components/retro_space_ui/frontend/retro-space-ui.js",
+        "symbols": [
+          {
+            "kind": "function",
+            "name": "finite",
+            "parent": "",
+            "signature": "function finite(value)"
+          },
+          {
+            "kind": "function",
+            "name": "entityState",
+            "parent": "",
+            "signature": "function entityState(hass, id)"
+          },
+          {
+            "kind": "function",
+            "name": "displayName",
+            "parent": "",
+            "signature": "function displayName(entity, fallback='Not configured')"
+          },
+          {
+            "kind": "function",
+            "name": "validateConfig",
+            "parent": "",
+            "signature": "function validateConfig(config)"
+          },
+          {
+            "kind": "function",
+            "name": "safePath",
+            "parent": "",
+            "signature": "function safePath(path)"
+          },
+          {
+            "kind": "function",
+            "name": "goalReading",
+            "parent": "",
+            "signature": "function goalReading(entity, goal)"
+          },
+          {
+            "kind": "function",
+            "name": "climateControl",
+            "parent": "",
+            "signature": "function climateControl(hass, id)"
+          },
+          {
+            "kind": "function",
+            "name": "nextTemperature",
+            "parent": "",
+            "signature": "function nextTemperature(control, direction)"
+          },
+          {
+            "kind": "function",
+            "name": "explicitAction",
+            "parent": "",
+            "signature": "function explicitAction(hass, entityId, action)"
+          },
+          {
+            "kind": "function",
+            "name": "historySamples",
+            "parent": "",
+            "signature": "function historySamples(result, id)"
+          },
+          {
+            "kind": "function",
+            "name": "layoutSlotKinds",
+            "parent": "",
+            "signature": "function layoutSlotKinds(cards)"
+          },
+          {
+            "kind": "function",
+            "name": "words",
+            "parent": "",
+            "signature": "function words(state)"
+          },
+          {
+            "kind": "function",
+            "name": "stateText",
+            "parent": "",
+            "signature": "function stateText(hass,id)"
+          },
+          {
+            "kind": "function",
+            "name": "listIds",
+            "parent": "",
+            "signature": "function listIds(config)"
+          },
+          {
+            "kind": "class",
+            "name": "RetroSpaceCard",
+            "parent": "",
+            "signature": "class RetroSpaceCard extends HTMLElement"
+          },
+          {
+            "kind": "class",
+            "name": "RetroSpaceLayout",
+            "parent": "",
+            "signature": "class RetroSpaceLayout extends HTMLElement"
+          },
+          {
+            "kind": "const",
+            "name": "editorStyleField",
+            "parent": "",
+            "signature": "const editorStyleField=(inherit=false)=>("
+          },
+          {
+            "kind": "function",
+            "name": "editorSchema",
+            "parent": "",
+            "signature": "function editorSchema(config="
+          },
+          {
+            "kind": "function",
+            "name": "editorIds",
+            "parent": "",
+            "signature": "function editorIds(config)"
+          },
+          {
+            "kind": "function",
+            "name": "changeEditorKind",
+            "parent": "",
+            "signature": "function changeEditorKind(config,kind)"
+          },
+          {
+            "kind": "function",
+            "name": "applyEditorValues",
+            "parent": "",
+            "signature": "function applyEditorValues(config,values,schema=editorSchema(config))"
+          },
+          {
+            "kind": "function",
+            "name": "editorActionOptions",
+            "parent": "",
+            "signature": "function editorActionOptions(hass,id,configured)"
+          },
+          {
+            "kind": "function",
+            "name": "updateEditorMap",
+            "parent": "",
+            "signature": "function updateEditorMap(config,field,id,value)"
+          },
+          {
+            "kind": "function",
+            "name": "editEditorRows",
+            "parent": "",
+            "signature": "function editEditorRows(rows,operation,index,direction)"
+          },
+          {
+            "kind": "function",
+            "name": "updateLayoutCard",
+            "parent": "",
+            "signature": "function updateLayoutCard(config,index,card)"
+          },
+          {
+            "kind": "function",
+            "name": "editorIssues",
+            "parent": "",
+            "signature": "function editorIssues(config,hass)"
+          },
+          {
+            "kind": "function",
+            "name": "editorConfigEvent",
+            "parent": "",
+            "signature": "function editorConfigEvent(config,EventClass=globalThis.CustomEvent)"
+          },
+          {
+            "kind": "function",
+            "name": "ensureEditorForm",
+            "parent": "",
+            "signature": "function ensureEditorForm()"
+          },
+          {
+            "kind": "const",
+            "name": "load",
+            "parent": "",
+            "signature": "const load=async()=>"
+          },
+          {
+            "kind": "class",
+            "name": "RetroSpaceEditorBase",
+            "parent": "",
+            "signature": "class RetroSpaceEditorBase extends EditorHTMLElement"
+          },
+          {
+            "kind": "class",
+            "name": "RetroSpaceCardEditor",
+            "parent": "",
+            "signature": "class RetroSpaceCardEditor extends RetroSpaceEditorBase"
+          },
+          {
+            "kind": "class",
+            "name": "RetroSpaceLayoutEditor",
+            "parent": "",
+            "signature": "class RetroSpaceLayoutEditor extends RetroSpaceEditorBase"
+          }
+        ]
+      },
+      {
+        "path": "frontend/card.js",
+        "symbols": [
+          {
+            "kind": "function",
+            "name": "words",
+            "parent": "",
+            "signature": "function words(state)"
+          },
+          {
+            "kind": "function",
+            "name": "stateText",
+            "parent": "",
+            "signature": "function stateText(hass,id)"
+          },
+          {
+            "kind": "function",
+            "name": "listIds",
+            "parent": "",
+            "signature": "function listIds(config)"
+          },
+          {
+            "kind": "class",
+            "name": "RetroSpaceCard",
+            "parent": "",
+            "signature": "export class RetroSpaceCard extends HTMLElement"
+          }
+        ]
+      },
+      {
+        "path": "frontend/editor.js",
+        "symbols": [
+          {
+            "kind": "const",
+            "name": "editorStyleField",
+            "parent": "",
+            "signature": "const editorStyleField=(inherit=false)=>("
+          },
+          {
+            "kind": "function",
+            "name": "editorSchema",
+            "parent": "",
+            "signature": "export function editorSchema(config="
+          },
+          {
+            "kind": "function",
+            "name": "editorIds",
+            "parent": "",
+            "signature": "export function editorIds(config)"
+          },
+          {
+            "kind": "function",
+            "name": "changeEditorKind",
+            "parent": "",
+            "signature": "export function changeEditorKind(config,kind)"
+          },
+          {
+            "kind": "function",
+            "name": "applyEditorValues",
+            "parent": "",
+            "signature": "export function applyEditorValues(config,values,schema=editorSchema(config))"
+          },
+          {
+            "kind": "function",
+            "name": "editorActionOptions",
+            "parent": "",
+            "signature": "export function editorActionOptions(hass,id,configured)"
+          },
+          {
+            "kind": "function",
+            "name": "updateEditorMap",
+            "parent": "",
+            "signature": "export function updateEditorMap(config,field,id,value)"
+          },
+          {
+            "kind": "function",
+            "name": "editEditorRows",
+            "parent": "",
+            "signature": "export function editEditorRows(rows,operation,index,direction)"
+          },
+          {
+            "kind": "function",
+            "name": "updateLayoutCard",
+            "parent": "",
+            "signature": "export function updateLayoutCard(config,index,card)"
+          },
+          {
+            "kind": "function",
+            "name": "editorIssues",
+            "parent": "",
+            "signature": "export function editorIssues(config,hass)"
+          },
+          {
+            "kind": "function",
+            "name": "editorConfigEvent",
+            "parent": "",
+            "signature": "export function editorConfigEvent(config,EventClass=globalThis.CustomEvent)"
+          },
+          {
+            "kind": "function",
+            "name": "ensureEditorForm",
+            "parent": "",
+            "signature": "export function ensureEditorForm()"
+          },
+          {
+            "kind": "const",
+            "name": "load",
+            "parent": "",
+            "signature": "const load=async()=>"
+          },
+          {
+            "kind": "class",
+            "name": "RetroSpaceEditorBase",
+            "parent": "",
+            "signature": "class RetroSpaceEditorBase extends EditorHTMLElement"
+          },
+          {
+            "kind": "class",
+            "name": "RetroSpaceCardEditor",
+            "parent": "",
+            "signature": "export class RetroSpaceCardEditor extends RetroSpaceEditorBase"
+          },
+          {
+            "kind": "class",
+            "name": "RetroSpaceLayoutEditor",
+            "parent": "",
+            "signature": "export class RetroSpaceLayoutEditor extends RetroSpaceEditorBase"
+          }
+        ]
+      },
+      {
+        "path": "frontend/layout.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "RetroSpaceLayout",
+            "parent": "",
+            "signature": "export class RetroSpaceLayout extends HTMLElement"
+          }
+        ]
+      },
+      {
+        "path": "frontend/model.js",
+        "symbols": [
+          {
+            "kind": "function",
+            "name": "finite",
+            "parent": "",
+            "signature": "export function finite(value)"
+          },
+          {
+            "kind": "function",
+            "name": "entityState",
+            "parent": "",
+            "signature": "export function entityState(hass, id)"
+          },
+          {
+            "kind": "function",
+            "name": "displayName",
+            "parent": "",
+            "signature": "export function displayName(entity, fallback='Not configured')"
+          },
+          {
+            "kind": "function",
+            "name": "validateConfig",
+            "parent": "",
+            "signature": "export function validateConfig(config)"
+          },
+          {
+            "kind": "function",
+            "name": "safePath",
+            "parent": "",
+            "signature": "export function safePath(path)"
+          },
+          {
+            "kind": "function",
+            "name": "goalReading",
+            "parent": "",
+            "signature": "export function goalReading(entity, goal)"
+          },
+          {
+            "kind": "function",
+            "name": "climateControl",
+            "parent": "",
+            "signature": "export function climateControl(hass, id)"
+          },
+          {
+            "kind": "function",
+            "name": "nextTemperature",
+            "parent": "",
+            "signature": "export function nextTemperature(control, direction)"
+          },
+          {
+            "kind": "function",
+            "name": "explicitAction",
+            "parent": "",
+            "signature": "export function explicitAction(hass, entityId, action)"
+          },
+          {
+            "kind": "function",
+            "name": "historySamples",
+            "parent": "",
+            "signature": "export function historySamples(result, id)"
+          },
+          {
+            "kind": "function",
+            "name": "layoutSlotKinds",
+            "parent": "",
+            "signature": "export function layoutSlotKinds(cards)"
+          }
+        ]
+      },
+      {
+        "path": "scripts/build_brand.py",
+        "symbols": [
+          {
+            "kind": "function",
+            "name": "box",
+            "parent": "",
+            "signature": "box(values)"
+          }
+        ]
+      },
+      {
+        "path": "scripts/check_release.py",
+        "symbols": [
+          {
+            "kind": "const",
+            "name": "ROOT",
+            "parent": "",
+            "signature": "ROOT = Path(__file__).resolve().parents[1]"
+          },
+          {
+            "kind": "const",
+            "name": "COMPONENT",
+            "parent": "",
+            "signature": "COMPONENT = ROOT / \"custom_components/retro_space_ui\""
+          },
+          {
+            "kind": "function",
+            "name": "validate_tag",
+            "parent": "",
+            "signature": "validate_tag(tag: str, version: str) -> None"
+          },
+          {
+            "kind": "function",
+            "name": "validate_archive",
+            "parent": "",
+            "signature": "validate_archive(path: Path, component: Path = COMPONENT) -> None"
+          },
+          {
+            "kind": "function",
+            "name": "main",
+            "parent": "",
+            "signature": "main() -> None"
+          }
+        ]
+      },
+      {
+        "path": "scripts/dev_probe.py",
+        "symbols": [
+          {
+            "kind": "const",
+            "name": "BASE",
+            "parent": "",
+            "signature": "BASE = \"http://blaster.strant.casa:8123\""
+          },
+          {
+            "kind": "function",
+            "name": "main",
+            "parent": "",
+            "signature": "main()"
+          }
+        ]
+      }
+    ]
   },
-  "tests": [],
-  "operations": [],
+  "tests": [
+    "tests/conftest.py",
+    "tests/frontend/editor.test.js",
+    "tests/frontend/lifecycle.test.js",
+    "tests/frontend/model.test.js",
+    "tests/test_compat.py",
+    "tests/test_config_flow.py",
+    "tests/test_dashboard.py",
+    "tests/test_full_lifecycle.py",
+    "tests/test_package.py",
+    "tests/test_runtime.py",
+    "tests/test_workflows.py"
+  ],
+  "operations": [
+    ".gitea/workflows/validate.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/validate.yml"
+  ],
   "limitations": {
     "unparsed_languages": [],
     "excluded_dirs": [],
     "code_map_truncated": false,
-    "code_map_symbols_capped": false,
+    "code_map_symbols_capped": true,
     "tracked_files_only": true
   },
   "generated": {
-    "source_commit": "a82781ab6cbea920a098f9e0815ba85fb5baf48e",
-    "content_hash": "6e8c0feb9447f40a",
+    "source_commit": "9d68fd539135232900d6d6a96749759eacbd3143",
+    "content_hash": "f1a922090b80df8a",
     "generator": "navgen"
   }
 }

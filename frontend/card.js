@@ -116,5 +116,5 @@ export class RetroSpaceCard extends HTMLElement {
 }
 if(!customElements.get('retro-space-card'))customElements.define('retro-space-card',RetroSpaceCard);
 window.customCards=window.customCards || [];
-if(!window.customCards.some(card=>card.type==='retro-space-card'))window.customCards.push({type:'retro-space-card',name:'Retro Space UI',description:'Picture-free retro-space home controls',preview:true});
+if(!window.customCards.some(card=>card.type==='retro-space-card'))window.customCards.push({type:'retro-space-card',name:'Retro Space UI',description:'Retro-space home controls',preview:true});
 console.info(`Retro Space UI ${CARD_VERSION}`);
