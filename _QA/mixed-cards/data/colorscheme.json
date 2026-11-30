@@ -1,0 +1,188 @@
+{
+ "records": [
+  {
+   "scheme": "light",
+   "vw": 1440,
+   "pageBg": "#fafafa",
+   "cardBg": "#f7f0da",
+   "inputFg": "#162f37",
+   "inputOwnBg": "rgba(118, 118, 118, 0)",
+   "fillBg": "rgb(243, 243, 243)",
+   "fillTag": "DIV",
+   "vars": {
+    "--primary-text-color": "#141414",
+    "--secondary-text-color": "#5e5e5e",
+    "--card-background-color": "#fff",
+    "--primary-background-color": "#fafafa",
+    "--accent-color": "#ff9800",
+    "--ha-color-form-background": "#f3f3f3",
+    "--ha-color-neutral-95": "#f3f3f3"
+   },
+   "cards": 33,
+   "errs": 0,
+   "key": "tour",
+   "emulated": "light"
+  },
+  {
+   "scheme": "light",
+   "vw": 1440,
+   "pageBg": "#fafafa",
+   "cardBg": "#2d3c48",
+   "inputFg": "#f5e6c7",
+   "inputOwnBg": "rgba(118, 118, 118, 0)",
+   "fillBg": "rgb(243, 243, 243)",
+   "fillTag": "DIV",
+   "vars": {
+    "--primary-text-color": "#141414",
+    "--secondary-text-color": "#5e5e5e",
+    "--card-background-color": "#fff",
+    "--primary-background-color": "#fafafa",
+    "--accent-color": "#ff9800",
+    "--ha-color-form-background": "#f3f3f3",
+    "--ha-color-neutral-95": "#f3f3f3"
+   },
+   "cards": 33,
+   "errs": 0,
+   "key": "console",
+   "emulated": "light"
+  },
+  {
+   "scheme": "light",
+   "vw": 1440,
+   "pageBg": "#fafafa",
+   "cardBg": "#182d47",
+   "inputFg": "#eee6ce",
+   "inputOwnBg": "rgba(118, 118, 118, 0)",
+   "fillBg": "rgb(243, 243, 243)",
+   "fillTag": "DIV",
+   "vars": {
+    "--primary-text-color": "#141414",
+    "--secondary-text-color": "#5e5e5e",
+    "--card-background-color": "#fff",
+    "--primary-background-color": "#fafafa",
+    "--accent-color": "#ff9800",
+    "--ha-color-form-background": "#f3f3f3",
+    "--ha-color-neutral-95": "#f3f3f3"
+   },
+   "cards": 33,
+   "errs": 0,
+   "key": "deep",
+   "emulated": "light"
+  },
+  {
+   "scheme": "light",
+   "vw": 1440,
+   "pageBg": "#fafafa",
+   "cardBg": "#ffedbd",
+   "inputFg": "#141018",
+   "inputOwnBg": "rgba(118, 118, 118, 0)",
+   "fillBg": "rgb(243, 243, 243)",
+   "fillTag": "DIV",
+   "vars": {
+    "--primary-text-color": "#141414",
+    "--secondary-text-color": "#5e5e5e",
+    "--card-background-color": "#fff",
+    "--primary-background-color": "#fafafa",
+    "--accent-color": "#ff9800",
+    "--ha-color-form-background": "#f3f3f3",
+    "--ha-color-neutral-95": "#f3f3f3"
+   },
+   "cards": 33,
+   "errs": 0,
+   "key": "mars",
+   "emulated": "light"
+  },
+  {
+   "scheme": "dark",
+   "vw": 1440,
+   "pageBg": "#111111",
+   "cardBg": "#f7f0da",
+   "inputFg": "#162f37",
+   "inputOwnBg": "rgba(118, 118, 118, 0)",
+   "fillBg": "rgb(54, 54, 54)",
+   "fillTag": "DIV",
+   "vars": {
+    "--primary-text-color": "#e1e1e1",
+    "--secondary-text-color": "#9b9b9b",
+    "--card-background-color": "#1c1c1c",
+    "--primary-background-color": "#111",
+    "--accent-color": "#ff9800",
+    "--ha-color-form-background": "#363636",
+    "--ha-color-neutral-95": "#f3f3f3"
+   },
+   "cards": 33,
+   "errs": 0,
+   "key": "tour",
+   "emulated": "dark"
+  },
+  {
+   "scheme": "dark",
+   "vw": 1440,
+   "pageBg": "#111111",
+   "cardBg": "#2d3c48",
+   "inputFg": "#f5e6c7",
+   "inputOwnBg": "rgba(118, 118, 118, 0)",
+   "fillBg": "rgb(54, 54, 54)",
+   "fillTag": "DIV",
+   "vars": {
+    "--primary-text-color": "#e1e1e1",
+    "--secondary-text-color": "#9b9b9b",
+    "--card-background-color": "#1c1c1c",
+    "--primary-background-color": "#111",
+    "--accent-color": "#ff9800",
+    "--ha-color-form-background": "#363636",
+    "--ha-color-neutral-95": "#f3f3f3"
+   },
+   "cards": 33,
+   "errs": 0,
+   "key": "console",
+   "emulated": "dark"
+  },
+  {
+   "scheme": "dark",
+   "vw": 1440,
+   "pageBg": "#111111",
+   "cardBg": "#182d47",
+   "inputFg": "#eee6ce",
+   "inputOwnBg": "rgba(118, 118, 118, 0)",
+   "fillBg": "rgb(54, 54, 54)",
+   "fillTag": "DIV",
+   "vars": {
+    "--primary-text-color": "#e1e1e1",
+    "--secondary-text-color": "#9b9b9b",
+    "--card-background-color": "#1c1c1c",
+    "--primary-background-color": "#111",
+    "--accent-color": "#ff9800",
+    "--ha-color-form-background": "#363636",
+    "--ha-color-neutral-95": "#f3f3f3"
+   },
+   "cards": 33,
+   "errs": 0,
+   "key": "deep",
+   "emulated": "dark"
+  },
+  {
+   "scheme": "dark",
+   "vw": 1440,
+   "pageBg": "#111111",
+   "cardBg": "#ffedbd",
+   "inputFg": "#141018",
+   "inputOwnBg": "rgba(118, 118, 118, 0)",
+   "fillBg": "rgb(54, 54, 54)",
+   "fillTag": "DIV",
+   "vars": {
+    "--primary-text-color": "#e1e1e1",
+    "--secondary-text-color": "#9b9b9b",
+    "--card-background-color": "#1c1c1c",
+    "--primary-background-color": "#111",
+    "--accent-color": "#ff9800",
+    "--ha-color-form-background": "#363636",
+    "--ha-color-neutral-95": "#f3f3f3"
+   },
+   "cards": 33,
+   "errs": 0,
+   "key": "mars",
+   "emulated": "dark"
+  }
+ ]
+}

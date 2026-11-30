@@ -1,0 +1,68 @@
+{
+ "completed_local": "2026-11-30 13:58 AEDT (UTC+11:00)",
+ "instance": "HomeAssistant-TEST1 (BLASTER, Dockhand environmentId 3)",
+ "scope": "removes only what this session created; nothing pre-existing was touched",
+
+ "removed": [
+  {
+   "what": "temporary Lovelace dashboard",
+   "id": "retro_space_mixed_qa_ed5a",
+   "url_path": "retro-space-mixed-qa-ed5a",
+   "title": "Retro Space Mixed Card Test",
+   "validated_before_delete": "exact id + url_path + title matched the setup receipt; asserted absent from the pre-existing baseline",
+   "result": "deleted"
+  },
+  {
+   "what": "three Lovelace resources for the third-party test bundles",
+   "ids": [
+    "6795b2aaf393422b8d1f7851ea1bd12a",
+    "42e02cd6c76c4deb8e49ca09e1c8032d",
+    "47d752850f4e42aebf933d87ef23c777"
+   ],
+   "validated_before_delete": "each exact id + url matched the setup receipt, every url under /local/retro-space-mixed-qa-ed5a/, and none present in the pre-existing baseline",
+   "result": "deleted"
+  },
+  {
+   "what": "one isolated template sensor created for the built-in Sensor card test",
+   "config_entry_id": "01M8N36KQZR4JQX2JN5XC127N5",
+   "title": "Retro Space QA Cabin Temperature",
+   "entity_id": "sensor.retro_space_qa_cabin_temperature",
+   "validated_before_delete": "exact entry id + title + domain template",
+   "result": "deleted; HA reported require_restart false; re-read confirmed the entry is gone"
+  },
+  {
+   "what": "temporary served asset directory",
+   "container_path": "/config/www/retro-space-mixed-qa-ed5a",
+   "host_path": "/etc/docker/HomeAssistant-TEST1/www/retro-space-mixed-qa-ed5a",
+   "contents": "6 files only (mushroom.js, button-card.js, mini-graph-card-bundle.js and their .gz), all created by this session",
+   "validated_before_delete": "listed the directory and its parent first",
+   "result": "deleted by exact path; the parent directory's pre-existing community/, custom_component_monitor/ and home-connect-oven-card.js are unchanged"
+  }
+ ],
+
+ "deliberately_left_alone": [
+  "the retained showcase dashboard and its six showcase helper entities (pre-existing, retained at the owner's request)",
+  "all 5 pre-existing dashboards and all 19 pre-existing Lovelace resources",
+  "the pre-existing resource 279a004635174b81b9d8a5ea111c4de0 (update_action_tracker), which is the source of the two unrelated 404 console errors",
+  "HomeAssistant-DEV, which was already running and was not started by this session",
+  "HomeAssistant-TEST2 and HomeAssistant-BETA, already stopped and never used by this session",
+  "production Home Assistant on METROPLEX, never contacted"
+ ],
+
+ "post_cleanup_state": {
+  "dashboards": "the 5 pre-existing dashboards remain; the temporary one is absent",
+  "resources": "the 19 pre-existing resources remain; the 3 temporary ones are absent",
+  "showcase_entities": "all six restored to their recorded baseline values (verified by the owning session using the baseline's own hash algorithm: all five preservation fields true)",
+  "config_hash_caveat": "this session's cleanup.py hashed dashboard configs with compact JSON separators while the baseline used default separators, so its printed config_hashes_before/after differ for formatting reasons alone and are NOT evidence of mutation; the owning session re-ran the comparison with the baseline's own algorithm and all preservation fields came back true"
+ },
+
+ "local_cleanup": {
+  "screenshot_receiver": "stopped - pid 95285 (python3 _QA/mixed-cards/receiver.py), verified via /proc before SIGTERM, port 8714 no longer listening; no name-filter kill was used",
+  "containers_or_volumes_created": "none",
+  "test1_stopped": true,
+  "test1_stop_evidence": "Dockhand list_containers on environmentId 3 now reports HomeAssistant-TEST1 exited (0); HomeAssistant-DEV still running and untouched",
+  "test1_exclusivity_basis": "the owning session (ed5a10bb0f7c) stated its baseline re-check was finished and no further captures were needed, and instructed the stop; no other session's worktree references the tester"
+ },
+
+ "not_published": "the draft docs/card-compatibility.md written by this session FAILED the owning session's QA for overclaims and is not published; the owning session wrote the corrected public documentation on its own branch qa/mixed-card-compatibility and owns that pull request. This session opened no pull request."
+}

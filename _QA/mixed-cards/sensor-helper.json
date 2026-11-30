@@ -1,0 +1,29 @@
+{
+ "entry_id": "01M8N36KQZR4JQX2JN5XC127N5",
+ "title": "Retro Space QA Cabin Temperature",
+ "domain": "template",
+ "new_entries": [
+  {
+   "created_at": 1796004335.359314,
+   "entry_id": "01M8N36KQZR4JQX2JN5XC127N5",
+   "domain": "template",
+   "modified_at": 1796004335.359319,
+   "title": "Retro Space QA Cabin Temperature",
+   "source": "user",
+   "state": "loaded",
+   "supports_options": true,
+   "supports_remove_device": false,
+   "supports_unload": true,
+   "supports_reconfigure": false,
+   "supported_subentry_types": {},
+   "pref_disable_new_entities": false,
+   "pref_disable_polling": false,
+   "disabled_by": null,
+   "reason": null,
+   "error_reason_translation_domain": null,
+   "error_reason_translation_key": null,
+   "error_reason_translation_placeholders": null,
+   "num_subentries": 0
+  }
+ ]
+}

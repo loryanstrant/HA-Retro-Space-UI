@@ -1,0 +1,282 @@
+[
+ {
+  "key": "tour",
+  "inputFg": "#162f37",
+  "fillLight": "#f3f3f3",
+  "fillDark": "#363636",
+  "crLight": 12.65,
+  "crDark": 1.16,
+  "paintedTop": [
+   [
+    "#f3f3f3",
+    3273
+   ],
+   [
+    "#5e5e5e",
+    61
+   ],
+   [
+    "#c2e6f3",
+    11
+   ]
+  ],
+  "titleFg": "#162f37",
+  "titlePaintedBg": "#eee6cf",
+  "titleCr": 11.27,
+  "subFg": "#3f5554",
+  "subPaintedBg": "#eee6cf",
+  "subCr": 6.39
+ },
+ {
+  "key": "mars",
+  "inputFg": "#141018",
+  "fillLight": "#f3f3f3",
+  "fillDark": "#363636",
+  "crLight": 16.94,
+  "crDark": 1.56,
+  "paintedTop": [
+   [
+    "#f3f3f3",
+    3273
+   ],
+   [
+    "#5e5e5e",
+    61
+   ],
+   [
+    "#c2e4f3",
+    11
+   ]
+  ],
+  "titleFg": "#141018",
+  "titlePaintedBg": "#e9402d",
+  "titleCr": 4.69,
+  "subFg": "#4e4142",
+  "subPaintedBg": "#e9402d",
+  "subCr": 2.43
+ },
+ {
+  "key": "console",
+  "inputFg": "#f5e6c7",
+  "fillLight": "#f3f3f3",
+  "fillDark": "#363636",
+  "crLight": 1.11,
+  "crDark": 9.8,
+  "paintedTop": [
+   [
+    "#f3f3f3",
+    3275
+   ],
+   [
+    "#5e5e5e",
+    61
+   ],
+   [
+    "#f3f1f3",
+    11
+   ]
+  ],
+  "titleFg": "#f5e6c7",
+  "titlePaintedBg": "#202d37",
+  "titleCr": 11.41,
+  "subFg": "#d1c6b3",
+  "subPaintedBg": "#202d37",
+  "subCr": 8.34
+ },
+ {
+  "key": "atomic",
+  "inputFg": "#183e43",
+  "fillLight": "#f3f3f3",
+  "fillDark": "#363636",
+  "crLight": 10.46,
+  "crDark": 1.04,
+  "paintedTop": [
+   [
+    "#f3f3f3",
+    3273
+   ],
+   [
+    "#5e5e5e",
+    61
+   ],
+   [
+    "#c3e7f3",
+    11
+   ]
+  ],
+  "titleFg": "#183e43",
+  "titlePaintedBg": "#f0e4cb",
+  "titleCr": 9.21,
+  "subFg": "#3b5c5c",
+  "subPaintedBg": "#f0e4cb",
+  "subCr": 5.8
+ },
+ {
+  "key": "transit",
+  "inputFg": "#153638",
+  "fillLight": "#f3f3f3",
+  "fillDark": "#363636",
+  "crLight": 11.71,
+  "crDark": 1.07,
+  "paintedTop": [
+   [
+    "#f3f3f3",
+    3273
+   ],
+   [
+    "#5e5e5e",
+    61
+   ],
+   [
+    "#c2e7f3",
+    11
+   ]
+  ],
+  "titleFg": "#153638",
+  "titlePaintedBg": "#e9e9df",
+  "titleCr": 10.63,
+  "subFg": "#425857",
+  "subPaintedBg": "#e9e9df",
+  "subCr": 6.22
+ },
+ {
+  "key": "deep",
+  "inputFg": "#eee6ce",
+  "fillLight": "#f3f3f3",
+  "fillDark": "#363636",
+  "crLight": 1.12,
+  "crDark": 9.69,
+  "paintedTop": [
+   [
+    "#f3f3f3",
+    3271
+   ],
+   [
+    "#5e5e5e",
+    61
+   ],
+   [
+    "#f1f1f3",
+    11
+   ]
+  ],
+  "titleFg": "#eee6ce",
+  "titlePaintedBg": "#101f35",
+  "titleCr": 13.27,
+  "subFg": "#c1c7c8",
+  "subPaintedBg": "#101f35",
+  "subCr": 9.67
+ },
+ {
+  "key": "disco",
+  "inputFg": "#492617",
+  "fillLight": "#f3f3f3",
+  "fillDark": "#363636",
+  "crLight": 12.03,
+  "crDark": 1.1,
+  "paintedTop": [
+   [
+    "#f3f3f3",
+    3273
+   ],
+   [
+    "#5e5e5e",
+    61
+   ],
+   [
+    "#cde6f3",
+    11
+   ]
+  ],
+  "titleFg": "#492617",
+  "titlePaintedBg": "#f2dcb6",
+  "titleCr": 9.97,
+  "subFg": "#6c402b",
+  "subPaintedBg": "#f2dcb6",
+  "subCr": 6.52
+ },
+ {
+  "key": "blueprint",
+  "inputFg": "#f0f2df",
+  "fillLight": "#f3f3f3",
+  "fillDark": "#363636",
+  "crLight": 1.02,
+  "crDark": 10.63,
+  "paintedTop": [
+   [
+    "#f3f3f3",
+    3271
+   ],
+   [
+    "#5e5e5e",
+    61
+   ],
+   [
+    "#f2f2f3",
+    15
+   ]
+  ],
+  "titleFg": "#f0f2df",
+  "titlePaintedBg": "#133d68",
+  "titleCr": 9.75,
+  "subFg": "#c6dced",
+  "subPaintedBg": "#133d68",
+  "subCr": 7.84
+ },
+ {
+  "key": "streamline",
+  "inputFg": "#153f43",
+  "fillLight": "#f3f3f3",
+  "fillDark": "#363636",
+  "crLight": 10.38,
+  "crDark": 1.05,
+  "paintedTop": [
+   [
+    "#f3f3f3",
+    3273
+   ],
+   [
+    "#5e5e5e",
+    61
+   ],
+   [
+    "#c2e7f3",
+    11
+   ]
+  ],
+  "titleFg": "#153f43",
+  "titlePaintedBg": "#e9e3d2",
+  "titleCr": 8.98,
+  "subFg": "#3c5a57",
+  "subPaintedBg": "#e9e3d2",
+  "subCr": 5.87
+ },
+ {
+  "key": "terminal",
+  "inputFg": "#c5e8c6",
+  "fillLight": "#f3f3f3",
+  "fillDark": "#363636",
+  "crLight": 1.2,
+  "crDark": 9.05,
+  "paintedTop": [
+   [
+    "#f3f3f3",
+    3094
+   ],
+   [
+    "#5e5e5e",
+    58
+   ],
+   [
+    "#c5e8c6",
+    10
+   ]
+  ],
+  "titleFg": "#c5e8c6",
+  "titlePaintedBg": "#171c19",
+  "titleCr": 12.93,
+  "subFg": "#a0c4a5",
+  "subPaintedBg": "#171c19",
+  "subCr": 8.99
+ }
+]

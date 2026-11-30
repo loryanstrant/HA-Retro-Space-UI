@@ -1,0 +1,70 @@
+{
+ "window_start_utc": "2026-11-29T20:50:40.687372+00:00",
+ "read_at_utc": "2026-11-30T02:50:40.687372+00:00",
+ "baseline_states": {
+  "input_number.retro_space_showcase_temperature": "21.0",
+  "input_number.retro_space_showcase_energy": "12.4",
+  "input_number.retro_space_showcase_progress": "65.0",
+  "input_boolean.retro_space_showcase_relay": "off",
+  "input_boolean.retro_space_showcase_checklist": "on",
+  "climate.retro_space_showcase_climate": "off"
+ },
+ "current_states": {
+  "climate.retro_space_showcase_climate": "off",
+  "input_boolean.retro_space_showcase_checklist": "on",
+  "input_boolean.retro_space_showcase_relay": "off",
+  "input_number.retro_space_showcase_energy": "12.4",
+  "input_number.retro_space_showcase_progress": "65.0",
+  "input_number.retro_space_showcase_temperature": "21.0",
+  "sensor.retro_space_qa_cabin_temperature": "21.0"
+ },
+ "restored_to_baseline": {
+  "input_number.retro_space_showcase_temperature": true,
+  "input_number.retro_space_showcase_energy": true,
+  "input_number.retro_space_showcase_progress": true,
+  "input_boolean.retro_space_showcase_relay": true,
+  "input_boolean.retro_space_showcase_checklist": true,
+  "climate.retro_space_showcase_climate": true
+ },
+ "all_restored": true,
+ "recorded_history": {
+  "input_boolean.retro_space_showcase_checklist": {
+   "points": 3,
+   "state_sequence": [
+    "on",
+    "off",
+    "on"
+   ]
+  },
+  "input_number.retro_space_showcase_temperature": {
+   "points": 7,
+   "state_sequence": [
+    "21.0",
+    "21.5",
+    "21.0",
+    "21.5",
+    "21.0",
+    "22.0",
+    "21.0"
+   ]
+  },
+  "sensor.retro_space_qa_cabin_temperature": {
+   "points": 3,
+   "state_sequence": [
+    "21.0",
+    "22.0",
+    "21.0"
+   ]
+  }
+ },
+ "controls_operated": [
+  "Entities card switch row (input_boolean, on -> off)",
+  "Entities card number row (input_number, 21.0 -> 22.0 -> 21.0)"
+ ],
+ "controls_not_operated": [
+  "Thermostat card buttons",
+  "Mushroom Climate buttons",
+  "Mushroom Number buttons",
+  "Button Card tap action"
+ ]
+}

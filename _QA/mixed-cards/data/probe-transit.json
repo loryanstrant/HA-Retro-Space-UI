@@ -1,0 +1,191 @@
+{
+ "scrolled": [],
+ "probes": [
+  {
+   "name": "entities-input0",
+   "tag": "INPUT",
+   "txt": "on",
+   "x": 303,
+   "y": 335,
+   "w": 13,
+   "h": 13,
+   "fg": "#000000",
+   "fgA": 1,
+   "ownBg": "#000000@0",
+   "ff": "Arial",
+   "fs": "13.3333px",
+   "chain": [
+    "INPUT:#000000@0",
+    "LABEL:#000000@0",
+    "HA-SWITCH:#000000@0",
+    "HA-ENTITY-TOGGLE:#000000@0",
+    "HUI-GENERIC-ENTITY-ROW:#000000@0",
+    "HUI-TOGGLE-ENTITY-ROW:#000000@0",
+    "DIV:#000000@0"
+   ]
+  },
+  {
+   "name": "entities-input1",
+   "tag": "INPUT",
+   "txt": "21",
+   "x": 250,
+   "y": 369,
+   "w": 61,
+   "h": 56,
+   "fg": "#153638",
+   "fgA": 1,
+   "ownBg": "#767676@0",
+   "ff": "Retro Space Barlow",
+   "fs": "14px",
+   "chain": [
+    "INPUT:#767676@0",
+    "DIV:#f3f3f3@1",
+    "WA-INPUT:#000000@0",
+    "HA-INPUT:#000000@0",
+    "DIV:#000000@0",
+    "HUI-GENERIC-ENTITY-ROW:#000000@0",
+    "HUI-INPUT-NUMBER-ENTITY-ROW:#000000@0"
+   ]
+  },
+  {
+   "name": "mushroom-title0",
+   "tag": "H1",
+   "txt": "Mushroom cards",
+   "x": 20,
+   "y": 482,
+   "w": 326,
+   "h": 32,
+   "fg": "#153638",
+   "fgA": 1,
+   "ownBg": "#000000@0",
+   "ff": "Retro Space Barlow",
+   "fs": "24px",
+   "chain": [
+    "H1:#000000@0",
+    "DIV:#000000@0",
+    "HA-CARD:#000000@0",
+    "MUSHROOM-TITLE-CARD:#000000@0",
+    "HUI-CARD:#000000@0",
+    "DIV:#000000@0",
+    "DIV:#000000@0"
+   ]
+  },
+  {
+   "name": "mushroom-title1",
+   "tag": "H2",
+   "txt": "Default configuration, no extr",
+   "x": 20,
+   "y": 522,
+   "w": 326,
+   "h": 24,
+   "fg": "#425857",
+   "fgA": 1,
+   "ownBg": "#000000@0",
+   "ff": "Retro Space Barlow",
+   "fs": "16px",
+   "chain": [
+    "H2:#000000@0",
+    "DIV:#000000@0",
+    "HA-CARD:#000000@0",
+    "MUSHROOM-TITLE-CARD:#000000@0",
+    "HUI-CARD:#000000@0",
+    "DIV:#000000@0",
+    "DIV:#000000@0"
+   ]
+  },
+  {
+   "name": "retro1",
+   "tag": "H2",
+   "txt": "Matching Retro Space card",
+   "x": 28,
+   "y": 703,
+   "w": 219,
+   "h": 23,
+   "fg": "#153638",
+   "fgA": 1,
+   "ownBg": "#000000@0",
+   "ff": "Retro Space Barlow",
+   "fs": "19px",
+   "chain": [
+    "H2:#000000@0",
+    "DIV:#000000@0",
+    "SECTION:#f9f9ef@1",
+    "DIV:#e9e9df@1",
+    "DIV:#000000@0",
+    "RETRO-SPACE-CARD:#000000@0",
+    "HUI-CARD:#000000@0"
+   ]
+  },
+  {
+   "name": "retro2",
+   "tag": "SPAN",
+   "txt": "Showcase ready",
+   "x": 62,
+   "y": 755,
+   "w": 242,
+   "h": 20,
+   "fg": "#153638",
+   "fgA": 1,
+   "ownBg": "#000000@0",
+   "ff": "Retro Space Barlow",
+   "fs": "14px",
+   "chain": [
+    "SPAN:#000000@0",
+    "DIV:#000000@0",
+    "SECTION:#f9f9ef@1",
+    "DIV:#e9e9df@1",
+    "DIV:#000000@0",
+    "RETRO-SPACE-CARD:#000000@0",
+    "HUI-CARD:#000000@0"
+   ]
+  },
+  {
+   "name": "tile0",
+   "tag": "SPAN",
+   "txt": "Tile \u00b7 readiness switch",
+   "x": 64,
+   "y": 201,
+   "w": 284,
+   "h": 22,
+   "fg": "#153638",
+   "fgA": 1,
+   "ownBg": "#000000@0",
+   "ff": "Retro Space Barlow",
+   "fs": "14px",
+   "chain": [
+    "SPAN:#000000@0",
+    "HA-TILE-INFO:#000000@0",
+    "HA-TILE-CONTAINER:#000000@0",
+    "HA-CARD:#f9f9ef@1",
+    "HUI-TILE-CARD:#000000@0",
+    "HUI-CARD:#000000@0",
+    "DIV:#000000@0"
+   ]
+  },
+  {
+   "name": "tile1",
+   "tag": "STATE-DISPLAY",
+   "txt": "On",
+   "x": 64,
+   "y": 223,
+   "w": 15,
+   "h": 14,
+   "fg": "#153638",
+   "fgA": 1,
+   "ownBg": "#000000@0",
+   "ff": "Retro Space Barlow",
+   "fs": "12px",
+   "chain": [
+    "STATE-DISPLAY:#000000@0",
+    "SPAN:#000000@0",
+    "HA-TILE-INFO:#000000@0",
+    "HA-TILE-CONTAINER:#000000@0",
+    "HA-CARD:#f9f9ef@1",
+    "HUI-TILE-CARD:#000000@0",
+    "HUI-CARD:#000000@0"
+   ]
+  }
+ ],
+ "key": "transit",
+ "vw": 1440
+}

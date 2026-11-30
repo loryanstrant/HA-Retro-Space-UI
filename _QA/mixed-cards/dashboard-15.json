@@ -1,0 +1,1175 @@
+{
+  "title": "Mixed Card Test",
+  "views": [
+    {
+      "title": "Grand Tour",
+      "path": "tour",
+      "theme": "Retro Space - Grand Tour",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Grand Tour\nStandard Home Assistant and third-party cards. Isolated test controls."
+        },
+        {
+          "type": "tile",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Tile \u00b7 readiness switch"
+        },
+        {
+          "type": "entities",
+          "title": "Entities \u00b7 test controls",
+          "entities": [
+            {
+              "entity": "input_boolean.retro_space_showcase_checklist",
+              "name": "Ready for the next space mission"
+            },
+            {
+              "entity": "input_number.retro_space_showcase_temperature",
+              "name": "Cabin temperature control"
+            }
+          ],
+          "show_header_toggle": false
+        },
+        {
+          "type": "button",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "thermostat",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Thermostat \u00b7 cabin"
+        },
+        {
+          "type": "gauge",
+          "entity": "input_number.retro_space_showcase_progress",
+          "name": "Gauge \u00b7 mission progress",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "history-graph",
+          "title": "History \u00b7 cabin temperature",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "hours_to_show": 2
+        },
+        {
+          "type": "sensor",
+          "entity": "sensor.retro_space_qa_cabin_temperature",
+          "name": "Sensor \u00b7 cabin temperature"
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Mushroom cards",
+          "subtitle": "Default configuration, no extra styling"
+        },
+        {
+          "type": "custom:mushroom-entity-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Mushroom \u00b7 readiness",
+          "tap_action": {
+            "action": "toggle"
+          }
+        },
+        {
+          "type": "custom:mushroom-climate-card",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Mushroom \u00b7 cabin",
+          "show_temperature_control": true,
+          "hvac_modes": [
+            "off",
+            "heat"
+          ]
+        },
+        {
+          "type": "custom:mushroom-number-card",
+          "entity": "input_number.retro_space_showcase_temperature",
+          "name": "Mushroom \u00b7 temperature",
+          "display_mode": "buttons"
+        },
+        {
+          "type": "custom:button-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button Card \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "custom:mini-graph-card",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "name": "Mini Graph \u00b7 temperature",
+          "hours_to_show": 2
+        },
+        {
+          "type": "custom:retro-space-card",
+          "kind": "status",
+          "style": "auto",
+          "title": "Matching Retro Space card",
+          "entities": [
+            "input_boolean.retro_space_showcase_checklist"
+          ],
+          "labels": {
+            "input_boolean.retro_space_showcase_checklist": "Showcase ready"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Mars Modern",
+      "path": "mars",
+      "theme": "Retro Space - Mars Modern",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Mars Modern\nStandard Home Assistant and third-party cards. Isolated test controls."
+        },
+        {
+          "type": "tile",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Tile \u00b7 readiness switch"
+        },
+        {
+          "type": "entities",
+          "title": "Entities \u00b7 test controls",
+          "entities": [
+            {
+              "entity": "input_boolean.retro_space_showcase_checklist",
+              "name": "Ready for the next space mission"
+            },
+            {
+              "entity": "input_number.retro_space_showcase_temperature",
+              "name": "Cabin temperature control"
+            }
+          ],
+          "show_header_toggle": false
+        },
+        {
+          "type": "button",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "thermostat",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Thermostat \u00b7 cabin"
+        },
+        {
+          "type": "gauge",
+          "entity": "input_number.retro_space_showcase_progress",
+          "name": "Gauge \u00b7 mission progress",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "history-graph",
+          "title": "History \u00b7 cabin temperature",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "hours_to_show": 2
+        },
+        {
+          "type": "sensor",
+          "entity": "sensor.retro_space_qa_cabin_temperature",
+          "name": "Sensor \u00b7 cabin temperature"
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Mushroom cards",
+          "subtitle": "Default configuration, no extra styling"
+        },
+        {
+          "type": "custom:mushroom-entity-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Mushroom \u00b7 readiness",
+          "tap_action": {
+            "action": "toggle"
+          }
+        },
+        {
+          "type": "custom:mushroom-climate-card",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Mushroom \u00b7 cabin",
+          "show_temperature_control": true,
+          "hvac_modes": [
+            "off",
+            "heat"
+          ]
+        },
+        {
+          "type": "custom:mushroom-number-card",
+          "entity": "input_number.retro_space_showcase_temperature",
+          "name": "Mushroom \u00b7 temperature",
+          "display_mode": "buttons"
+        },
+        {
+          "type": "custom:button-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button Card \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "custom:mini-graph-card",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "name": "Mini Graph \u00b7 temperature",
+          "hours_to_show": 2
+        },
+        {
+          "type": "custom:retro-space-card",
+          "kind": "status",
+          "style": "auto",
+          "title": "Matching Retro Space card",
+          "entities": [
+            "input_boolean.retro_space_showcase_checklist"
+          ],
+          "labels": {
+            "input_boolean.retro_space_showcase_checklist": "Showcase ready"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Mission Control",
+      "path": "console",
+      "theme": "Retro Space - Mission Control",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Mission Control\nStandard Home Assistant and third-party cards. Isolated test controls."
+        },
+        {
+          "type": "tile",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Tile \u00b7 readiness switch"
+        },
+        {
+          "type": "entities",
+          "title": "Entities \u00b7 test controls",
+          "entities": [
+            {
+              "entity": "input_boolean.retro_space_showcase_checklist",
+              "name": "Ready for the next space mission"
+            },
+            {
+              "entity": "input_number.retro_space_showcase_temperature",
+              "name": "Cabin temperature control"
+            }
+          ],
+          "show_header_toggle": false
+        },
+        {
+          "type": "button",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "thermostat",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Thermostat \u00b7 cabin"
+        },
+        {
+          "type": "gauge",
+          "entity": "input_number.retro_space_showcase_progress",
+          "name": "Gauge \u00b7 mission progress",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "history-graph",
+          "title": "History \u00b7 cabin temperature",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "hours_to_show": 2
+        },
+        {
+          "type": "sensor",
+          "entity": "sensor.retro_space_qa_cabin_temperature",
+          "name": "Sensor \u00b7 cabin temperature"
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Mushroom cards",
+          "subtitle": "Default configuration, no extra styling"
+        },
+        {
+          "type": "custom:mushroom-entity-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Mushroom \u00b7 readiness",
+          "tap_action": {
+            "action": "toggle"
+          }
+        },
+        {
+          "type": "custom:mushroom-climate-card",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Mushroom \u00b7 cabin",
+          "show_temperature_control": true,
+          "hvac_modes": [
+            "off",
+            "heat"
+          ]
+        },
+        {
+          "type": "custom:mushroom-number-card",
+          "entity": "input_number.retro_space_showcase_temperature",
+          "name": "Mushroom \u00b7 temperature",
+          "display_mode": "buttons"
+        },
+        {
+          "type": "custom:button-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button Card \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "custom:mini-graph-card",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "name": "Mini Graph \u00b7 temperature",
+          "hours_to_show": 2
+        },
+        {
+          "type": "custom:retro-space-card",
+          "kind": "status",
+          "style": "auto",
+          "title": "Matching Retro Space card",
+          "entities": [
+            "input_boolean.retro_space_showcase_checklist"
+          ],
+          "labels": {
+            "input_boolean.retro_space_showcase_checklist": "Showcase ready"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Atomic Home",
+      "path": "atomic",
+      "theme": "Retro Space - Atomic Home",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Atomic Home\nStandard Home Assistant and third-party cards. Isolated test controls."
+        },
+        {
+          "type": "tile",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Tile \u00b7 readiness switch"
+        },
+        {
+          "type": "entities",
+          "title": "Entities \u00b7 test controls",
+          "entities": [
+            {
+              "entity": "input_boolean.retro_space_showcase_checklist",
+              "name": "Ready for the next space mission"
+            },
+            {
+              "entity": "input_number.retro_space_showcase_temperature",
+              "name": "Cabin temperature control"
+            }
+          ],
+          "show_header_toggle": false
+        },
+        {
+          "type": "button",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "thermostat",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Thermostat \u00b7 cabin"
+        },
+        {
+          "type": "gauge",
+          "entity": "input_number.retro_space_showcase_progress",
+          "name": "Gauge \u00b7 mission progress",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "history-graph",
+          "title": "History \u00b7 cabin temperature",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "hours_to_show": 2
+        },
+        {
+          "type": "sensor",
+          "entity": "sensor.retro_space_qa_cabin_temperature",
+          "name": "Sensor \u00b7 cabin temperature"
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Mushroom cards",
+          "subtitle": "Default configuration, no extra styling"
+        },
+        {
+          "type": "custom:mushroom-entity-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Mushroom \u00b7 readiness",
+          "tap_action": {
+            "action": "toggle"
+          }
+        },
+        {
+          "type": "custom:mushroom-climate-card",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Mushroom \u00b7 cabin",
+          "show_temperature_control": true,
+          "hvac_modes": [
+            "off",
+            "heat"
+          ]
+        },
+        {
+          "type": "custom:mushroom-number-card",
+          "entity": "input_number.retro_space_showcase_temperature",
+          "name": "Mushroom \u00b7 temperature",
+          "display_mode": "buttons"
+        },
+        {
+          "type": "custom:button-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button Card \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "custom:mini-graph-card",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "name": "Mini Graph \u00b7 temperature",
+          "hours_to_show": 2
+        },
+        {
+          "type": "custom:retro-space-card",
+          "kind": "status",
+          "style": "auto",
+          "title": "Matching Retro Space card",
+          "entities": [
+            "input_boolean.retro_space_showcase_checklist"
+          ],
+          "labels": {
+            "input_boolean.retro_space_showcase_checklist": "Showcase ready"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lunar Transit",
+      "path": "transit",
+      "theme": "Retro Space - Lunar Transit",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Lunar Transit\nStandard Home Assistant and third-party cards. Isolated test controls."
+        },
+        {
+          "type": "tile",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Tile \u00b7 readiness switch"
+        },
+        {
+          "type": "entities",
+          "title": "Entities \u00b7 test controls",
+          "entities": [
+            {
+              "entity": "input_boolean.retro_space_showcase_checklist",
+              "name": "Ready for the next space mission"
+            },
+            {
+              "entity": "input_number.retro_space_showcase_temperature",
+              "name": "Cabin temperature control"
+            }
+          ],
+          "show_header_toggle": false
+        },
+        {
+          "type": "button",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "thermostat",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Thermostat \u00b7 cabin"
+        },
+        {
+          "type": "gauge",
+          "entity": "input_number.retro_space_showcase_progress",
+          "name": "Gauge \u00b7 mission progress",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "history-graph",
+          "title": "History \u00b7 cabin temperature",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "hours_to_show": 2
+        },
+        {
+          "type": "sensor",
+          "entity": "sensor.retro_space_qa_cabin_temperature",
+          "name": "Sensor \u00b7 cabin temperature"
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Mushroom cards",
+          "subtitle": "Default configuration, no extra styling"
+        },
+        {
+          "type": "custom:mushroom-entity-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Mushroom \u00b7 readiness",
+          "tap_action": {
+            "action": "toggle"
+          }
+        },
+        {
+          "type": "custom:mushroom-climate-card",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Mushroom \u00b7 cabin",
+          "show_temperature_control": true,
+          "hvac_modes": [
+            "off",
+            "heat"
+          ]
+        },
+        {
+          "type": "custom:mushroom-number-card",
+          "entity": "input_number.retro_space_showcase_temperature",
+          "name": "Mushroom \u00b7 temperature",
+          "display_mode": "buttons"
+        },
+        {
+          "type": "custom:button-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button Card \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "custom:mini-graph-card",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "name": "Mini Graph \u00b7 temperature",
+          "hours_to_show": 2
+        },
+        {
+          "type": "custom:retro-space-card",
+          "kind": "status",
+          "style": "auto",
+          "title": "Matching Retro Space card",
+          "entities": [
+            "input_boolean.retro_space_showcase_checklist"
+          ],
+          "labels": {
+            "input_boolean.retro_space_showcase_checklist": "Showcase ready"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Deep Space",
+      "path": "deep",
+      "theme": "Retro Space - Deep Space",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Deep Space\nStandard Home Assistant and third-party cards. Isolated test controls."
+        },
+        {
+          "type": "tile",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Tile \u00b7 readiness switch"
+        },
+        {
+          "type": "entities",
+          "title": "Entities \u00b7 test controls",
+          "entities": [
+            {
+              "entity": "input_boolean.retro_space_showcase_checklist",
+              "name": "Ready for the next space mission"
+            },
+            {
+              "entity": "input_number.retro_space_showcase_temperature",
+              "name": "Cabin temperature control"
+            }
+          ],
+          "show_header_toggle": false
+        },
+        {
+          "type": "button",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "thermostat",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Thermostat \u00b7 cabin"
+        },
+        {
+          "type": "gauge",
+          "entity": "input_number.retro_space_showcase_progress",
+          "name": "Gauge \u00b7 mission progress",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "history-graph",
+          "title": "History \u00b7 cabin temperature",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "hours_to_show": 2
+        },
+        {
+          "type": "sensor",
+          "entity": "sensor.retro_space_qa_cabin_temperature",
+          "name": "Sensor \u00b7 cabin temperature"
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Mushroom cards",
+          "subtitle": "Default configuration, no extra styling"
+        },
+        {
+          "type": "custom:mushroom-entity-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Mushroom \u00b7 readiness",
+          "tap_action": {
+            "action": "toggle"
+          }
+        },
+        {
+          "type": "custom:mushroom-climate-card",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Mushroom \u00b7 cabin",
+          "show_temperature_control": true,
+          "hvac_modes": [
+            "off",
+            "heat"
+          ]
+        },
+        {
+          "type": "custom:mushroom-number-card",
+          "entity": "input_number.retro_space_showcase_temperature",
+          "name": "Mushroom \u00b7 temperature",
+          "display_mode": "buttons"
+        },
+        {
+          "type": "custom:button-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button Card \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "custom:mini-graph-card",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "name": "Mini Graph \u00b7 temperature",
+          "hours_to_show": 2
+        },
+        {
+          "type": "custom:retro-space-card",
+          "kind": "status",
+          "style": "auto",
+          "title": "Matching Retro Space card",
+          "entities": [
+            "input_boolean.retro_space_showcase_checklist"
+          ],
+          "labels": {
+            "input_boolean.retro_space_showcase_checklist": "Showcase ready"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Solar Disco",
+      "path": "disco",
+      "theme": "Retro Space - Solar Disco",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Solar Disco\nStandard Home Assistant and third-party cards. Isolated test controls."
+        },
+        {
+          "type": "tile",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Tile \u00b7 readiness switch"
+        },
+        {
+          "type": "entities",
+          "title": "Entities \u00b7 test controls",
+          "entities": [
+            {
+              "entity": "input_boolean.retro_space_showcase_checklist",
+              "name": "Ready for the next space mission"
+            },
+            {
+              "entity": "input_number.retro_space_showcase_temperature",
+              "name": "Cabin temperature control"
+            }
+          ],
+          "show_header_toggle": false
+        },
+        {
+          "type": "button",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "thermostat",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Thermostat \u00b7 cabin"
+        },
+        {
+          "type": "gauge",
+          "entity": "input_number.retro_space_showcase_progress",
+          "name": "Gauge \u00b7 mission progress",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "history-graph",
+          "title": "History \u00b7 cabin temperature",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "hours_to_show": 2
+        },
+        {
+          "type": "sensor",
+          "entity": "sensor.retro_space_qa_cabin_temperature",
+          "name": "Sensor \u00b7 cabin temperature"
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Mushroom cards",
+          "subtitle": "Default configuration, no extra styling"
+        },
+        {
+          "type": "custom:mushroom-entity-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Mushroom \u00b7 readiness",
+          "tap_action": {
+            "action": "toggle"
+          }
+        },
+        {
+          "type": "custom:mushroom-climate-card",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Mushroom \u00b7 cabin",
+          "show_temperature_control": true,
+          "hvac_modes": [
+            "off",
+            "heat"
+          ]
+        },
+        {
+          "type": "custom:mushroom-number-card",
+          "entity": "input_number.retro_space_showcase_temperature",
+          "name": "Mushroom \u00b7 temperature",
+          "display_mode": "buttons"
+        },
+        {
+          "type": "custom:button-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button Card \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "custom:mini-graph-card",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "name": "Mini Graph \u00b7 temperature",
+          "hours_to_show": 2
+        },
+        {
+          "type": "custom:retro-space-card",
+          "kind": "status",
+          "style": "auto",
+          "title": "Matching Retro Space card",
+          "entities": [
+            "input_boolean.retro_space_showcase_checklist"
+          ],
+          "labels": {
+            "input_boolean.retro_space_showcase_checklist": "Showcase ready"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Orbital Blueprint",
+      "path": "blueprint",
+      "theme": "Retro Space - Orbital Blueprint",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Orbital Blueprint\nStandard Home Assistant and third-party cards. Isolated test controls."
+        },
+        {
+          "type": "tile",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Tile \u00b7 readiness switch"
+        },
+        {
+          "type": "entities",
+          "title": "Entities \u00b7 test controls",
+          "entities": [
+            {
+              "entity": "input_boolean.retro_space_showcase_checklist",
+              "name": "Ready for the next space mission"
+            },
+            {
+              "entity": "input_number.retro_space_showcase_temperature",
+              "name": "Cabin temperature control"
+            }
+          ],
+          "show_header_toggle": false
+        },
+        {
+          "type": "button",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "thermostat",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Thermostat \u00b7 cabin"
+        },
+        {
+          "type": "gauge",
+          "entity": "input_number.retro_space_showcase_progress",
+          "name": "Gauge \u00b7 mission progress",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "history-graph",
+          "title": "History \u00b7 cabin temperature",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "hours_to_show": 2
+        },
+        {
+          "type": "sensor",
+          "entity": "sensor.retro_space_qa_cabin_temperature",
+          "name": "Sensor \u00b7 cabin temperature"
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Mushroom cards",
+          "subtitle": "Default configuration, no extra styling"
+        },
+        {
+          "type": "custom:mushroom-entity-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Mushroom \u00b7 readiness",
+          "tap_action": {
+            "action": "toggle"
+          }
+        },
+        {
+          "type": "custom:mushroom-climate-card",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Mushroom \u00b7 cabin",
+          "show_temperature_control": true,
+          "hvac_modes": [
+            "off",
+            "heat"
+          ]
+        },
+        {
+          "type": "custom:mushroom-number-card",
+          "entity": "input_number.retro_space_showcase_temperature",
+          "name": "Mushroom \u00b7 temperature",
+          "display_mode": "buttons"
+        },
+        {
+          "type": "custom:button-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button Card \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "custom:mini-graph-card",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "name": "Mini Graph \u00b7 temperature",
+          "hours_to_show": 2
+        },
+        {
+          "type": "custom:retro-space-card",
+          "kind": "status",
+          "style": "auto",
+          "title": "Matching Retro Space card",
+          "entities": [
+            "input_boolean.retro_space_showcase_checklist"
+          ],
+          "labels": {
+            "input_boolean.retro_space_showcase_checklist": "Showcase ready"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Cosmic Streamline",
+      "path": "streamline",
+      "theme": "Retro Space - Cosmic Streamline",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Cosmic Streamline\nStandard Home Assistant and third-party cards. Isolated test controls."
+        },
+        {
+          "type": "tile",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Tile \u00b7 readiness switch"
+        },
+        {
+          "type": "entities",
+          "title": "Entities \u00b7 test controls",
+          "entities": [
+            {
+              "entity": "input_boolean.retro_space_showcase_checklist",
+              "name": "Ready for the next space mission"
+            },
+            {
+              "entity": "input_number.retro_space_showcase_temperature",
+              "name": "Cabin temperature control"
+            }
+          ],
+          "show_header_toggle": false
+        },
+        {
+          "type": "button",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "thermostat",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Thermostat \u00b7 cabin"
+        },
+        {
+          "type": "gauge",
+          "entity": "input_number.retro_space_showcase_progress",
+          "name": "Gauge \u00b7 mission progress",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "history-graph",
+          "title": "History \u00b7 cabin temperature",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "hours_to_show": 2
+        },
+        {
+          "type": "sensor",
+          "entity": "sensor.retro_space_qa_cabin_temperature",
+          "name": "Sensor \u00b7 cabin temperature"
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Mushroom cards",
+          "subtitle": "Default configuration, no extra styling"
+        },
+        {
+          "type": "custom:mushroom-entity-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Mushroom \u00b7 readiness",
+          "tap_action": {
+            "action": "toggle"
+          }
+        },
+        {
+          "type": "custom:mushroom-climate-card",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Mushroom \u00b7 cabin",
+          "show_temperature_control": true,
+          "hvac_modes": [
+            "off",
+            "heat"
+          ]
+        },
+        {
+          "type": "custom:mushroom-number-card",
+          "entity": "input_number.retro_space_showcase_temperature",
+          "name": "Mushroom \u00b7 temperature",
+          "display_mode": "buttons"
+        },
+        {
+          "type": "custom:button-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button Card \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "custom:mini-graph-card",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "name": "Mini Graph \u00b7 temperature",
+          "hours_to_show": 2
+        },
+        {
+          "type": "custom:retro-space-card",
+          "kind": "status",
+          "style": "auto",
+          "title": "Matching Retro Space card",
+          "entities": [
+            "input_boolean.retro_space_showcase_checklist"
+          ],
+          "labels": {
+            "input_boolean.retro_space_showcase_checklist": "Showcase ready"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Space Terminal",
+      "path": "terminal",
+      "theme": "Retro Space - Space Terminal",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Space Terminal\nStandard Home Assistant and third-party cards. Isolated test controls."
+        },
+        {
+          "type": "tile",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Tile \u00b7 readiness switch"
+        },
+        {
+          "type": "entities",
+          "title": "Entities \u00b7 test controls",
+          "entities": [
+            {
+              "entity": "input_boolean.retro_space_showcase_checklist",
+              "name": "Ready for the next space mission"
+            },
+            {
+              "entity": "input_number.retro_space_showcase_temperature",
+              "name": "Cabin temperature control"
+            }
+          ],
+          "show_header_toggle": false
+        },
+        {
+          "type": "button",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "thermostat",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Thermostat \u00b7 cabin"
+        },
+        {
+          "type": "gauge",
+          "entity": "input_number.retro_space_showcase_progress",
+          "name": "Gauge \u00b7 mission progress",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "history-graph",
+          "title": "History \u00b7 cabin temperature",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "hours_to_show": 2
+        },
+        {
+          "type": "sensor",
+          "entity": "sensor.retro_space_qa_cabin_temperature",
+          "name": "Sensor \u00b7 cabin temperature"
+        },
+        {
+          "type": "custom:mushroom-title-card",
+          "title": "Mushroom cards",
+          "subtitle": "Default configuration, no extra styling"
+        },
+        {
+          "type": "custom:mushroom-entity-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Mushroom \u00b7 readiness",
+          "tap_action": {
+            "action": "toggle"
+          }
+        },
+        {
+          "type": "custom:mushroom-climate-card",
+          "entity": "climate.retro_space_showcase_climate",
+          "name": "Mushroom \u00b7 cabin",
+          "show_temperature_control": true,
+          "hvac_modes": [
+            "off",
+            "heat"
+          ]
+        },
+        {
+          "type": "custom:mushroom-number-card",
+          "entity": "input_number.retro_space_showcase_temperature",
+          "name": "Mushroom \u00b7 temperature",
+          "display_mode": "buttons"
+        },
+        {
+          "type": "custom:button-card",
+          "entity": "input_boolean.retro_space_showcase_checklist",
+          "name": "Button Card \u00b7 readiness",
+          "show_state": true
+        },
+        {
+          "type": "custom:mini-graph-card",
+          "entities": [
+            "input_number.retro_space_showcase_temperature"
+          ],
+          "name": "Mini Graph \u00b7 temperature",
+          "hours_to_show": 2
+        },
+        {
+          "type": "custom:retro-space-card",
+          "kind": "status",
+          "style": "auto",
+          "title": "Matching Retro Space card",
+          "entities": [
+            "input_boolean.retro_space_showcase_checklist"
+          ],
+          "labels": {
+            "input_boolean.retro_space_showcase_checklist": "Showcase ready"
+          }
+        }
+      ]
+    }
+  ]
+}

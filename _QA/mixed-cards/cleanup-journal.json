@@ -1,0 +1,60 @@
+{
+ "mode": "run",
+ "plan": {
+  "dashboard": {
+   "id": "retro_space_mixed_qa_ed5a",
+   "url_path": "retro-space-mixed-qa-ed5a",
+   "title": "Retro Space Mixed Card Test"
+  },
+  "resources": [
+   {
+    "id": "6795b2aaf393422b8d1f7851ea1bd12a",
+    "url": "/local/retro-space-mixed-qa-ed5a/mushroom.js"
+   },
+   {
+    "id": "42e02cd6c76c4deb8e49ca09e1c8032d",
+    "url": "/local/retro-space-mixed-qa-ed5a/button-card.js"
+   },
+   {
+    "id": "47d752850f4e42aebf933d87ef23c777",
+    "url": "/local/retro-space-mixed-qa-ed5a/mini-graph-card-bundle.js"
+   }
+  ],
+  "already_absent": []
+ },
+ "result": {
+  "dashboards_match_baseline": true,
+  "resources_match_baseline": true,
+  "dashboards_extra": [],
+  "dashboards_missing": [],
+  "resources_extra": [],
+  "resources_missing": [],
+  "config_hashes_after": {
+   "map": "e4a1a10c5a3d70317b8bd5797eebd2dcb82f11c93cd8cb67b708526ad7a5381e",
+   "config-editor": "7b265c8b49bf9726275cb9812a7bd409f9f649f83cd6cab9aa841b0aca831dd5",
+   "transformers-test": "ad932b283f09d0c5a0668bae2291ef6441c22556c1427063b9c353f86710bd3a",
+   "ccm-test": "5b3a82af6c66937ef418c9880489392d97cd45db6e909e9fbaba3c330e07cab9",
+   "retro-space-showcase": "d257938c0065a69bf91d42ab0e129e613729822d9a176350705c97f6385dd1b7"
+  },
+  "config_hashes_before": {
+   "map": "39d8e4eb2e60dcafacde521f6fd81cd952bd02d5031a07628795e6bc4ff53be3",
+   "config-editor": "d6f11ed3b4f4525345ee668dd62dac72c5a2cf44e1a8981d16552d07efc1ff4e",
+   "transformers-test": "1e7c3455c7a0796d910ad0e5ee266e524050da24eeb36ea2bfc92063f39e08c1",
+   "ccm-test": "aa246805361a7597c7589c0f595034a968eb85e03ef34dfa27a8a0e35a05a3ef",
+   "retro-space-showcase": "5876978eee11060a18448f1c1e955200e9c7533ec9412a2cdbf4a846fe450677"
+  },
+  "read_errors_after": {
+   "default": "lovelace/config:config_not_found"
+  },
+  "read_errors_before": {
+   "default": "lovelace/config:config_not_found"
+  },
+  "deleted": [
+   "resource:6795b2aaf393422b8d1f7851ea1bd12a",
+   "resource:42e02cd6c76c4deb8e49ca09e1c8032d",
+   "resource:47d752850f4e42aebf933d87ef23c777",
+   "dashboard:retro_space_mixed_qa_ed5a"
+  ],
+  "already_absent": []
+ }
+}

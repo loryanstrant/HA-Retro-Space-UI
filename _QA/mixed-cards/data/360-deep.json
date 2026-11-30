@@ -1,0 +1,858 @@
+{
+ "vw": 360,
+ "vh": 800,
+ "docW": 360,
+ "bodyW": 360,
+ "bodyFont": "Roboto",
+ "pageBg": "#fafafa",
+ "darkBg": false,
+ "scheme": "light",
+ "maxScroll": 2749,
+ "vars": {
+  "--primary-color": "#f0b867",
+  "--primary-text-color": "#eee6ce",
+  "--secondary-text-color": "#c1c7c8",
+  "--card-background-color": "#182d47",
+  "--primary-background-color": "#101f35",
+  "--accent-color": "#f0b867",
+  "--state-icon-color": "#44739e",
+  "--disabled-text-color": "#bdbdbd",
+  "--divider-color": "#8098ae",
+  "--ha-card-border-color": ""
+ },
+ "rootVars": {
+  "--primary-color": "#009ac7",
+  "--primary-text-color": "#141414",
+  "--secondary-text-color": "#5e5e5e",
+  "--card-background-color": "#fff",
+  "--primary-background-color": "#fafafa",
+  "--accent-color": "#ff9800",
+  "--state-icon-color": "#44739e",
+  "--disabled-text-color": "#bdbdbd",
+  "--divider-color": "#0000001f",
+  "--ha-card-border-color": ""
+ },
+ "errorCards": 0,
+ "errT": [],
+ "cards": [
+  {
+   "tag": "HUI-MARKDOWN-CARD",
+   "w": 344,
+   "h": 119,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 0,
+   "canv": 0,
+   "svg": 0,
+   "ctrl": [],
+   "texts": [
+    {
+     "t": "Deep Space",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "20px",
+     "fw": "700"
+    },
+    {
+     "t": "Standard Home Assistant and third-part",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "HUI-TILE-CARD",
+   "w": 344,
+   "h": 56,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 1,
+   "canv": 0,
+   "svg": 1,
+   "ctrl": [],
+   "texts": [
+    {
+     "t": "Tile \u00b7 readiness switch",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "t": "On",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "12px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "HUI-ENTITIES-CARD",
+   "w": 344,
+   "h": 195,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 4,
+   "canv": 0,
+   "svg": 4,
+   "ctrl": [
+    {
+     "tg": "HA-SWITCH",
+     "w": 38,
+     "h": 20,
+     "dis": false
+    },
+    {
+     "tg": "HA-ICON-BUTTON",
+     "w": 0,
+     "h": 0,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 0,
+     "h": 0,
+     "dis": false
+    },
+    {
+     "tg": "HA-ICON-BUTTON",
+     "w": 0,
+     "h": 0,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 0,
+     "h": 0,
+     "dis": false
+    }
+   ],
+   "texts": [
+    {
+     "t": "\u00b0C",
+     "fg": "#5e5e5e",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 2.15,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "t": "Entities \u00b7 test controls",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "24px",
+     "fw": "400"
+    },
+    {
+     "t": "Ready for the next space mission",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "HUI-BUTTON-CARD",
+   "w": 344,
+   "h": 209,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 1,
+   "canv": 0,
+   "svg": 1,
+   "ctrl": [],
+   "texts": [
+    {
+     "t": "On",
+     "fg": "#c1c7c8",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 8.15,
+     "ff": "Retro Space Barlow",
+     "fs": "12.6px",
+     "fw": "400"
+    },
+    {
+     "t": "Button \u00b7 readiness",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "16px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "HUI-THERMOSTAT-CARD",
+   "w": 344,
+   "h": 386,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 13,
+   "canv": 0,
+   "svg": 5,
+   "ctrl": [
+    {
+     "tg": "HA-OUTLINED-ICON-BUTTON",
+     "w": 48,
+     "h": 48,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 48,
+     "h": 48,
+     "dis": false
+    },
+    {
+     "tg": "HA-OUTLINED-ICON-BUTTON",
+     "w": 48,
+     "h": 48,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 48,
+     "h": 48,
+     "dis": false
+    },
+    {
+     "tg": "HA-ICON-BUTTON",
+     "w": 48,
+     "h": 48,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 48,
+     "h": 48,
+     "dis": false
+    }
+   ],
+   "texts": [
+    {
+     "t": "Thermostat \u00b7 cabin",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "t": "Off",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "16px",
+     "fw": "500"
+    },
+    {
+     "t": "21",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "57px",
+     "fw": "400"
+    },
+    {
+     "t": ".0",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "23.94px",
+     "fw": "400"
+    },
+    {
+     "t": "\u00b0C",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "18.81px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "HUI-GAUGE-CARD",
+   "w": 344,
+   "h": 198,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 2,
+   "canv": 0,
+   "svg": 2,
+   "ctrl": [],
+   "texts": [
+    {
+     "t": "65%",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "t": "Gauge \u00b7 mission progress",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "HUI-HISTORY-GRAPH-CARD",
+   "w": 344,
+   "h": 335,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 4,
+   "canv": 1,
+   "svg": 4,
+   "ctrl": [
+    {
+     "tg": "BUTTON",
+     "w": 26,
+     "h": 26,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 188,
+     "h": 14,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 26,
+     "h": 26,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 181,
+     "h": 14,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 80,
+     "h": 24,
+     "dis": false
+    }
+   ],
+   "texts": [
+    {
+     "t": "21.0\u00a0\u00b0C",
+     "fg": "#c1c7c8",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 8.15,
+     "ff": "Retro Space Barlow",
+     "fs": "12px",
+     "fw": "400"
+    },
+    {
+     "t": "History \u00b7 cabin temperature",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "24px",
+     "fw": "400"
+    },
+    {
+     "t": "Retro Space Showcase Temperature",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "12px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "HUI-SENSOR-CARD",
+   "w": 344,
+   "h": 96,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 1,
+   "canv": 0,
+   "svg": 1,
+   "ctrl": [],
+   "texts": [
+    {
+     "t": "Sensor \u00b7 cabin temperature",
+     "fg": "#c1c7c8",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 8.15,
+     "ff": "Retro Space Barlow",
+     "fs": "16px",
+     "fw": "500"
+    },
+    {
+     "t": "\u00b0C",
+     "fg": "#c1c7c8",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 8.15,
+     "ff": "Retro Space Barlow",
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "t": "21.0",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "28px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "MUSHROOM-TITLE-CARD",
+   "w": 344,
+   "h": 96,
+   "x": 8,
+   "bg": "#fafafa",
+   "bd": "rgb(238, 230, 206) 0px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 2,
+   "canv": 0,
+   "svg": 2,
+   "ctrl": [],
+   "texts": [
+    {
+     "t": "Mushroom cards",
+     "fg": "#eee6ce",
+     "bg": "#fafafa",
+     "a": 1,
+     "cr": 1.19,
+     "ff": "Retro Space Barlow",
+     "fs": "24px",
+     "fw": "400"
+    },
+    {
+     "t": "Default configuration, no extra stylin",
+     "fg": "#c1c7c8",
+     "bg": "#fafafa",
+     "a": 1,
+     "cr": 1.64,
+     "ff": "Retro Space Barlow",
+     "fs": "16px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "MUSHROOM-ENTITY-CARD",
+   "w": 344,
+   "h": 56,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 1,
+   "canv": 0,
+   "svg": 1,
+   "ctrl": [],
+   "texts": [
+    {
+     "t": ";",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "t": "Mushroom \u00b7 readiness",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "t": "On",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "12px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "MUSHROOM-CLIMATE-CARD",
+   "w": 344,
+   "h": 110,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 3,
+   "canv": 0,
+   "svg": 4,
+   "ctrl": [
+    {
+     "tg": "BUTTON",
+     "w": 25,
+     "h": 30,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 25,
+     "h": 30,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 42,
+     "h": 42,
+     "dis": false
+    }
+   ],
+   "texts": [
+    {
+     "t": ";",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "t": "Mushroom \u00b7 cabin",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "t": "Off \u2e31 21\u00a0\u00b0C",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "12px",
+     "fw": "400"
+    },
+    {
+     "t": "21.0",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "700"
+    }
+   ]
+  },
+  {
+   "tag": "MUSHROOM-NUMBER-CARD",
+   "w": 344,
+   "h": 110,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 2,
+   "canv": 0,
+   "svg": 3,
+   "ctrl": [
+    {
+     "tg": "BUTTON",
+     "w": 25,
+     "h": 30,
+     "dis": false
+    },
+    {
+     "tg": "BUTTON",
+     "w": 25,
+     "h": 30,
+     "dis": false
+    }
+   ],
+   "texts": [
+    {
+     "t": ";",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "t": "Mushroom \u00b7 temperature",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "t": "21.0\u00a0\u00b0C",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "12px",
+     "fw": "400"
+    },
+    {
+     "t": "21",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "700"
+    }
+   ]
+  },
+  {
+   "tag": "BUTTON-CARD",
+   "w": 344,
+   "h": 206,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 1,
+   "canv": 0,
+   "svg": 1,
+   "ctrl": [],
+   "texts": [
+    {
+     "t": "Button Card \u00b7 readiness",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "16.8px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "MINI-GRAPH-CARD",
+   "w": 344,
+   "h": 258,
+   "x": 8,
+   "bg": "#182d47",
+   "bd": "rgb(128, 152, 174) 1px 12px",
+   "cf": "Retro Space Barlow",
+   "ovx": false,
+   "paths": 5,
+   "canv": 0,
+   "svg": 4,
+   "ctrl": [],
+   "texts": [
+    {
+     "t": "Mini Graph \u00b7 temperature",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "16.8px",
+     "fw": "500"
+    },
+    {
+     "t": "21",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "33.6px",
+     "fw": "300"
+    },
+    {
+     "t": "\u00b0C",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "19.6px",
+     "fw": "400"
+    },
+    {
+     "t": "Retro Space Showcase Temperature",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "t": "21",
+     "fg": "#eee6ce",
+     "bg": "#101f35",
+     "a": 1,
+     "cr": 13.27,
+     "ff": "Retro Space Barlow",
+     "fs": "10.6px",
+     "fw": "400"
+    }
+   ]
+  },
+  {
+   "tag": "RETRO-SPACE-CARD",
+   "w": 344,
+   "h": 135,
+   "x": 8,
+   "bg": "#fafafa",
+   "bd": null,
+   "cf": null,
+   "ovx": false,
+   "paths": 1,
+   "canv": 0,
+   "svg": 1,
+   "ctrl": [],
+   "texts": [
+    {
+     "t": "Matching Retro Space card",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "13px",
+     "fw": "600"
+    },
+    {
+     "t": "Showcase ready",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "14px",
+     "fw": "600"
+    },
+    {
+     "t": "\u25cf On",
+     "fg": "#eee6ce",
+     "bg": "#182d47",
+     "a": 1,
+     "cr": 11.19,
+     "ff": "Retro Space Barlow",
+     "fs": "12px",
+     "fw": "400"
+    }
+   ]
+  }
+ ],
+ "key": "deep",
+ "size": "360",
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load Lovelace resource http://blaster.strant.casa:8223/update_action_tracker/update-action-tracker-card.js?v=0.1.1 (type: module). Check that the URL is correct and the f"
+ ],
+ "forcedWidth": 360,
+ "widthOk": true
+}
