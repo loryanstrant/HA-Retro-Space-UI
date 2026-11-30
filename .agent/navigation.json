@@ -6,11 +6,11 @@
     "default_branch": "main",
     "languages": {
       "Python": 17,
-      "JavaScript": 9
+      "JavaScript": 10
     },
     "topics": [],
     "licence": "MIT License",
-    "file_count": 120
+    "file_count": 226
   },
   "start_here": {
     "readme": "README.md",
@@ -23,7 +23,10 @@
     ],
     "build_config": [
       "custom_components/retro_space_ui/manifest.json",
+      "docs/screenshots/contrast-fix/manifest.json",
+      "docs/screenshots/input-focus/manifest.json",
       "docs/screenshots/manifest.json",
+      "docs/screenshots/mixed-cards/manifest.json",
       "hacs.json",
       "package.json",
       "pyproject.toml",
@@ -71,8 +74,23 @@
     {
       "path": "CHANGELOG.md",
       "title": "Changelog",
-      "lines": 24,
+      "lines": 42,
       "headings": [
+        {
+          "level": 2,
+          "text": "0.1.4",
+          "anchor": "014"
+        },
+        {
+          "level": 2,
+          "text": "0.1.3",
+          "anchor": "013"
+        },
+        {
+          "level": 2,
+          "text": "Earlier compatibility findings",
+          "anchor": "earlier-compatibility-findings"
+        },
         {
           "level": 2,
           "text": "0.1.2",
@@ -93,7 +111,7 @@
     {
       "path": "README.md",
       "title": "Retro Space UI",
-      "lines": 170,
+      "lines": 172,
       "headings": [
         {
           "level": 2,
@@ -308,6 +326,90 @@
       "headings": []
     },
     {
+      "path": "docs/card-compatibility-0.1.2.md",
+      "title": "Historical mixed-card results: Retro Space UI 0.1.2",
+      "lines": 109,
+      "headings": [
+        {
+          "level": 2,
+          "text": "What was tested",
+          "anchor": "what-was-tested"
+        },
+        {
+          "level": 2,
+          "text": "What carries over",
+          "anchor": "what-carries-over"
+        },
+        {
+          "level": 2,
+          "text": "Rendering and layout results",
+          "anchor": "rendering-and-layout-results"
+        },
+        {
+          "level": 2,
+          "text": "Problem 1: number-input contrast",
+          "anchor": "problem-1-number-input-contrast"
+        },
+        {
+          "level": 2,
+          "text": "Problem 2: Mars Modern subtitle",
+          "anchor": "problem-2-mars-modern-subtitle"
+        },
+        {
+          "level": 2,
+          "text": "Screenshots of all ten themes",
+          "anchor": "screenshots-of-all-ten-themes"
+        },
+        {
+          "level": 2,
+          "text": "Limits",
+          "anchor": "limits"
+        }
+      ]
+    },
+    {
+      "path": "docs/card-compatibility.md",
+      "title": "Using Retro Space themes with other cards",
+      "lines": 86,
+      "headings": [
+        {
+          "level": 2,
+          "text": "What was tested",
+          "anchor": "what-was-tested"
+        },
+        {
+          "level": 2,
+          "text": "What changed",
+          "anchor": "what-changed"
+        },
+        {
+          "level": 2,
+          "text": "Input contrast results",
+          "anchor": "input-contrast-results"
+        },
+        {
+          "level": 2,
+          "text": "What carries over",
+          "anchor": "what-carries-over"
+        },
+        {
+          "level": 2,
+          "text": "Actual comparison images",
+          "anchor": "actual-comparison-images"
+        },
+        {
+          "level": 2,
+          "text": "Hover and focus follow-up",
+          "anchor": "hover-and-focus-follow-up"
+        },
+        {
+          "level": 2,
+          "text": "Verification boundary",
+          "anchor": "verification-boundary"
+        }
+      ]
+    },
+    {
       "path": "docs/design-reference/README.md",
       "title": "Approved design references",
       "lines": 7,
@@ -497,7 +599,7 @@
     {
       "path": "docs/test-plan.md",
       "title": "Retro Space UI test plan",
-      "lines": 71,
+      "lines": 81,
       "headings": [
         {
           "level": 2,
@@ -536,8 +638,18 @@
         },
         {
           "level": 2,
+          "text": "Mixed-card contrast regressions",
+          "anchor": "mixed-card-contrast-regressions"
+        },
+        {
+          "level": 2,
           "text": "Release automation regressions",
           "anchor": "release-automation-regressions"
+        },
+        {
+          "level": 2,
+          "text": "Hover and focus follow-up",
+          "anchor": "hover-and-focus-follow-up"
         }
       ]
     },
@@ -829,7 +941,7 @@
             "kind": "const",
             "name": "VERSION",
             "parent": "",
-            "signature": "VERSION = \"0.1.2\""
+            "signature": "VERSION = \"0.1.4\""
           },
           {
             "kind": "const",
@@ -1365,6 +1477,7 @@
     "tests/frontend/editor.test.js",
     "tests/frontend/lifecycle.test.js",
     "tests/frontend/model.test.js",
+    "tests/frontend/themes.test.js",
     "tests/test_compat.py",
     "tests/test_config_flow.py",
     "tests/test_dashboard.py",
@@ -1386,8 +1499,8 @@
     "tracked_files_only": true
   },
   "generated": {
-    "source_commit": "9d68fd539135232900d6d6a96749759eacbd3143",
-    "content_hash": "f1a922090b80df8a",
+    "source_commit": "08ae8b57a0680e39f0409262bf12c9871abbab6d",
+    "content_hash": "f8101ce7b3e2f3f4",
     "generator": "navgen"
   }
 }
