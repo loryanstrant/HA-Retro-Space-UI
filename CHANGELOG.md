@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- Keep themed number-input backgrounds readable while hovered and focused, as well as at rest.
+- Preserve the normal-state number values, unit labels and Mars Modern subtitle fixes from the test candidate.
+
 ## 0.1.3
 
 - Set themed number-input surfaces so values can remain readable when the dashboard theme differs from Home Assistant's light/dark appearance.

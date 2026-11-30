@@ -1,7 +1,7 @@
 """Shared identifiers for Retro Space UI."""
 
 DOMAIN = "retro_space_ui"
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 STATIC_URL = "/retro_space_ui"
 RESOURCE_URL = f"{STATIC_URL}/retro-space-ui.js?v={VERSION}"
 FONT_URL = f"{STATIC_URL}/fonts.css?v={VERSION}"

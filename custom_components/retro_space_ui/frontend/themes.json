@@ -17,7 +17,8 @@
     "input-fill-color": "#f7f0da",
     "input-ink-color": "#162f37",
     "input-label-ink-color": "#3f5554",
-    "ha-color-text-secondary": "#3f5554"
+    "ha-color-text-secondary": "#3f5554",
+    "ha-color-form-background-hover": "#f7f0da"
   },
   "Retro Space - Mars Modern": {
     "retro-space-style": "mars",
@@ -37,7 +38,8 @@
     "input-fill-color": "#ffedbd",
     "input-ink-color": "#141018",
     "input-label-ink-color": "#141018",
-    "ha-color-text-secondary": "#141018"
+    "ha-color-text-secondary": "#141018",
+    "ha-color-form-background-hover": "#ffedbd"
   },
   "Retro Space - Mission Control": {
     "retro-space-style": "console",
@@ -57,7 +59,8 @@
     "input-fill-color": "#2d3c48",
     "input-ink-color": "#f5e6c7",
     "input-label-ink-color": "#d1c6b3",
-    "ha-color-text-secondary": "#d1c6b3"
+    "ha-color-text-secondary": "#d1c6b3",
+    "ha-color-form-background-hover": "#2d3c48"
   },
   "Retro Space - Atomic Home": {
     "retro-space-style": "atomic",
@@ -77,7 +80,8 @@
     "input-fill-color": "#fcf3df",
     "input-ink-color": "#183e43",
     "input-label-ink-color": "#3b5c5c",
-    "ha-color-text-secondary": "#3b5c5c"
+    "ha-color-text-secondary": "#3b5c5c",
+    "ha-color-form-background-hover": "#fcf3df"
   },
   "Retro Space - Lunar Transit": {
     "retro-space-style": "transit",
@@ -97,7 +101,8 @@
     "input-fill-color": "#f9f9ef",
     "input-ink-color": "#153638",
     "input-label-ink-color": "#425857",
-    "ha-color-text-secondary": "#425857"
+    "ha-color-text-secondary": "#425857",
+    "ha-color-form-background-hover": "#f9f9ef"
   },
   "Retro Space - Deep Space": {
     "retro-space-style": "deep",
@@ -117,7 +122,8 @@
     "input-fill-color": "#182d47",
     "input-ink-color": "#eee6ce",
     "input-label-ink-color": "#c1c7c8",
-    "ha-color-text-secondary": "#c1c7c8"
+    "ha-color-text-secondary": "#c1c7c8",
+    "ha-color-form-background-hover": "#182d47"
   },
   "Retro Space - Solar Disco": {
     "retro-space-style": "disco",
@@ -137,7 +143,8 @@
     "input-fill-color": "#fff0cf",
     "input-ink-color": "#492617",
     "input-label-ink-color": "#6c402b",
-    "ha-color-text-secondary": "#6c402b"
+    "ha-color-text-secondary": "#6c402b",
+    "ha-color-form-background-hover": "#fff0cf"
   },
   "Retro Space - Orbital Blueprint": {
     "retro-space-style": "blueprint",
@@ -157,7 +164,8 @@
     "input-fill-color": "#194773",
     "input-ink-color": "#f0f2df",
     "input-label-ink-color": "#c6dced",
-    "ha-color-text-secondary": "#c6dced"
+    "ha-color-text-secondary": "#c6dced",
+    "ha-color-form-background-hover": "#194773"
   },
   "Retro Space - Cosmic Streamline": {
     "retro-space-style": "streamline",
@@ -177,7 +185,8 @@
     "input-fill-color": "#fbf4e1",
     "input-ink-color": "#153f43",
     "input-label-ink-color": "#3c5a57",
-    "ha-color-text-secondary": "#3c5a57"
+    "ha-color-text-secondary": "#3c5a57",
+    "ha-color-form-background-hover": "#fbf4e1"
   },
   "Retro Space - Space Terminal": {
     "retro-space-style": "terminal",
@@ -197,6 +206,7 @@
     "input-fill-color": "#1c2922",
     "input-ink-color": "#c5e8c6",
     "input-label-ink-color": "#a0c4a5",
-    "ha-color-text-secondary": "#a0c4a5"
+    "ha-color-text-secondary": "#a0c4a5",
+    "ha-color-form-background-hover": "#1c2922"
   }
 }
